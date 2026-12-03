@@ -189,6 +189,14 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 11. **静态资源 CDN 传播延迟**:部署后立即 curl 图片可能 404,稍等重试
 12. **版本号注释**:各 version.ts 顶部注释是发布记录,新版本必须追加一行说明,界面版本号随之更新
 13. **旧版清理**:删除过期的内测/临时脚本(scripts/_patch_*.py 这类一次性补丁用完即删,不要提交)
+14. **`make_docx.py` 要用项目虚拟环境**:系统 `python` 没有 python-docx,会 `ModuleNotFoundError: No module named 'docx'`;
+    正确写法 `.venv/Scripts/python.exe scripts/make_docx.py docs/xxx.md`
+15. **wrangler 登录别连发两次**:OAuth 约 3 个月过期,过期后非交互环境直接报缺 `CLOUDFLARE_API_TOKEN`;
+    让用户**在自己的终端**跑一次 `npx wrangler login`。连发两次会抢同一个回调端口 8976,用户点了旧标签页就报
+    `ErrorInvalidReturnedStateParam`、浏览器显示「拒绝连接」
+16. **Pages 直传 + HTML 缓存**:推 GitHub **不会**自动部署(必须 `wrangler pages deploy dist`);
+    线上核对时 `?t=` 对 HTML 不一定生效,`fetch` 要带 `Cache-Control: no-cache`,否则会抓到旧 HTML → 旧 bundle 已删 → 404 → 误判「没部署成功」
+17. **AI 助手的固定开工清单见 `docs/CONVENTIONS.md` §十**(工具链三件事 / 发布链路 / git 代理 / 日志文案 / 文档双份 / 测试门禁),每次接手先过一遍
 
 ---
 

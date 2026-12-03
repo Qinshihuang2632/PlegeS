@@ -93,9 +93,13 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 ## 七、后台管理与审计约定
 
 1. `/admin` 独立 SPA(入口 admin/index.html),ADMIN_TOKEN 令牌登录。
-2. 模块:数据看板(三游戏统计)/ 榜单管理(三游戏独立 tab:查看/搜索/单条删除/清空)/ 审计日志 / 会话管理 / 建议反馈。
-3. **所有删除/清空操作必须写审计日志**(rank_delete_one / rank_clear_mode / rank_clear_all / feedback_delete_one / feedback_clear 等)。
-4. 审计日志环形上限 500 条。
+2. 模块:**数据看板**(七款游戏榜单条目统计)/ **榜单管理**(七款游戏独立 tab:查看 / 搜索 / 单条删除 / 清空单难度 / 清空全部)/ 审计日志 / 会话管理 / 建议反馈 / 游玩记录 / **数据采集**(错了个字:管理员采集笔迹 + 玩家贡献样本)。
+3. **后台接入一款新游戏必须改三处**(漏任何一处即功能缺失):`functions/admin/api/rank.js` 的 `GAMES`(漏加则查询直接 400)、
+   `src/admin/pages/RanksPage.tsx` 的 `GAMES` 与得分制/技能列判断、`src/admin/pages/DashboardPage.tsx` 的 `GAME_STATS`。
+4. **得分制 vs 血量制**(后台表格按此分支渲染,接错会显示「❤ undefined」):
+   得分制(条目只有 `score`,无 `hp`)—— 错了个字 / 分了个类 / 配了个平 / 历了个史 / 默了个写;血量制(有 `hp`)—— 化了个学 / 英了个语。
+5. **所有删除/清空操作必须写审计日志**(rank_delete_one / rank_clear_mode / rank_clear_all / feedback_delete_one / feedback_clear / clgz_contrib_clear 等)。
+6. 审计日志环形上限 500 条。
 
 ## 八、已知坑与技术注意(操作前必读)
 
@@ -107,6 +111,18 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 6. **git 代理是临时的**:推完必须 `git config --unset http.proxy`(及 https.proxy),不留全局配置。
 7. **日志日期时区**:fmtDate 固定 Asia/Shanghai。
 8. 错了个字判定调参:用控制台 `__clgzSnapshot()` 查看墨迹/字形 ASCII 快照与 cover/stray 详情;**不要加面积比上限**(v1.0.5 教训,误伤认真写粗笔画的玩家)。
+9. **`scripts/make_docx.py` 必须用项目虚拟环境的 Python**:系统 `python` 没有 python-docx,直接跑会 `ModuleNotFoundError: No module named 'docx'`;
+   正确写法 `.venv/Scripts/python.exe scripts/make_docx.py docs/xxx.md`。
+10. **`npm test` 脚本未带 `--pool=forks`**:Windows 下手动跑 `npx vitest run --pool=forks`(见第 1 条)。
+11. **node 路径不要硬编码**:`~/.workbuddy/binaries/node/versions/` 下的目录名会变(如 `22.22.2` → `22.22.2-6`),用 PATH 里的 `node`/`npx`。
+12. **wrangler 登录态(2026-12-04 踩过)**:OAuth 令牌约 3 个月过期,过期后 `wrangler pages deploy` 在非交互环境直接报
+    `CLOUDFLARE_API_TOKEN` 缺失 → **让用户在自己的终端跑一次 `npx wrangler login`**。
+    **切勿连续发起两次 login**:两个流程抢同一个回调端口 8976,用户点了旧标签页就会报 `ErrorInvalidReturnedStateParam`,
+    浏览器显示「拒绝连接」。另可用 `CLOUDFLARE_API_TOKEN` 环境变量,但**绝不要用户把 token 贴进对话**。
+13. **Pages 是直传模式**:推 GitHub **不会**触发自动部署,必须 `wrangler pages deploy dist`;因此「已提交」≠「已上线」,核验看 bundle。
+14. **线上核对的缓存坑**:`?t=时间戳` 对 **HTML** 不一定生效(第 3 条只解决了静态资源)。若第一次抓到的是旧 HTML,
+    它引用的旧 bundle 在新部署里已删除 → 抓到 404 → 所有字符串检测全 false,极易误判「部署没生效」。
+    **正解**:`fetch` 时带 `Cache-Control: no-cache` + `Pragma: no-cache`,并同时比对本次部署的 preview 域名。
 
 ## 九、新增游戏标准模式(参考错了个字上线流程)
 
@@ -153,7 +169,28 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 
 ---
 
-## 十、约定变更记录
+## 十、AI 助手开工清单(每次接手先读这一节)
+
+> 由来(2026-12-04 用户确立):上下文被压缩后,助手容易忘掉环境细节与协作习惯而重复犯错。
+> 因此把「工具链坑 + 协作硬规则」沉淀到本文档,要求**每次开工按此清单过一遍**,不依赖短期记忆。
+
+1. **先读什么**:本文档(§二 流程 / §八 已知坑 / 本节)+ `docs/HANDOFF_PROMPT.md`(§六 已知坑、§八 待办清单)。
+   两份同源同效;**以最新 git 提交中的表述为准**。
+2. **版本号归属**:改哪个游戏只递增哪个游戏的版本号;平台侧(主界面/排行榜/管理后台/通用件)改动才动 `PLATFORM_VERSION`。
+   新建游戏的文件缩写**必须先问用户**。
+3. **工具链三件事**:`make_docx` 用 `.venv/Scripts/python.exe`;单测加 `--pool=forks`;`node`/`npx` 用 PATH 里的,不写死版本目录。
+4. **发布链路**:确认 wrangler 登录态(过期请用户自己 `wrangler login`,**别连发两次**)→ `npm run deploy`(Pages 直传,推 GitHub 不会自动部署)
+   → 线上核 bundle 版本(`fetch` 带 `no-cache`,光靠 `?t=` 不够)。
+5. **git**:`push` 前**先问用户代理是否已打开**(127.0.0.1:7890),用 `-c http.proxy=... -c https.proxy=...` 临时指定,
+   推完确认无残留;失败**不要反复重试**,如实报「本地已提交待推送」。
+6. **更新日志**:玩家视角文案**直接写**进 `src/game/updateNotice.ts`,不必逐次请用户确认(用户会定期翻看);
+   只列本批、不写内部术语。
+7. **文档双份**:md 改动后跑 `make_docx` 生成同名 docx;平台日志追加行(含贡献人)+ 对应游戏 `docs/<缩写>_summary_report.md` 正序追加。
+8. **测试即门禁**:`npx vitest run --pool=forks` 全绿 + `node scripts/api_selftest.mjs` 全绿 + `npm run build` 通过,缺一不提交。
+9. **不猜,先看**:涉及题库/原句/年份等知识性内容一律以用户审定为准;看不清、测不准就如实说「不确定」,不编数据。
+10. **高风险先确认**:清榜/删数据/改密钥/**重部署**属高风险,先向用户确认;不擅自推线上、不擅自改线上数据。
+
+## 十一、约定变更记录
 
 | 日期 | 约定 | 说明 |
 |------|------|------|
@@ -168,3 +205,6 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 | 2026-09-05 | 贡献人双处同步强化: 日志贡献人列与特别鸣谢栏必须同时更新, 缺一不可 | 历了个史 v1.0.0 wcx 贡献时强化 |
 | 2026-09-05 | 常规更新路径四步(改码→实机确认→玩家版日志确认→代理同步) + 玩家端更新日志弹窗 | 更新弹窗上线(平台 v2.9.3) |
 | 2026-08-30 | AI 检测接入约定(provider 映射/prompt 与响应契约/KV 配置/降级/安全) | 英了个语 v1.6.0 + 管理端 AI 设置页(平台 v2.8.4) |
+| 2026-12-04 | 新增「§十 AI 助手开工清单」+ 补充工具链坑(§八 9~14) | 上下文压缩后遗忘环境细节会重复犯错;把 make_docx 虚拟环境、`--pool=forks`、wrangler 登录 state 冲突、Pages 直传、HTML 缓存等沉淀成固定清单,开工先读 |
+| 2026-12-04 | 玩家更新日志文案由助手直接写入,不再逐次请用户确认 | 用户明确要求(会定期翻看 `src/game/updateNotice.ts`) |
+| 2026-12-04 | `git push` 前必须先问用户代理是否已开,禁止直接尝试访问后反复重试 | 代理未开时会连不上,重试白烧 token |
