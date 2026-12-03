@@ -7,7 +7,10 @@
 - **python-docx 只在项目虚拟环境里**：`python scripts/make_docx.py` 会 `ModuleNotFoundError: No module named 'docx'`；
   正确写法：`.venv/Scripts/python.exe scripts/make_docx.py docs/xxx.md`
 - **Windows 单测必须 `--pool=forks`**：`npm test` 脚本未带该参数，直接跑 `npx vitest run --pool=forks`
-- **node**：`C:/Users/52523/.workbuddy/binaries/node/versions/22.22.2/node.exe`（npx/npm 亦可用）
+- **node**：直接用 PATH 里的 `node`/`npx`（版本目录名会变，如 `22.22.2-6`，别硬编码旧路径）
+- **部署只需 wrangler 登录态**：OAuth 过期时（`whoami` 报 token expired / 非交互环境要 `CLOUDFLARE_API_TOKEN`），
+  让用户**在自己终端**跑 `npx wrangler login`；**切勿连续发起两次 login**（抢回调端口 8976 → `ErrorInvalidReturnedStateParam` → 浏览器「拒绝连接」）
+- **Pages 是直传模式**：推 GitHub 不会自动部署，必须 `wrangler pages deploy dist`
 
 ## 协作硬规则（用户明确要求）
 

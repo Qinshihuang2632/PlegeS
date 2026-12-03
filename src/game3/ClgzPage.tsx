@@ -85,8 +85,11 @@ export function ClgzPage() {
     const samplesRef = useRef<StrokeSample[]>([]);   // 本局已采集样本
     const uploadedRef = useRef(false);               // 本局是否已上报(防重复)
     const [contribPref, setContribPref] = useState<ContribPref | null>(() => readContribPref());
-    const [contribWanted, setContribWanted] = useState(false);   // 本次是否愿意贡献(默认不勾)
-    const [creditWanted, setCreditWanted] = useState(() => readCreditPref());   // 是否愿以昵称进入特别鸣谢榜(长期选择)
+    /* v1.4.1 贡献方式是「并列互斥」而非递进:
+       none = 不贡献(默认) / anon = 匿名贡献 / credit = 实名贡献(昵称进特别鸣谢)。
+       勾任一选项即选中该方式, 都不勾就是不上传; 不存在「先匿名才能实名」。 */
+    const [contribChoice, setContribChoice] = useState<"none" | "anon" | "credit">("none");
+    const [creditPref, setCreditPref] = useState(() => readCreditPref());   // 自动贡献时的署名偏好(长期选择)
     const [contribState, setContribState] = useState<"idle" | "sending" | "done" | "fail">("idle");
     const [contribMsg, setContribMsg] = useState("");
 
@@ -133,7 +136,7 @@ export function ClgzPage() {
         if (phase !== "result" || contribPref !== "always" || uploadedRef.current) return;
         if (samplesRef.current.length === 0) return;
         uploadedRef.current = true;
-        void sendContribution(creditWanted);
+        void sendContribution(creditPref);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [phase, contribPref]);
 
@@ -155,8 +158,8 @@ export function ClgzPage() {
         uploadedRef.current = false;
         setContribState("idle");
         setContribMsg("");
-        setContribWanted(false);
-        setCreditWanted(readCreditPref());   // 鸣谢意愿是长期选择, 跨局沿用
+        setContribChoice("none");            // 每局默认不贡献, 需玩家当场勾选
+        setCreditPref(readCreditPref());     // 署名偏好只在「自动贡献」模式下沿用
         startAtRef.current = Date.now();
         setElapsed(0);
         setPhase("play");
@@ -459,7 +462,7 @@ export function ClgzPage() {
                                 </p>
                             ) : contribPref === "always" ? (
                                 <p className="text-xs leading-relaxed text-muted-foreground">
-                                    {contribState === "fail" ? contribMsg : `正在${creditWanted ? "以昵称署名" : "匿名"}贡献本局笔迹…`}
+                                    {contribState === "fail" ? contribMsg : `正在${creditPref ? "以昵称署名" : "匿名"}贡献本局笔迹…`}
                                     <button type="button" className="ml-1 underline"
                                         onClick={() => { writeContribPref(null); setContribPref(null); setContribState("idle"); setContribMsg(""); }}>
                                         取消以后自动贡献
@@ -476,32 +479,56 @@ export function ClgzPage() {
                             ) : (
                                 <>
                                     <p className="text-xs font-semibold">帮我们把手写识别做得更准?</p>
-                                    <label className="mt-2 flex items-start gap-2 text-xs leading-relaxed">
+
+                                    {/* 两个并列选项(互斥, 可都不选): 匿名 / 实名 */}
+                                    <label className="mt-2 flex cursor-pointer items-start gap-2 rounded-lg px-1 py-1 text-xs leading-relaxed hover:bg-muted/60">
                                         <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0"
-                                            checked={contribWanted} onChange={(e) => setContribWanted(e.target.checked)} />
-                                        <span>愿意匿名贡献本局 {samplesRef.current.length} 条手写笔迹</span>
-                                    </label>
-                                    <p className="ml-6 mt-1 text-[11px] leading-snug text-muted-foreground">
-                                        只上传你写的笔画轨迹(坐标点),不包含昵称、IP 或任何身份信息。不勾选也能正常游戏与上榜。
-                                    </p>
-                                    <label className="mt-2 flex items-start gap-2 text-xs leading-relaxed">
-                                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0"
-                                            checked={creditWanted} disabled={!contribWanted}
-                                            onChange={(e) => setCreditWanted(e.target.checked)} />
+                                            checked={contribChoice === "anon"}
+                                            onChange={(e) => setContribChoice(e.target.checked ? "anon" : "none")} />
                                         <span>
-                                            愿以「{name.trim() || "匿名玩家"}」的身份进入「特别鸣谢」(只显示昵称与贡献条数)
+                                            <b>匿名贡献</b>本局 {samplesRef.current.length} 条手写笔迹
+                                            <span className="mt-0.5 block text-[11px] font-normal leading-snug text-muted-foreground">
+                                                不记录昵称,以随机代号归档
+                                            </span>
                                         </span>
                                     </label>
+
+                                    <label className={cn(
+                                        "mt-1 flex items-start gap-2 rounded-lg px-1 py-1 text-xs leading-relaxed",
+                                        name.trim() ? "cursor-pointer hover:bg-muted/60" : "opacity-50",
+                                    )}>
+                                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0"
+                                            checked={contribChoice === "credit"} disabled={!name.trim()}
+                                            onChange={(e) => setContribChoice(e.target.checked ? "credit" : "none")} />
+                                        <span>
+                                            <b>实名贡献</b>{name.trim() ? `,以「${name.trim()}」进入「特别鸣谢」` : "(先填写昵称才能实名)"}
+                                            <span className="mt-0.5 block text-[11px] font-normal leading-snug text-muted-foreground">
+                                                笔迹同上,额外记录昵称用于鸣谢榜展示
+                                            </span>
+                                        </span>
+                                    </label>
+
+                                    <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                                        两种方式都只上传你写的笔画轨迹(坐标点),不包含 IP、设备信息或时间;不选也能正常游戏与上榜。
+                                    </p>
+
                                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                                        <Button size="sm" disabled={!contribWanted || contribState === "sending"}
-                                            onClick={() => { writeCreditPref(creditWanted); void sendContribution(creditWanted); }}>
+                                        <Button size="sm" disabled={contribChoice === "none" || contribState === "sending"}
+                                            onClick={() => {
+                                                const credit = contribChoice === "credit";
+                                                writeCreditPref(credit);
+                                                setCreditPref(credit);
+                                                void sendContribution(credit);
+                                            }}>
                                             {contribState === "sending" ? "提交中…" : "提交贡献"}
                                         </Button>
                                         <button type="button" className="text-[11px] text-muted-foreground underline"
                                             onClick={() => {
-                                                const p: ContribPref = contribWanted ? "always" : "never";
-                                                writeCreditPref(creditWanted);
-                                                if (contribWanted && contribState === "idle") void sendContribution(creditWanted);
+                                                const credit = contribChoice === "credit";
+                                                const p: ContribPref = contribChoice === "none" ? "never" : "always";
+                                                writeCreditPref(credit);
+                                                setCreditPref(credit);
+                                                if (contribChoice !== "none" && contribState === "idle") void sendContribution(credit);
                                                 writeContribPref(p);
                                                 setContribPref(p);
                                             }}>
