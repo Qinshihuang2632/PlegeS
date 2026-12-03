@@ -220,11 +220,13 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 ## 八、当前待办清单(按优先级)
 
 1. **mlgx 题库审核批注落实**(docs/mlgx_bank_review.md;用户逐条批注后修订,改完跑测试再发布)
-2. **错了个字 ML 训练启动**(用户攒数据中;数据齐后编写训练脚本,ONNX + 影子模式)
+2. **错了个字 ML 训练启动**(数据采集链路已上线,等真实样本积累;**下一步是先写 `scripts/clean_clgz_contrib.py` 清洗脚本**,再谈训练脚本/ONNX/影子模式)
 3. **2 个空卡槽的新游戏**(候选见 docs/new_games_roadmap.md;地理「认了个图」设计稿在 docs/games_yuwen_dili_lishi.md 可直接用;缩写先问用户)
 4. 腾讯 OCR 成本监控(免费 1000 次/月;用量增长后优先推进自训模型)
 
-> ✅ 已完成(平台 v2.9.9, 2026-12-03):原第 2 项「后台榜单管理/数据看板接入 mlgx」—— 含 RanksPage tab / admin rank GAMES / Dashboard 统计三处连锁,顺手修复配了个平/历了个史得分列误走血量分支,并补 llgs/mlgx 管理端自测用例。
+> ✅ 已完成(平台 v2.9.9, 2026-12-04):原待办「后台榜单管理/数据看板接入 mlgx」—— RanksPage tab / admin rank GAMES / Dashboard 统计三处连锁,顺手修复配了个平/历了个史得分列误走血量分支,并补 llgs/mlgx 管理端自测用例。
+>
+> ✅ 已完成(错了个字 v1.4.1 + 平台 v2.9.10, 2026-12-04):玩家自愿贡献手写笔迹整条链路 —— 结算页默认不勾选的「匿名/实名」并列选项 → `POST /clgz/api/strokes`(限频/字段白名单/不落 IP/KV 日期分片)→ 主界面「特别鸣谢」实时展示 → 后台「数据采集 → 玩家贡献」查看/导出 JSONL/删除分片;同批修复 v1.3.2 判错提示泄露答案。
 
 ---
 
