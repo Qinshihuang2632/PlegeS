@@ -3,7 +3,7 @@
  * 卡片入口 + 玩法介绍弹窗(✕ 关闭)+ 版本页脚
  * 第一款游戏「化了个学」为高考化学主题; 合集定位为高考知识, 不限于化学
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,8 @@ export function HubPage() {
         setUpdateOpen(false);
     };
     const [thanksOpen, setThanksOpen] = useState(false);
+    /* v1.4.0: 特别鸣谢新增「手写笔迹贡献」(错了个字结算页玩家自愿勾选后提交, 只显示昵称与张数) */
+    const [contribThanks, setContribThanks] = useState<{ named: { name: string; n: number }[]; anon: number } | null>(null);
     const [rulesTab, setRulesTab] = useState<"hlgx" | "ylgy" | "clgz" | "flgl" | "plgp" | "llgs" | "mlgx">("hlgx");   // 玩法介绍: 六游戏子页(错了个字维护中仍保留)
     const [feedbackOpen, setFeedbackOpen] = useState(false);
     const [fbName, setFbName] = useState(() => localStorage.getItem("hlgx_name")?.trim() || "");
@@ -39,6 +41,22 @@ export function HubPage() {
     const [fbTip, setFbTip] = useState("");
     const [fbSending, setFbSending] = useState(false);
     const [fbOk, setFbOk] = useState(false);
+
+    /* v1.4.0: 打开鸣谢弹窗时拉取「手写笔迹贡献」汇总; 拿不到就整块不显示, 不影响原有鸣谢名单 */
+    useEffect(() => {
+        if (!thanksOpen || contribThanks) return;
+        let alive = true;
+        void (async () => {
+            try {
+                const res = await fetch("/clgz/api/strokes");
+                const d = (await res.json()) as { ok?: boolean; named?: { name: string; n: number }[]; anon?: number };
+                if (alive && d?.ok) setContribThanks({ named: d.named ?? [], anon: Number(d.anon) || 0 });
+            } catch {
+                /* 网络异常: 静默略过 */
+            }
+        })();
+        return () => { alive = false; };
+    }, [thanksOpen, contribThanks]);
 
     /* 提交建议反馈(v2.5.4): 昵称 + 内容, 违禁词校验, 60s/IP 限频由后端强制
        (v2.5.5: 附带鸣谢意愿 credit, 与内容一并提交供后台查看) */
@@ -299,7 +317,7 @@ export function HubPage() {
                 <DialogContent className="max-h-[80dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>特别鸣谢</DialogTitle>
-                        <DialogDescription>感谢以下成员在各游戏版本中的建议与操作帮助(标注对应游戏与版本;列表可上下滑动)</DialogDescription>
+                        <DialogDescription>感谢以下成员在各游戏版本中的建议与操作帮助(标注对应游戏与版本;列表可上下滑动);下方另列自愿贡献手写笔迹的玩家</DialogDescription>
                     </DialogHeader>
                     <ul className="space-y-1.5">
                         <li className="rounded-lg bg-muted/40 px-3 py-1.5">
@@ -369,6 +387,27 @@ export function HubPage() {
                             </span>
                         </li>
                     </ul>
+
+                    {/* v1.4.0 手写笔迹贡献榜(玩家结算页自愿勾选「进特别鸣谢」才署名) */}
+                    {contribThanks && (contribThanks.named.length > 0 || contribThanks.anon > 0) && (
+                        <div className="mt-3 rounded-xl border border-dashed p-3">
+                            <p className="text-xs font-semibold">手写笔迹贡献 · 错了个字</p>
+                            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+                                感谢以下玩家在结算页自愿贡献手写笔迹,帮助把手写识别做得更准。
+                            </p>
+                            <ul className="mt-2 space-y-1">
+                                {contribThanks.named.map((e) => (
+                                    <li key={e.name} className="text-xs">
+                                        <span className="font-semibold">@{e.name}</span>
+                                        <span className="text-muted-foreground"> 贡献了 {e.n} 张手写图片</span>
+                                    </li>
+                                ))}
+                                {contribThanks.anon > 0 && (
+                                    <li className="text-xs text-muted-foreground">感谢匿名玩家贡献了 {contribThanks.anon} 张手写图片</li>
+                                )}
+                            </ul>
+                        </div>
+                    )}
                 </DialogContent>
             </Dialog>
 

@@ -1,6 +1,7 @@
 /*
  * p了个s · 管理后台榜单管理 API(全部需管理会话)
- * 支持三款游戏独立榜单(化了个学 hlgx / 英了个语 ylgy / 错了个字 clgz):
+ * 支持七款游戏独立榜单(化了个学 hlgx / 英了个语 ylgy / 错了个字 clgz / 分了个类 flgl /
+ *   配了个平 plgp / 历了个史 llgs / 默了个写 mlgx), 各自独立 KV 前缀与排序规则:
  *   GET    /admin/api/rank?game=X&mode=Y[&q=昵称关键字]   → 榜单(含管理索引 key, 可搜索)
  *   DELETE /admin/api/rank?game=X&key=N&mode=Y            → 单条删除(按存储数组索引)
  *   DELETE /admin/api/rank?game=X&mode=Y|all              → 清空该游戏单难度 / 该游戏全部
@@ -16,6 +17,7 @@ const YLGY_MODES = ["easy", "normal", "hard"];
 const CLGZ_MODES = ["all"];
 const FLGL_MODES = ["easy", "normal", "hard"];
 const PLGP_MODES = ["easy", "normal", "hard"];
+const MLGX_MODES = ["easy", "normal", "hard"];
 
 /** 得分制排序(错了个字/分了个类): 得分↓ → 用时↑ */
 function clgzCmpKey(e) {
@@ -45,6 +47,9 @@ function plgpSort(entries) {
     });
 }
 
+/** 默了个写排序: 得分↓ → 用时↑ → 提示使用↑(与配了个平同构, 直接复用) */
+const mlgxSort = plgpSort;
+
 /** 历了个史排序: 得分↓ → 用时↑ → 提交次数↑ → 提示使用↑ */
 function llgsCmpKey(e) {
     return [-(e.score | 0), e.time | 0, e.attempts | 0, e.tools | 0];
@@ -66,6 +71,7 @@ const GAMES = {
     flgl: { label: "分了个类", modes: FLGL_MODES, prefix: "flgl:", sort: clgzSort },
     plgp: { label: "配了个平", modes: PLGP_MODES, prefix: "plgp:", sort: plgpSort },
     llgs: { label: "历了个史", modes: PLGP_MODES, prefix: "llgs:", sort: llgsSort },
+    mlgx: { label: "默了个写", modes: MLGX_MODES, prefix: "mlgx:", sort: mlgxSort },
 };
 
 async function loadMode(env, game, mode) {

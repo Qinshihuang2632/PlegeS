@@ -1,6 +1,6 @@
 /*
  * p了个s · 管理后台数据看板
- * 三款游戏榜单条目统计 / 总条目 / 活跃会话 / 最近审计事件
+ * 七款游戏榜单条目统计 / 总条目 / 活跃会话 / 最近审计事件
  */
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +9,7 @@ import { useAuth } from "../AuthContext";
 import { apiLogs, apiRanks } from "../api";
 import { actionLabel, fmtTs, type AuditEntry } from "../types";
 
-/** 五款游戏及其难度(用于看板统计) */
+/** 七款游戏及其难度(用于看板统计) */
 const GAME_STATS = [
     { game: "hlgx", label: "化了个学", modes: ["easy", "normal", "challenge", "extreme"] },
     { game: "ylgy", label: "英了个语", modes: ["easy", "normal", "hard"] },
@@ -17,6 +17,7 @@ const GAME_STATS = [
     { game: "flgl", label: "分了个类", modes: ["easy", "normal", "hard"] },
     { game: "plgp", label: "配了个平", modes: ["easy", "normal", "hard"] },
     { game: "llgs", label: "历了个史", modes: ["easy", "normal", "hard"] },
+    { game: "mlgx", label: "默了个写", modes: ["easy", "normal", "hard"] },
 ] as const;
 
 export function DashboardPage() {
@@ -61,7 +62,7 @@ export function DashboardPage() {
                 </p>
             </header>
 
-            {/* 三游戏统计卡片 */}
+            {/* 各游戏统计卡片 */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {GAME_STATS.map((g) => (
                     <Card key={g.game}>
@@ -88,7 +89,7 @@ export function DashboardPage() {
                         <p className="text-xs text-muted-foreground">全部榜单累计记录</p>
                     </div>
                     <div className="text-right text-xs text-muted-foreground">
-                        <p>游戏: 化了个学 / 英了个语 / 错了个字 / 分了个类 / 配了个平 / 历了个史</p>
+                        <p>游戏: 化了个学 / 英了个语 / 错了个字 / 分了个类 / 配了个平 / 历了个史 / 默了个写</p>
                         <p>管理会话有效期: 24 小时</p>
                         <p>审计日志上限: 500 条(自动滚动)</p>
                     </div>

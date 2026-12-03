@@ -57,6 +57,8 @@ const mockReq = (url, body, headers = {}) => {
             },
         },
         json: async () => body,
+        // 真实 Worker 的 Request 同时有 text()/json(); 笔迹贡献接口按原文读取以便限体积
+        text: async () => (body === null || body === undefined ? "" : typeof body === "string" ? body : JSON.stringify(body)),
     };
 };
 async function call(fn, ...args) {
@@ -531,6 +533,104 @@ check("管理端 plgp 榜单独立可见", r.status === 200 && r.data.rank.lengt
 r = await call(adminRank.onRequestDelete, adminReq3g("/admin/api/rank?game=plgp&mode=easy&key=3", "DELETE"));
 check("管理端 plgp 单条删除 → 200", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
 
+/* ---------- 12.58 历了个史(llgs) / 默了个写(mlgx): 管理端榜单接入 ----------
+ * 两款游戏此前未登记进 functions/admin/api/rank.js 的 GAMES, 管理端查询直接 400;
+ * 本段锁定「可见 + 排序 + 清空只动自己 KV 前缀」三条不变量。 */
+const llgsRank = await import(BASE + "functions/llgs/api/rank.js");
+const mlgxRank = await import(BASE + "functions/mlgx/api/rank.js");
+const postLlgs = makePost(llgsRank.onRequestPost, "http://x/llgs/api/rank", "llgs", ["easy", "normal", "hard"], "normal");
+const postMlgx = makePost(mlgxRank.onRequestPost, "http://x/mlgx/api/rank", "mlgx", ["easy", "normal", "hard"], "normal");
+await postLlgs({ mode: "easy", name: "历史甲", score: 5, time: 60, attempts: 3, tools: 1, version: "v1.3.1", platform: "desktop" });
+await postMlgx({ mode: "easy", name: "默写甲", score: 6, time: 120, tools: 1, version: "v1.1.1", platform: "desktop" });
+await postMlgx({ mode: "easy", name: "默写乙", score: 8, time: 150, tools: 0, version: "v1.1.1", platform: "desktop" });
+r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=llgs&mode=easy"));
+check("管理端 llgs 榜单独立可见", r.status === 200 && r.data.rank.length === 1 && r.data.rank[0].name === "历史甲", JSON.stringify(r.data));
+r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=mlgx&mode=easy"));
+check("管理端 mlgx 榜单可见且按 得分↓→用时↑→提示↑ 排序",
+      r.status === 200 && r.data.rank.length === 2
+      && r.data.rank.map((e) => e.name).join(",") === "默写乙,默写甲", JSON.stringify(r.data));
+r = await call(adminRank.onRequestDelete, adminReq3g("/admin/api/rank?game=mlgx&mode=easy", "DELETE"));
+check("管理端 清空 mlgx easy → 200", r.status === 200 && r.data.msg === "已清空 默了个写 easy 榜单", JSON.stringify(r.data));
+r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=mlgx&mode=easy"));
+check("清空后 mlgx easy 为空", r.status === 200 && r.data.rank.length === 0, JSON.stringify(r.data));
+r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=hlgx&mode=easy"));
+check("清空 mlgx 不影响 hlgx 榜单(前缀隔离)", r.data.rank.length === 1 && r.data.rank[0].name === "甲", JSON.stringify(r.data));
+
+/* ---------- 12.59 错了个字·玩家笔迹贡献(v1.4.0) ----------
+ * 锁定四条不变量: ①字段白名单重建(多余字段丢弃, 绝不落 IP)②IP 限频
+ * ③鸣谢榜汇总(署名/匿名分流)④管理端导出/删除需要会话 + 写审计。 */
+const strokesApi = await import(BASE + "functions/clgz/api/strokes.js");
+const adminContrib = await import(BASE + "functions/admin/api/contrib.js");
+const mkSample = (char, judge = "wrong", extra = {}) => ({
+    char, kind: "artifact", recognized: "广场", sysJudge: judge,
+    canvas: [280, 280], strokes: [[[0.1, 0.2], [0.3, 0.4], [0.5, 0.6]]], ...extra,
+});
+const postStrokes = (body, ip) => call(strokesApi.onRequestPost, {
+    request: mockReq("http://x/clgz/api/strokes", body, { "X-Forwarded-For": ip }), env,
+});
+
+r = await postStrokes({
+    v: 1, writer: "wtest1", device: "finger", credit: true, name: "测试贡献者",
+    samples: [mkSample("馏"), mkSample("锥", "correct")],
+}, "ct-ip-1");
+check("笔迹贡献 POST → 200 且返回条数", r.status === 200 && r.data.ok === true && r.data.n === 2, JSON.stringify(r.data));
+
+// 夹带多余字段(ip/ts/ua/畸形样本) → 白名单重建后不得出现在落库记录里
+r = await postStrokes({
+    v: 1, writer: "wtest2", device: "stylus", credit: false, ip: "9.9.9.9", ua: "evil-agent",
+    samples: [
+        mkSample("馏", "wrong", { ip: "8.8.8.8", ts: 1700000000000, nickname: "偷传的昵称" }),
+        { char: "ab", kind: "artifact", strokes: [[[0, 0]]] },   // 非单字 → 丢弃
+        { char: "锥", kind: "artifact", strokes: [] },            // 无笔画 → 丢弃
+    ],
+}, "ct-ip-2");
+check("笔迹贡献 POST 畸形样本被丢弃(只留 1 条)", r.status === 200 && r.data.n === 1, JSON.stringify(r.data));
+
+r = await postStrokes({ v: 1, writer: "wtest3", device: "mouse", credit: true, name: "匿名甲", samples: [mkSample("镏")] }, "ct-ip-3");
+check("笔迹贡献 POST 第二个贡献者 → 200", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
+
+// IP 限频(同 IP 立即再提交)
+r = await postStrokes({ v: 1, writer: "wtest1", device: "finger", credit: false, samples: [mkSample("醛")] }, "ct-ip-1");
+check("笔迹贡献 同 IP 60s 内重复提交 → 429", r.status === 429, JSON.stringify(r.data));
+
+// 全部样本非法 → 400
+r = await postStrokes({ v: 1, writer: "wtest4", samples: [{ char: "？", strokes: [[[0, 0]]] }] }, "ct-ip-4");
+check("笔迹贡献 无可用样本 → 400", r.status === 400, JSON.stringify(r.data));
+
+// 超大包 → 400
+r = await postStrokes({ v: 1, writer: "wtest5", samples: [mkSample("馏", "wrong", { recognized: "x".repeat(20000) })] }, "ct-ip-5");
+check("笔迹贡献 请求体超限 → 400", r.status === 400, JSON.stringify(r.data));
+
+// 鸣谢榜汇总(署名/匿名分流)
+r = await call(strokesApi.onRequestGet, { request: mockReq("http://x/clgz/api/strokes"), env });
+const namedRows = r.data?.named ?? [];
+check("笔迹贡献 GET 汇总: 署名贡献者按条数汇总",
+      r.status === 200 && namedRows.some((x) => x.name === "测试贡献者" && x.n === 2),
+      JSON.stringify(r.data));
+check("笔迹贡献 GET 汇总: 匿名条数单独计数(不含署名)",
+      typeof r.data?.anon === "number" && r.data.anon === 1, JSON.stringify(r.data));
+
+// 管理端: 未登录拦截
+r = await call(adminContrib.onRequestGet, { request: mockReq("http://x/admin/api/contrib"), env });
+check("管理端笔迹 未登录 → 401", r.status === 401, JSON.stringify(r.data));
+
+// 管理端: 分片列表 + 详情(校验字段白名单真的落库干净)
+r = await call(adminContrib.onRequestGet, adminReq3g("/admin/api/contrib"));
+const shardKey = r.data?.shards?.[0]?.key;
+check("管理端笔迹 分片列表可见", r.status === 200 && Array.isArray(r.data.shards) && !!shardKey && r.data.shards[0].count >= 1, JSON.stringify(r.data));
+r = await call(adminContrib.onRequestGet, adminReq3g(`/admin/api/contrib?shard=${encodeURIComponent(shardKey)}`));
+const rec0 = (r.data?.records ?? []).find((x) => x.char === "馏" && x.writer === "wtest2");
+check("笔迹记录字段白名单: 无 ip/ts/ua/nickname 等多余字段",
+      r.status === 200 && !!rec0 && !("ip" in rec0) && !("ts" in rec0) && !("ua" in rec0) && !("nickname" in rec0),
+      JSON.stringify(rec0));
+
+// 管理端: 删除分片 → 审计 + 列表消失
+r = await call(adminContrib.onRequestDelete, adminReq3g(`/admin/api/contrib?shard=${encodeURIComponent(shardKey)}`, "DELETE"));
+check("管理端笔迹 删除分片 → 200", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
+r = await call(adminContrib.onRequestGet, adminReq3g("/admin/api/contrib"));
+check("管理端笔迹 删除后分片列表不再含该分片",
+      r.status === 200 && !(r.data.shards ?? []).some((x) => x.key === shardKey), JSON.stringify(r.data));
+
 /* ---------- 12.6 建议反馈: 玩家提交 / 限频 / 违禁词 / 鸣谢意愿 / 管理端查看删除 ---------- */
 reset();
 // 玩家提交(v2.5.5: 附带鸣谢意愿 credit)
@@ -554,6 +654,7 @@ check("反馈 另一玩家提交 → 200", r.status === 200 && r.data.ok === tru
 // v2.5.5 鸣谢意愿: credit=false 与不传字段分别存储
 r = await call(feedbackApi.onRequestPost, { request: mockReq("http://x/api/feedback", { name: "玩家丙", content: "排行榜希望分科排", credit: false }, { "X-Forwarded-For": "fb-ip-5" }), env });
 check("反馈 credit=false 提交 → 200", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
+const playerPostResp = r.data;   // v2.8.5: 留作「玩家侧响应不泄露 ip/ipHash」校验
 // 管理端查看
 r = await call(adminAuth.onRequestPost, { request: mockReq("http://x/admin/api/auth", { token: ADMIN_TOKEN }, { "X-Forwarded-For": "fb-mg-ip" }), env });
 const fbSid = (r.headers.get("set-cookie") || "").match(/hlgx_admin=([^;]+)/)[1];
@@ -562,9 +663,14 @@ r = await call(adminFeedback.onRequestGet, { request: mockReq("http://x/admin/ap
 check("管理端反馈 未登录 → 401", r.status === 401, JSON.stringify(r.data));
 r = await call(adminFeedback.onRequestGet, fbReq("/admin/api/feedback"));
 check("管理端反馈 已登录 → 3 条(新在前)", r.status === 200 && r.data.total === 3 && r.data.feedback[0].name === "玩家丙", JSON.stringify(r.data));
-check("反馈隐私(v2.8.0): 下发 ipHash 匿名标识, 不含真实 ip 字段",
-      r.data.feedback.every((e) => typeof e.ipHash === "string" && e.ipHash.length === 16 && !("ip" in e)),
+/* v2.8.5 口径变更: 应平台主需求恢复存储真实 ip(仅管理后台会话可见), ipHash 仍保留用于防刷对照。
+ * 原 v2.8.0 断言「不含 ip 字段」已失效 → 改为「管理端可见 ip + ipHash」, 并单独锁定玩家提交响应不泄露。 */
+check("反馈隐私(v2.8.5): 管理端可见真实 ip + ipHash 匿名标识",
+      r.data.feedback.every((e) => typeof e.ipHash === "string" && e.ipHash.length === 16 && typeof e.ip === "string"),
       JSON.stringify(r.data.feedback.map((e) => [e.name, e.ipHash, e.ip])));
+check("反馈隐私: 玩家提交响应不回传 ip/ipHash",
+      playerPostResp.ok === true && !("ip" in playerPostResp) && !("ipHash" in playerPostResp),
+      JSON.stringify(playerPostResp));
 check("反馈鸣谢意愿存储: 甲=true / 乙不传→无字段 / 丙=false",
       r.data.feedback.find((e) => e.name === "玩家甲").credit === true
       && r.data.feedback.find((e) => e.name === "玩家乙").credit === undefined

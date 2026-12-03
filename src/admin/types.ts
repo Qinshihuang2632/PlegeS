@@ -3,15 +3,16 @@ export type Platform = "mobile" | "desktop";
 
 export interface RankEntry {
     name: string;
-    hp: number;
+    hp?: number; // 血量制才有(化了个学/英了个语); 得分制(错了个字/分了个类/配了个平/历了个史/默了个写)无此字段
     time: number;
-    tools: number;
+    tools?: number; // 提示/技能使用次数; 错了个字/分了个类无此字段
+    attempts?: number; // 历了个史: 提交判定次数(失误)
     clears?: number; // v2.2.0: 成功消除组数(旧条目缺省 0)
     version?: string; // v2.2.0: 通关版本(旧条目无此字段)
     date: string;
     key: number; // 管理用索引(存储数组下标)
     platform?: Platform; // 手游/端游; 旧条目无此字段 = 端游
-    score?: number; // v1.0.0: 错了个字得分(手写正确字数)
+    score?: number; // 得分制游戏的得分(口径见各游戏 functions/<缩写>/api/rank.js)
 }
 
 export interface RankList {

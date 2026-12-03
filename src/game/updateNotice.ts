@@ -20,7 +20,8 @@ export const UPDATE_SEEN_KEY = "hlgx_update_seen";
 
 export const UPDATE_ITEMS: UpdateItem[] = [
     // 维护约定严格执行: 只列「本批」改动, 旧批条目清除
-    { tag: "错了个字", version: CLGZ_VERSION, text: "语文字科大扩充(+313):新增古诗文名句挖空手写——易错字与主旨句关键字,看原文缺的字凭记忆书写,AI 识别判定。" },
+    { tag: "错了个字", version: CLGZ_VERSION, text: "写错的时候不再把正确答案告诉你了——之前提示会直接说出该写哪个字,现在只告诉你自己写成了什么。凭记忆写才算数。" },
+    { tag: "错了个字", version: CLGZ_VERSION, text: "结算页多了一个「手写笔迹贡献」:愿意的话可以把你写的笔画匿名捐出来,帮把手写识别做得更准;愿意还可以用昵称进「特别鸣谢」。不勾选完全不影响玩和上榜。" },
 ];
 function hashId(str: string): string {
     let h = 5381;

@@ -14,6 +14,11 @@ import { cn } from "@/lib/utils";
 import { CLGZ_SUBJECTS, charsOfSubjects, type ClgzChar } from "./chars";
 import { HandwritingPad } from "./HandwritingPad";
 import { CLGZ_ARTIFACTS } from "./artifacts";
+import {
+    buildPayload, buildSample, deviceFromPointer, readContribPref, readCreditPref,
+    writeContribPref, writeCreditPref, writerId,
+    CONTRIB_MAX_SAMPLES, type ContribPref, type RawStroke, type SampleKind, type StrokeSample,
+} from "./contribution";
 import { judgeWithAiVariants as judgeWithAiApi } from "@/game/clgzAi";
 import { ClgzRules } from "./ClgzRules";
 import { detectPlatform } from "@/game/platform";
@@ -24,7 +29,8 @@ import { HLGX_Audio } from "@/game/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { CLGZ_VERSION } from "./version";
 
-const ROUNDS = 8;   // 每局题数
+const ROUNDS = 8;      // 每局题数
+const PAD_SIZE = 280;  // 手写板逻辑尺寸(归一化笔迹坐标时用, 必须与 HandwritingPad 的 size 一致)
 const NAME_KEY = "hlgx_name";   // 平台昵称(与化了个学/英了个语共享)
 
 interface ResultInfo {
@@ -71,7 +77,65 @@ export function ClgzPage() {
     const rankTokenRef = useRef("");   // v2.8.0: 一次性成绩提交凭证(开局申领, 提交时携带)
     const [elapsed, setElapsed] = useState(0);
 
+    /* ---------- v1.4.0 手写笔迹自愿贡献(方案见 docs/clgz_handwriting_contribution.md) ----------
+     * 红线: 默认不勾选; 只有玩家点「提交贡献」或此前显式选择「以后自动贡献」才会上传。
+     * 上传内容仅归一化笔画点序列 + 目标字 + 题型 + 系统判定 + 识别文本 + 画布尺寸 + 设备类型 + 随机代号。 */
+    const padStrokesRef = useRef<RawStroke[]>([]);   // 当前题的最新笔迹(手写板回调)
+    const pointerTypeRef = useRef("");               // 当前题首次落笔的指针类型(mouse/touch/pen)
+    const samplesRef = useRef<StrokeSample[]>([]);   // 本局已采集样本
+    const uploadedRef = useRef(false);               // 本局是否已上报(防重复)
+    const [contribPref, setContribPref] = useState<ContribPref | null>(() => readContribPref());
+    const [contribWanted, setContribWanted] = useState(false);   // 本次是否愿意贡献(默认不勾)
+    const [creditWanted, setCreditWanted] = useState(() => readCreditPref());   // 是否愿以昵称进入特别鸣谢榜(长期选择)
+    const [contribState, setContribState] = useState<"idle" | "sending" | "done" | "fail">("idle");
+    const [contribMsg, setContribMsg] = useState("");
+
     const cur = queue[idx];
+
+    /** 题型标签(仅用于样本分类, 不参与判定) */
+    const sampleKindOf = (c: ClgzChar): SampleKind =>
+        c.from ? "poem" : CLGZ_ARTIFACTS[c.word] ? "artifact" : "word";
+
+    /** 上报本局笔迹样本(失败静默, 绝不影响成绩与后续操作) */
+    const sendContribution = async (credit: boolean) => {
+        const samples = samplesRef.current;
+        if (samples.length === 0) return;
+        setContribState("sending");
+        setContribMsg("");
+        try {
+            const res = await fetch("/clgz/api/strokes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(buildPayload({
+                    writer: writerId(),
+                    device: deviceFromPointer(pointerTypeRef.current),
+                    credit,
+                    name,
+                    samples,
+                })),
+            });
+            const d = (await res.json().catch(() => ({}))) as { ok?: boolean; n?: number };
+            if (res.ok && d.ok) {
+                setContribState("done");
+                setContribMsg(`已贡献 ${d.n ?? samples.length} 条手写笔迹,谢谢!`);
+            } else {
+                setContribState("fail");
+                setContribMsg("贡献未成功,不影响本局成绩");
+            }
+        } catch {
+            setContribState("fail");
+            setContribMsg("网络异常,贡献未成功(不影响本局成绩)");
+        }
+    };
+
+    /* 此前选过「以后自动贡献」→ 结算时自动上报一次(不弹 UI) */
+    useEffect(() => {
+        if (phase !== "result" || contribPref !== "always" || uploadedRef.current) return;
+        if (samplesRef.current.length === 0) return;
+        uploadedRef.current = true;
+        void sendContribution(creditWanted);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [phase, contribPref]);
 
     // 随机抽取 ROUNDS 个字(打乱顺序)
     const startGame = () => {
@@ -84,6 +148,15 @@ export function ClgzPage() {
         setWrong([]);
         setResult(null);
         submittedRef.current = false;
+        /* v1.4.0: 清空上一局的笔迹样本与贡献状态 */
+        samplesRef.current = [];
+        padStrokesRef.current = [];
+        pointerTypeRef.current = "";
+        uploadedRef.current = false;
+        setContribState("idle");
+        setContribMsg("");
+        setContribWanted(false);
+        setCreditWanted(readCreditPref());   // 鸣谢意愿是长期选择, 跨局沿用
         startAtRef.current = Date.now();
         setElapsed(0);
         setPhase("play");
@@ -111,7 +184,8 @@ export function ClgzPage() {
     const [aiChecking, setAiChecking] = useState(false);
     const [aiFeedback, setAiFeedback] = useState<string | null>(null);
 
-    const judgeWithAi = (imageBase64: string, target: string) => {
+    const judgeWithAi = (imageBase64: string, target: string, kind: SampleKind) => {
+        const strokeSnapshot = padStrokesRef.current;   // v1.4.0: 先快照笔迹, 判定期内不被清空影响
         setAiChecking(true);
         setAiFeedback(null);
         void (async () => {
@@ -122,14 +196,27 @@ export function ClgzPage() {
                 setAiFeedback("AI 识别暂不可用,请重新书写后再试,或点「下一题」");
                 return;
             }
+            /* v1.4.0 采集本条笔迹样本(判错样本最有价值: 其中混着 OCR 误判, 正是要修的目标) */
+            const sample = buildSample({
+                char: target,
+                kind,
+                recognized: d.recognized ?? "",
+                sysJudge: d.isTarget ? "correct" : "wrong",
+                size: PAD_SIZE,
+                strokes: strokeSnapshot,
+            });
+            if (sample) samplesRef.current = [...samplesRef.current, sample].slice(-CONTRIB_MAX_SAMPLES);
             if (d.isTarget) {
                 HLGX_Audio.correct();
                 setAiFeedback(`AI 识别为「${d.recognized || target}」——正确!`);
                 setTimeout(() => next(true), 600);
             } else {
                 HLGX_Audio.wrong();
+                /* v1.3.2 修复答案泄露: 判错提示曾把目标字直接回显(「不是目标字「馏」」),
+                   玩家据此可直接抄写通关; 图形题/古诗文题本就不展示答案, 提示里绝不能出现 target。
+                   只回显 AI 实际识别到的字(玩家自己写的), 不给应写的字。 */
                 setAiFeedback(d.recognized
-                    ? `AI 识别你写的是「${d.recognized}」——不是目标字「${target}」,可擦除重写`
+                    ? `AI 识别你写的是「${d.recognized}」——不是本题要写的字,可擦除重写`
                     : "书写难以辨认,请写规范一些(可擦除重写)");
             }
         })();
@@ -318,9 +405,11 @@ export function ClgzPage() {
                         )}
                     </div>
                     {/* key=idx 强制重挂载: 切换下一题时自动清空画布(与在下雨共同更新) */}
-                    <HandwritingPad key={idx} target={cur.ch}
+                    <HandwritingPad key={idx} target={cur.ch} size={PAD_SIZE}
                         hintText={cur.from ? "手写原文中缺失的字" : CLGZ_ARTIFACTS[cur.word] ? "看图,凭记忆书写对应的字" : undefined}
-                        onImage={(b64) => void judgeWithAi(b64, cur.ch)} />
+                        onStrokesChange={(s) => { padStrokesRef.current = s; }}
+                        onPointerType={(t) => { pointerTypeRef.current = t; }}
+                        onImage={(b64) => void judgeWithAi(b64, cur.ch, sampleKindOf(cur))} />
                     {aiChecking && (
                         <p className="text-center text-xs font-semibold text-muted-foreground" role="status">AI 识别中…</p>
                     )}
@@ -355,6 +444,75 @@ export function ClgzPage() {
                             <p className="font-semibold text-primary">超越 {result.surpassed} 名玩家</p>
                         ) : null}
                     </div>
+                    {/* v1.4.0 手写笔迹自愿贡献: 默认不勾选, 不勾 = 不上传; 只在本局确有笔迹时出现 */}
+                    {samplesRef.current.length > 0 && (
+                        <div className="mx-auto mt-4 max-w-sm rounded-xl border border-dashed bg-muted/30 p-3 text-left">
+                            {contribState === "done" ? (
+                                <p className="text-xs leading-relaxed text-muted-foreground">
+                                    {contribMsg}
+                                    {contribPref === null && (
+                                        <button type="button" className="ml-1 underline"
+                                            onClick={() => { writeContribPref("always"); setContribPref("always"); }}>
+                                            以后自动贡献
+                                        </button>
+                                    )}
+                                </p>
+                            ) : contribPref === "always" ? (
+                                <p className="text-xs leading-relaxed text-muted-foreground">
+                                    {contribState === "fail" ? contribMsg : `正在${creditWanted ? "以昵称署名" : "匿名"}贡献本局笔迹…`}
+                                    <button type="button" className="ml-1 underline"
+                                        onClick={() => { writeContribPref(null); setContribPref(null); setContribState("idle"); setContribMsg(""); }}>
+                                        取消以后自动贡献
+                                    </button>
+                                </p>
+                            ) : contribPref === "never" ? (
+                                <p className="text-xs text-muted-foreground">
+                                    你已选择不再贡献手写笔迹。
+                                    <button type="button" className="ml-1 underline"
+                                        onClick={() => { writeContribPref(null); setContribPref(null); }}>
+                                        恢复贡献
+                                    </button>
+                                </p>
+                            ) : (
+                                <>
+                                    <p className="text-xs font-semibold">帮我们把手写识别做得更准?</p>
+                                    <label className="mt-2 flex items-start gap-2 text-xs leading-relaxed">
+                                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0"
+                                            checked={contribWanted} onChange={(e) => setContribWanted(e.target.checked)} />
+                                        <span>愿意匿名贡献本局 {samplesRef.current.length} 条手写笔迹</span>
+                                    </label>
+                                    <p className="ml-6 mt-1 text-[11px] leading-snug text-muted-foreground">
+                                        只上传你写的笔画轨迹(坐标点),不包含昵称、IP 或任何身份信息。不勾选也能正常游戏与上榜。
+                                    </p>
+                                    <label className="mt-2 flex items-start gap-2 text-xs leading-relaxed">
+                                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0"
+                                            checked={creditWanted} disabled={!contribWanted}
+                                            onChange={(e) => setCreditWanted(e.target.checked)} />
+                                        <span>
+                                            愿以「{name.trim() || "匿名玩家"}」的身份进入「特别鸣谢」(只显示昵称与贡献条数)
+                                        </span>
+                                    </label>
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        <Button size="sm" disabled={!contribWanted || contribState === "sending"}
+                                            onClick={() => { writeCreditPref(creditWanted); void sendContribution(creditWanted); }}>
+                                            {contribState === "sending" ? "提交中…" : "提交贡献"}
+                                        </Button>
+                                        <button type="button" className="text-[11px] text-muted-foreground underline"
+                                            onClick={() => {
+                                                const p: ContribPref = contribWanted ? "always" : "never";
+                                                writeCreditPref(creditWanted);
+                                                if (contribWanted && contribState === "idle") void sendContribution(creditWanted);
+                                                writeContribPref(p);
+                                                setContribPref(p);
+                                            }}>
+                                            以后不再询问
+                                        </button>
+                                        {contribMsg && <span className="text-[11px] text-muted-foreground">{contribMsg}</span>}
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    )}
                     <div className="mt-5 flex justify-center gap-2">
                         <Button asChild variant="outline"><Link to="/hlgx/rank?game=clgz">查看排行榜</Link></Button>
                         <Button variant="secondary" onClick={() => setPhase("select")}>更换昵称,重新开始</Button>

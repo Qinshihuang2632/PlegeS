@@ -19,7 +19,7 @@
 | 配了个平 | plgp | **v1.0.8** | 方程式配平闯关,比例解判错,111 条审定题库 |
 | 历了个史 | llgs | **v1.3.1** | 事件卡点选+方位按键插入时间轴,240 条题库,困难同年并列 |
 | 默了个写 | mlgx | **v1.1.1** | 古诗文默写记忆:句对匹配/字池拼句(自由拼句)/篇章复原/缺字飞花令,全程点选无键盘 |
-| 平台 | — | **v2.9.8** | 合集主界面/排行榜/后台管理/建议反馈/更新日志弹窗 |
+| 平台 | — | **v2.9.9** | 合集主界面/排行榜/后台管理/建议反馈/更新日志弹窗 |
 
 **核心铁律:七款游戏 + 平台各自独立版本号,互不继承,严禁混淆。** 位置:
 - 化了个学:`APP_VERSION` 与平台 `PLATFORM_VERSION` 同在 `src/version.ts`
@@ -154,10 +154,11 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 文件:`src/game6/*`、`functions/mlgx/api/*`;KV `mlgx:*`
 - **题库审核稿:`docs/mlgx_bank_review.md`(+docx, 100 篇 361 句全量标注)等用户批注**——知识性内容(原句/cue/易错字/年份)一律以用户审定为准,不要擅自改
 
-### 平台 v2.9.8
+### 平台 v2.9.9
 - 主界面:7 游戏卡 + **2 个「敬请期待」空槽**;「玩法介绍」弹窗七个子页;「建议反馈」(昵称+内容+鸣谢意愿,POST /api/feedback);「特别鸣谢」;「更新日志」弹窗(只弹一次)
 - 管理后台 `/admin`(ADMIN_TOKEN 登录):数据看板/**榜单管理**/建议反馈/审计日志/会话管理/AI 检测(双作用域:英了个语 DeepSeek + 错了个字腾讯 OCR)/游玩记录/数据采集
-- **已知缺口:后台「榜单管理」与「数据看板」尚未接入 mlgx**(RanksPage GAMES 列表/接口映射/Dashboard 统计均缺)——需要时仿 llgs 三处连锁补齐
+- **v2.9.9 已补齐 mlgx 后台接入**(原「已知缺口」关闭):`functions/admin/api/rank.js` GAMES 增 `mlgx`(前缀 `mlgx:`、三档、排序 得分↓→用时↑→提示↑)、RanksPage 增 tab、Dashboard GAME_STATS 增统计
+- **v2.9.9 顺手修复**:后台得分制判断原只含 clgz/flgl,配了个平/历了个史误走血量分支显示「❤ undefined」;现统一为得分制(配了个平/默了个写标注「答对 N 题」),技能列按游戏是否含 `tools` 显示
 
 ---
 
@@ -209,10 +210,11 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 ## 八、当前待办清单(按优先级)
 
 1. **mlgx 题库审核批注落实**(docs/mlgx_bank_review.md;用户逐条批注后修订,改完跑测试再发布)
-2. **后台「榜单管理」「数据看板」接入 mlgx**(RanksPage GAMES/接口/模式 + DashboardPage 统计 + admin/api 映射)
-3. **错了个字 ML 训练启动**(用户攒数据中;数据齐后编写训练脚本,ONNX + 影子模式)
-4. **2 个空卡槽的新游戏**(候选见 docs/new_games_roadmap.md;地理「认了个图」设计稿在 docs/games_yuwen_dili_lishi.md 可直接用;缩写先问用户)
-5. 腾讯 OCR 成本监控(免费 1000 次/月;用量增长后优先推进自训模型)
+2. **错了个字 ML 训练启动**(用户攒数据中;数据齐后编写训练脚本,ONNX + 影子模式)
+3. **2 个空卡槽的新游戏**(候选见 docs/new_games_roadmap.md;地理「认了个图」设计稿在 docs/games_yuwen_dili_lishi.md 可直接用;缩写先问用户)
+4. 腾讯 OCR 成本监控(免费 1000 次/月;用量增长后优先推进自训模型)
+
+> ✅ 已完成(平台 v2.9.9, 2026-12-03):原第 2 项「后台榜单管理/数据看板接入 mlgx」—— 含 RanksPage tab / admin rank GAMES / Dashboard 统计三处连锁,顺手修复配了个平/历了个史得分列误走血量分支,并补 llgs/mlgx 管理端自测用例。
 
 ---
 

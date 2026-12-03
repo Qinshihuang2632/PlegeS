@@ -1,7 +1,10 @@
 /*
  * p了个s · 管理后台榜单管理
- * 游戏切换(化了个学/英了个语/错了个字/分了个类/配了个平, 各自独立)/ 难度切换 / 昵称搜索 /
- * 单条删除 / 清空当前难度 / 清空该游戏全部(均需确认弹窗, ✕ 可关)
+ * 游戏切换(七款游戏各自独立: 化了个学/英了个语/错了个字/分了个类/配了个平/历了个史/默了个写)/
+ * 难度切换 / 昵称搜索 / 单条删除 / 清空当前难度 / 清空该游戏全部(均需确认弹窗, ✕ 可关)
+ * v2.9.9: 接入默了个写; 得分制判断由「错了个字/分了个类」补齐到全部得分制游戏
+ *   (错了个字/分了个类/配了个平/历了个史/默了个写)—— 此前配了个平/历了个史误走血量分支,
+ *   表格显示「❤ undefined」。
  */
 import { useCallback, useEffect, useState } from "react";
 import { Search, Trash2 } from "lucide-react";
@@ -41,6 +44,11 @@ const GAMES = [
         { mode: "hard", label: "困难" },
     ] },
     { key: "plgp", label: "配了个平", modes: [
+        { mode: "easy", label: "简单" },
+        { mode: "normal", label: "标准" },
+        { mode: "hard", label: "困难" },
+    ] },
+    { key: "mlgx", label: "默了个写", modes: [
         { mode: "easy", label: "简单" },
         { mode: "normal", label: "标准" },
         { mode: "hard", label: "困难" },
@@ -98,14 +106,22 @@ export function RanksPage() {
         }
     };
 
-    const isScore = curGame === "clgz" || curGame === "flgl";   // 得分制游戏(错了个字/分了个类): 显示得分列、无技能列(plgp 有技能列)
+    /* 得分制游戏(排序均为 得分↓): 显示得分列而非血量列 */
+    const isScore = curGame === "clgz" || curGame === "flgl" || curGame === "plgp"
+        || curGame === "llgs" || curGame === "mlgx";
+    /* 是否带「提示/技能」计数(错了个字/分了个类无此字段) */
+    const hasTools = curGame !== "clgz" && curGame !== "flgl";
+    /* 得分口径: 配了个平/默了个写为「答对题数」, 其余为分数 */
+    const scoreByQuestion = curGame === "plgp" || curGame === "mlgx";
+    const scoreHeader = scoreByQuestion ? "答对" : "得分";
+    const scoreUnit = scoreByQuestion ? "题" : "分";
 
     return (
         <div className="mx-auto max-w-4xl space-y-4">
             <header className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <h1 className="text-xl font-extrabold">榜单管理</h1>
-                    <p className="mt-0.5 text-sm text-muted-foreground">三款游戏榜单独立管理:查看/搜索/删除记录,清榜操作全程留痕</p>
+                    <p className="mt-0.5 text-sm text-muted-foreground">七款游戏榜单独立管理:查看/搜索/删除记录,清榜操作全程留痕</p>
                 </div>
                 <div className="flex gap-2">
                     <Button variant="outline" size="sm" onClick={() => setConfirm({ type: "clearMode" })}>
@@ -117,7 +133,7 @@ export function RanksPage() {
                 </div>
             </header>
 
-            {/* 游戏切换(三款游戏独立榜单) */}
+            {/* 游戏切换(七款游戏独立榜单) */}
             <div className="flex justify-center gap-1 rounded-full bg-secondary/60 p-1 sm:justify-start sm:rounded-lg sm:bg-transparent sm:p-0">
                 {GAMES.map(({ key, label }) => (
                     <button
@@ -198,13 +214,13 @@ export function RanksPage() {
                                     <th className="px-4 py-2.5 font-semibold">昵称</th>
                                     <th className="px-4 py-2.5 font-semibold">平台</th>
                                     {isScore ? (
-                                        <th className="px-4 py-2.5 font-semibold">得分</th>
+                                        <th className="px-4 py-2.5 font-semibold">{scoreHeader}</th>
                                     ) : (
                                         <th className="px-4 py-2.5 font-semibold">{curGame === "ylgy" ? "血量(填写字母)" : "血量(消除组数)"}</th>
                                     )}
                                     <th className="px-4 py-2.5 font-semibold">用时</th>
                                     <th className="px-4 py-2.5 font-semibold">版本</th>
-                                    {!isScore && <th className="px-4 py-2.5 font-semibold">技能</th>}
+                                    {hasTools && <th className="px-4 py-2.5 font-semibold">{isScore ? "提示" : "技能"}</th>}
                                     <th className="px-4 py-2.5 font-semibold">上榜时间</th>
                                     <th className="px-4 py-2.5 text-right font-semibold">操作</th>
                                 </tr>
@@ -221,12 +237,12 @@ export function RanksPage() {
                                         </td>
                                         <td className="px-4 py-2.5">
                                             {isScore
-                                                ? `${e.score ?? 0} 分`
-                                                : `❤ ${e.hp}(${curGame === "ylgy" ? (e.clears ?? 0) + "字母" : (e.clears !== undefined ? e.clears + "组" : "—")})`}
+                                                ? `${e.score ?? 0} ${scoreUnit}`
+                                                : `❤ ${e.hp ?? "—"}(${curGame === "ylgy" ? (e.clears ?? 0) + "字母" : (e.clears !== undefined ? e.clears + "组" : "—")})`}
                                         </td>
                                         <td className="px-4 py-2.5 tabular-nums">{fmtTime(e.time)}</td>
                                         <td className="px-4 py-2.5 text-xs text-muted-foreground">{e.version || "旧版"}</td>
-                                        {!isScore && <td className="px-4 py-2.5">{e.tools}</td>}
+                                        {hasTools && <td className="px-4 py-2.5">{e.tools ?? 0}</td>}
                                         <td className="px-4 py-2.5 text-xs text-muted-foreground">{e.date}</td>
                                         <td className="px-4 py-2.5 text-right">
                                             <Button
@@ -261,7 +277,7 @@ export function RanksPage() {
                 }
                 description={
                     confirm?.type === "delete"
-                        ? `将删除 ${confirm.entry.name} 的记录(${isScore ? `得分 ${confirm.entry.score ?? 0}` : `血量 ${confirm.entry.hp}`} / 用时 ${fmtTime(confirm.entry.time)}),此操作不可撤销`
+                        ? `将删除 ${confirm.entry.name} 的记录(${isScore ? `${scoreHeader} ${confirm.entry.score ?? 0}` : `血量 ${confirm.entry.hp ?? "—"}`} / 用时 ${fmtTime(confirm.entry.time)}),此操作不可撤销`
                         : confirm?.type === "clearMode"
                             ? "该难度的全部记录将被清空,此操作不可撤销"
                             : `该游戏(${game.label})的全部难度记录将被清空,此操作不可撤销`
