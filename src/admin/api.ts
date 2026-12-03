@@ -1,7 +1,7 @@
 /*
  * 化了个学 · 管理后台 API 客户端
  */
-import type { AiConfig, AiProvider, AuditPage, FeedbackList, OcrConfig, PlayLogList, RankList, SessionInfo } from "./types";
+import type { AiConfig, AiProvider, AuditPage, ContribList, ContribRecord, FeedbackList, OcrConfig, PlayLogList, RankList, SessionInfo } from "./types";
 
 interface AiConfigResponse { config: AiConfig; providers: AiProvider[] }
 
@@ -156,5 +156,22 @@ export async function apiTestOcr(): Promise<{ ok: boolean; reachable: boolean; m
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "test" }),
     });
+    return j(res);
+}
+
+/* ---------- 玩家笔迹贡献(平台 v2.9.10) ---------- */
+
+export async function apiContribList(): Promise<ContribList | null> {
+    const res = await fetch("/admin/api/contrib");
+    return res.ok ? j<ContribList>(res) : null;
+}
+
+export async function apiContribShard(key: string): Promise<{ ok: boolean; shard: string; total: number; records: ContribRecord[] } | null> {
+    const res = await fetch(`/admin/api/contrib?shard=${encodeURIComponent(key)}`);
+    return res.ok ? j(res) : null;
+}
+
+export async function apiContribDelete(key: string): Promise<{ ok: boolean; msg?: string }> {
+    const res = await fetch(`/admin/api/contrib?shard=${encodeURIComponent(key)}`, { method: "DELETE" });
     return j(res);
 }

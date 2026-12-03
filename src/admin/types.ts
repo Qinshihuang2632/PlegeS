@@ -83,6 +83,31 @@ export interface PlayLogList {
     list: PlayLogEntry[];
 }
 
+/* 错了个字 · 玩家自愿贡献的笔迹样本(v1.4.0 采集 / 平台 v2.9.10 后台可见) */
+export interface ContribRecord {
+    char: string;
+    kind: "artifact" | "poem" | "word";
+    recognized: string;      // AI 当时的识别文本
+    sysJudge: "correct" | "wrong";
+    canvas: [number, number];
+    strokes: number[][][];   // 归一化坐标(0~1)的点序列
+    writer: string;          // 随机书写人代号
+    device: "finger" | "mouse" | "stylus";
+    credit: boolean;         // 是否选了实名(进鸣谢榜)
+    version: string;
+}
+
+export interface ContribShard {
+    key: string;   // clgz_contrib:<日期>:<序号>
+    count: number;
+}
+
+export interface ContribList {
+    ok: boolean;
+    shards: ContribShard[];
+    totals: { named: { name: string; n: number }[]; anon: number };
+}
+
 /* 错了个字 · 手写 OCR 配置(v1.1.0, 腾讯云通用手写体识别) */
 export interface OcrConfig {
     enabled: boolean;

@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils";
 import { detectPlatform } from "@/game/platform";
 import { HandwritingPad } from "@/game3/HandwritingPad";
 import { judgeWithAi } from "@/game/clgzAi";
+import { apiContribDelete, apiContribList, apiContribShard } from "../api";
+import { ConfirmDialog } from "../ConfirmDialog";
+import type { ContribList, ContribRecord } from "../types";
 import {
     BANK_CHARS, CLGZ_LABELS, allSamples, clearSamples, countByChar, exportJl,
     newUid, parseJl, putSample, putSamples, totalCount,
@@ -27,7 +30,7 @@ import {
 
 const WRITER_KEY = "clgz_ml_writer";
 
-type Tab = "collect" | "test";
+type Tab = "collect" | "test" | "contrib";
 
 export function ClgzDataPage() {
     const [tab, setTab] = useState<Tab>("collect");
@@ -43,6 +46,7 @@ export function ClgzDataPage() {
                 {([
                     { key: "collect", label: "采集笔迹" },
                     { key: "test", label: "识别测试" },
+                    { key: "contrib", label: "玩家贡献" },
                 ] as const).map(({ key, label }) => (
                     <button key={key} onClick={() => setTab(key)}
                         className={cn("flex-1 rounded-full px-3 py-1.5 text-sm font-semibold transition",
@@ -51,7 +55,7 @@ export function ClgzDataPage() {
                     </button>
                 ))}
             </div>
-            {tab === "collect" ? <CollectTab /> : <TestTab />}
+            {tab === "collect" ? <CollectTab /> : tab === "test" ? <TestTab /> : <ContribTab />}
         </div>
     );
 }
@@ -341,3 +345,208 @@ function TestTab() {
 
 /** 与 HandwritingPad 内部一致的笔迹类型(点序列) */
 type HandwritingPadStroke = { points: { x: number; y: number }[] };
+
+/* ============================================================================
+ * ③ 玩家贡献(平台 v2.9.10): 玩家在结算页自愿勾选「匿名 / 实名贡献」后提交的笔迹
+ * ----------------------------------------------------------------------------
+ * 与「采集笔迹」的区别: 那些是管理员自己写的、有五行(五分类)人工标签;
+ * 这里只有「系统当时判对/判错」+ AI 识别文本, 所以导出时 label 是**暂定值**,
+ * 并额外带 sysJudge / recognized / needsReview —— sysJudge=wrong 的样本里混着
+ * 「玩家真写错」和「OCR 误判」两类, 后者才是要修的, 必须人工/半自动复核后再进训练集。
+ * ========================================================================== */
+
+/** 玩家样本 → 与 clgz-character-data/samples/*.jsonl 同构的训练行(渲染脚本可直读) */
+function toTrainingLine(r: ContribRecord, shardKey: string, i: number) {
+    const size = r.canvas?.[0] || 280;
+    const day = shardKey.split(":")[1] ?? "";
+    return {
+        uid: `${r.char}-${r.sysJudge}-${r.writer}-${day}-${i}`,
+        char: r.char,
+        word: "",                                        // 玩家样本没有提示词
+        label: r.sysJudge === "correct" ? "correct" : "wrong_char",   // 暂定, 见上
+        device: r.device,
+        writer: r.writer,
+        canvasSize: size,
+        strokes: r.strokes.map((pts) => ({
+            points: pts.map(([x, y]) => ({ x: x * size, y: y * size })),
+        })),
+        savedAt: day,                                    // 只到日级: 采集端本就不存精确时间
+        /* 以下字段渲染脚本会忽略, 供清洗/复核用 */
+        source: "player",
+        kind: r.kind,
+        sysJudge: r.sysJudge,
+        recognized: r.recognized,
+        needsReview: r.sysJudge === "wrong",
+    };
+}
+
+function downloadText(name: string, content: string) {
+    const blob = new Blob([content], { type: "application/x-ndjson" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function ContribTab() {
+    const [list, setList] = useState<ContribList | null>(null);
+    const [confirmKey, setConfirmKey] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    const load = useCallback(async () => { setList(await apiContribList()); }, []);
+    useEffect(() => { void load(); }, [load]);
+
+    const exportShard = async (key: string) => {
+        setBusy(true);
+        try {
+            const d = await apiContribShard(key);
+            if (!d) { toast.error("导出失败,请重试"); return; }
+            downloadText(`${key.replace(/:/g, "_")}.jsonl`, d.records.map((r, i) => JSON.stringify(toTrainingLine(r, key, i))).join("\n"));
+            toast.success(`已导出 ${d.total} 条`);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const exportAll = async () => {
+        const shards = list?.shards ?? [];
+        if (shards.length === 0) { toast.error("还没有可导出的数据"); return; }
+        setBusy(true);
+        try {
+            const all: string[] = [];
+            for (const s of shards) {
+                const d = await apiContribShard(s.key);
+                if (d) all.push(...d.records.map((r, i) => JSON.stringify(toTrainingLine(r, s.key, i))));
+            }
+            downloadText(`clgz-player-samples-${new Date().toISOString().slice(0, 10)}.jsonl`, all.join("\n"));
+            toast.success(`已导出 ${all.length} 条`);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const removeShard = async (key: string) => {
+        setBusy(true);
+        try {
+            const r = await apiContribDelete(key);
+            if (r.ok) { toast.success(r.msg ?? "已删除"); void load(); }
+            else toast.error(r.msg ?? "删除失败");
+        } finally {
+            setBusy(false);
+            setConfirmKey(null);
+        }
+    };
+
+    const named = list?.totals.named ?? [];
+    const anon = list?.totals.anon ?? 0;
+    const shardCount = list?.shards.length ?? 0;
+    const totalSamples = list?.shards.reduce((s, x) => s + x.count, 0) ?? 0;
+
+    return (
+        <div className="space-y-4">
+            <div className="rounded-2xl border bg-card p-4 shadow-sm">
+                <p className="text-sm font-semibold">玩家自愿贡献的笔迹</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    玩家在结算页勾选「匿名贡献 / 实名贡献」后提交。这里的数据是<strong>实时汇总</strong>的——
+                    「特别鸣谢」弹窗直接读同一份汇总,<strong>不需要手动发布</strong>;此页只负责查看、导出训练用、以及清空。
+                </p>
+                <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-xl bg-muted/50 py-2">
+                        <p className="text-xl font-extrabold tabular-nums">{totalSamples}</p>
+                        <p className="text-[11px] text-muted-foreground">笔迹条数</p>
+                    </div>
+                    <div className="rounded-xl bg-muted/50 py-2">
+                        <p className="text-xl font-extrabold tabular-nums">{named.length}</p>
+                        <p className="text-[11px] text-muted-foreground">实名贡献者</p>
+                    </div>
+                    <div className="rounded-xl bg-muted/50 py-2">
+                        <p className="text-xl font-extrabold tabular-nums">{anon}</p>
+                        <p className="text-[11px] text-muted-foreground">匿名条数</p>
+                    </div>
+                </div>
+                {(named.length > 0 || anon > 0) && (
+                    <div className="mt-3 rounded-xl border border-dashed p-3">
+                        <p className="text-[11px] font-semibold text-muted-foreground">鸣谢榜当前展示效果</p>
+                        <ul className="mt-1 space-y-0.5">
+                            {named.map((e) => (
+                                <li key={e.name} className="text-xs">
+                                    <span className="font-semibold">@{e.name}</span>
+                                    <span className="text-muted-foreground"> 贡献了 {e.n} 张手写图片</span>
+                                </li>
+                            ))}
+                            {anon > 0 && <li className="text-xs text-muted-foreground">感谢匿名玩家贡献了 {anon} 张手写图片</li>}
+                        </ul>
+                    </div>
+                )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-muted-foreground">共 {shardCount} 个分片(按日期切分, 单分片上限 200 条)</p>
+                <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={() => void load()} disabled={busy}>刷新</Button>
+                    <Button size="sm" onClick={() => void exportAll()} disabled={busy || shardCount === 0}>
+                        <Download className="h-4 w-4" /> 导出全部 JSONL
+                    </Button>
+                </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+                {list === null ? (
+                    <div className="space-y-2 p-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
+                ) : list.shards.length === 0 ? (
+                    <p className="py-10 text-center text-sm text-muted-foreground">还没有玩家贡献数据</p>
+                ) : (
+                    <table className="w-full text-sm">
+                        <thead>
+                            <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
+                                <th className="px-4 py-2.5 font-semibold">分片</th>
+                                <th className="px-4 py-2.5 font-semibold">条数</th>
+                                <th className="px-4 py-2.5 text-right font-semibold">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {list.shards.map((s) => (
+                                <tr key={s.key} className="border-b border-muted/60 last:border-0">
+                                    <td className="px-4 py-2.5 font-mono text-xs">{s.key}</td>
+                                    <td className="px-4 py-2.5 tabular-nums">{s.count}</td>
+                                    <td className="px-4 py-2.5 text-right">
+                                        <Button variant="ghost" size="sm" disabled={busy} onClick={() => void exportShard(s.key)}>
+                                            <Download className="h-4 w-4" /> 导出
+                                        </Button>
+                                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"
+                                            disabled={busy} onClick={() => setConfirmKey(s.key)}>
+                                            <Eraser className="h-4 w-4" /> 删除
+                                        </Button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                )}
+            </div>
+
+            <p className="text-xs leading-relaxed text-muted-foreground">
+                导出的 JSONL 与「采集笔迹」同构(`char/label/device/writer/canvasSize/strokes`),可直接放进
+                <code className="mx-1 rounded bg-muted px-1">clgz-character-data/samples/</code>
+                并用 <code className="mx-1 rounded bg-muted px-1">scripts/render_clgz_samples.py</code> 渲染质检。
+                <br />
+                注意:玩家样本没有人工标签,`label` 是按<strong>系统当时判定</strong>填的暂定值;
+                <code className="mx-1 rounded bg-muted px-1">sysJudge=wrong</code> 的条目带
+                <code className="mx-1 rounded bg-muted px-1">needsReview: true</code>,其中混着「玩家真写错」与「OCR 误判」,
+                后者才是要修的样本,必须先复核再进训练集。
+            </p>
+
+            <ConfirmDialog
+                open={confirmKey !== null}
+                onOpenChange={(v) => { if (!v) setConfirmKey(null); }}
+                title="删除该分片?"
+                description={`将删除 ${confirmKey ?? ""} 的全部笔迹样本, 鸣谢榜的匿名条数不会回溯减少(汇总为累计值)。此操作不可撤销。`}
+                confirmText="删除"
+                destructive
+                onConfirm={() => { if (confirmKey) void removeShard(confirmKey); }}
+            />
+        </div>
+    );
+}

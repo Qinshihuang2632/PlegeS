@@ -120,13 +120,15 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 关键文件:`src/game2/*`;`functions/ylgy/api/rank.js`+`ai.js`
 - 状态:稳定;测试含 lcg 种子随机用例
 
-### 错了个字(clgz)v1.3.1 —— AI 手写判定(核心难点)
+### 错了个字(clgz)v1.4.1 —— AI 手写判定(核心难点)
 - 判定链:手写 Canvas → 白底 560px PNG → `/clgz/api/ai` → **腾讯云 GeneralHandwritingOCR**(`functions/_lib/tencentOcr.js`,TC3-HMAC-SHA256 手写零依赖签名;KV `clgz:ocr:config`;后台「AI 检测」页配 SecretId/SecretKey/Region)。**关键字段坑已修复:云响应字段 TextDetections(不是 TextItems);前端契约字段 recognized(不是 text)**。免费额度 1000 次/月,超量计费——长期方案见 ML 计划
 - 三题型(ClgzPage 题面分支:cur.from → artifact → 文字):
   1. **文字题干**(语文易错字词/生物/史地等):显示 word 与目标字大字
   2. **图形题**(v1.2.x):27 条目看图写名称中的字。`artifacts.tsx` 键=题库 word;每条目 `{node, tip}`;tip 类别必须写清(仪器名称/工具名称/器材名称/实验操作名称/图形名称/图中标记名称/生物名称/发育时期名称/磁场特殊物质/光线汇聚点)——物品图写物品名、操作图写操作名;素材 15 张来自 Wikimedia Commons(CREDITS.txt,可重跑管道 `scripts/fetch_clgz_images.py`)+12 个手绘 SVG;`HandwritingPad` 支持 `hintText` 覆盖占位语(图示/古诗文题不泄露字形)
   3. **古诗文挖空**(v1.3.0/1.3.1):语文科目并入 `buildPoemChars()` 自动派生(见下),题面给出处《篇名》+原文目标字挖空□,玩家凭记忆手写
 - **语文科目 = 40 条静态易错字词 + 313 条古诗文派生 = 353 条**(`chars.ts` 引入 `@/game6/bank`):每句 traps 全量 + `POEM_KEY_EXTRAS`(约 90 句人工挑的主旨句关键字)。**改默了个写题库即自动同步,勿再手动维护字表**
+- **玩家自愿贡献笔迹(v1.4.0 采集 / v1.4.1 选项修正 / 平台 v2.9.10 后台面板)**:结算页默认**不勾选**,玩家选「匿名贡献」或「实名贡献」(两者**并列互斥**,不是递进)后上传本局归一化笔画点序列 —— 不采集昵称(除非实名)、IP、UA、精确时间。接口 `POST /clgz/api/strokes`(限频/字段白名单重建/KV 日期分片),`GET` 供主界面「特别鸣谢」**实时**展示(无需发布操作);后台「数据采集 → 玩家贡献」页可查看/导出 JSONL/删除分片。方案与隐私红线见 `docs/clgz_handwriting_contribution.md`
+- **v1.3.2 修复**:判错提示曾把目标字直接回显(等于告诉答案),现只回显玩家自己写成的字
 - 判定收紧历史:v1.0.4 收紧/v1.0.5 放松/最终 v1.1.4 删除像素重合度算法(handwriting.ts 已删),AI 为唯一判定;OCR 不可用时提示重试,绝不本地判分
 - 后台「数据采集」页(`/admin/clgzdata`):笔迹采集(复用手写框,IndexedDB,导出 JSONL 存 `clgz-character-data/samples/`,gitignore)+识别测试(调腾讯 OCR 统计命中率导出报告)
 
