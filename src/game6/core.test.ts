@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
     EXAM_WEIGHT, FLOWER_COMMON_POOL, FLOWER_HARD_POOL, MLGX_LINES, MLGX_PIECES, countLinesWith, normalizeLine,
 } from "./bank";
-import { COUPLET_PAIRS, HINT_LIMIT, HP_MAX, MlgxGame, ORDER_WINDOWS, ROUND_TOTAL } from "./core";
+import { COUPLET_PAIRS, HINT_LIMIT, HP_MAX, MlgxGame, ORDER_WINDOWS, ROUND_TOTAL, nextOpenSegment } from "./core";
 
 /** 可复现随机源(LCG) */
 function lcg(seed: number): () => number {
@@ -384,5 +384,37 @@ describe("mlgx 对局逻辑(v2)", () => {
                 if (q.kind === "flower") expect(q.sentences.length).toBe(9);
             }
         }
+    });
+});
+
+/*
+ * 拼句分段落点(v1.1.2 修复「逗号被顶到行尾」):
+ * 每段容量由目标句的标点位置决定, 填满自动跳下一段; 点击任意段可回退。
+ * 回归背景: 原实现不限制每段字数, 玩家把整句 10 个字全塞进第一段,
+ * 渲染层把「千里孤坟，无处话凄凉」里的逗号顶到了整行末尾。
+ */
+describe("nextOpenSegment 拼句分段落点", () => {
+    it("全空时落在起始段", () => {
+        expect(nextOpenSegment([0, 0], [4, 4], 0)).toBe(0);
+        expect(nextOpenSegment([0, 0], [4, 4], 1)).toBe(1);
+    });
+
+    it("当前段已满则跳到下一个未满段", () => {
+        expect(nextOpenSegment([4, 0], [4, 4], 0)).toBe(1);
+        expect(nextOpenSegment([4, 2], [4, 4], 0)).toBe(1);
+    });
+
+    it("后面满了会环形回到前面的空段(玩家回点前一段时)", () => {
+        expect(nextOpenSegment([0, 4], [4, 4], 1)).toBe(0);
+    });
+
+    it("各段都填满返回 -1(不再允许落字, 只能删字或提交)", () => {
+        expect(nextOpenSegment([4, 4], [4, 4], 0)).toBe(-1);
+        expect(nextOpenSegment([4, 4], [4, 4], 1)).toBe(-1);
+    });
+
+    it("空段(连续标点)会被跳过, 不会吞字", () => {
+        expect(nextOpenSegment([0, 0, 0], [2, 0, 3], 0)).toBe(0);
+        expect(nextOpenSegment([2, 0, 0], [2, 0, 3], 0)).toBe(2);
     });
 });

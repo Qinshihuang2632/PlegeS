@@ -11,12 +11,18 @@
  * 文本务必准确; 修改须通过 core.test.ts 完整性校验。
  */
 
+/** 学段: 高中课标 / 初中课标 / 小学(仅作主题语料, 不参与常规出题) */
+export type MlgxStage = "primary" | "junior" | "high";
+/** 句中**确实出现**的主题名词类别(飞花令语料; 只描写不算, 详见 docs/mlgx_motif_corpus.md) */
+export type MlgxMotif = "星宿" | "乐器" | "花名" | "季节" | "颜色";
+
 export interface MlgxLineV2 {
     text: string;                       // 原句(含标点)
     key?: boolean;                      // 高频考点句(主旨/哲理/写景/抒情名句)
     cue?: string;                       // 理解性默写题干
     cont?: true;                        // 与数组中前一句在原文中紧邻且同自然段(只有标注了才能出「接下句/篇章复原」题)
     traps?: Record<string, string[]>;   // 易错字 → 干扰字(须为本句中的字, 干扰字不得在本句)
+    motifs?: MlgxMotif[];               // v1.2.0: 句中确实出现的主题名词(星宿/乐器/花名/季节/颜色)
 }
 
 export interface MlgxPiece {
@@ -24,16 +30,17 @@ export interface MlgxPiece {
     src: string;
     author: string;
     dynasty: string;
-    stage: "high" | "junior";           // 高中课标 / 初中课标
+    stage: MlgxStage;
     genre: "poem" | "prose";            // poem=韵文(可做句对匹配), prose=文言散文
     examObs?: { y: number; q: string; note?: string }[];   // 2017 改革以来默写考查记录(y=0=考查属实、年份待核)
+    motifOnly?: true;                   // v1.2.0: 仅作主题/飞花令语料, 不进入常规 8 题(小学篇目)
     lines: MlgxLineV2[];                // 高频可考句(按原文顺序)
 }
 
 export const EXAM_WEIGHT = 2;           // 真题考过的篇目抽取权重 ×2
 export const JUNIOR_WEIGHT = 0.5;       // 初中篇目出题概率 = 高中一般题目的 50%(用户 2026-10-03 指定)
 
-export const MLGX_PIECES: MlgxPiece[] = [
+const CORE_PIECES: MlgxPiece[] = [
     /* ================= 高中 · 文言文 ================= */
     {
         key: "《论语》十二章·孔子", src: "《论语》十二章", author: "孔子弟子", dynasty: "先秦", stage: "high", genre: "prose",
@@ -64,13 +71,14 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "学不可以已。", key: true, cue: "《劝学》开篇点明全文中心论点的一句" },
             { text: "君子博学而日参省乎己，则知明而行无过矣。", key: true, cue: "《劝学》中写君子广泛学习并每天反省自己、从而智慧明达的一句" },
-            { text: "青，取之于蓝，而青于蓝；冰，水为之，而寒于水。", key: true, cue: "《劝学》中以前后的超越比喻学习可以提升自己的一句" },
+            { text: "青，取之于蓝，而青于蓝；冰，水为之，而寒于水。", key: true, cue: "《劝学》中以前后的超越比喻学习可以提升自己的一句", motifs: ["颜色"] },
             { text: "故不积跬步，无以至千里；不积小流，无以成江海。", key: true, cue: "《劝学》中强调积累必须从点滴做起的一句", traps: { 跬: ["硅", "奎"] } },
             { text: "锲而舍之，朽木不折；锲而不舍，金石可镂。", key: true, cue: "《劝学》中对比刻与舍、强调坚持不懈的一句", traps: { 锲: ["契", "挈"], 镂: ["漏", "陋"] } },
             { text: "驽马十驾，功在不舍。", key: true, traps: { 驽: ["努", "弩"] } },
             { text: "假舆马者，非利足也，而致千里；假舟楫者，非能水也，而绝江河。", key: true, cue: "《劝学》中写借助车马舟楫可达远方横渡江河的一句", traps: { 楫: ["辑", "揖"] } },
             { text: "君子生非异也，善假于物也。", key: true, cue: "《劝学》中写君子天资无异于人、只是善于借助外物的一句" },
             { text: "积土成山，风雨兴焉；积水成渊，蛟龙生焉。", key: true, cue: "《劝学》中写积累可成就万物的一句", traps: { 蛟: ["姣", "跤"] } },
+            { text: "蟹六跪而二螯，非蛇鳝之穴无可寄托者，用心躁也。", key: true, cue: "《劝学》中以蟹为喻、说明用心浮躁则无处容身的句子", traps: { 螯: ["敖", "遨"], 鳝: ["善", "膳"] } },
         ],
     },
     {
@@ -88,6 +96,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "念高危，则思谦冲而自牧；惧满溢，则思江海下百川。", key: true, cue: "《谏太宗十思疏》中写居高位须谦逊自省的一句", traps: { 谦: ["歉", "兼"] } },
             { text: "简能而任之，择善而从之。", key: true, cue: "《谏太宗十思疏》中写用人唯才、择善而从的一句" },
             { text: "有善始者实繁，能克终者盖寡。", key: true, cue: "《谏太宗十思疏》中写善始者多、善终者少的一句" },
+            { text: "载舟覆舟，所宜深慎；奔车朽索，其可忽乎？", key: true, cue: "《谏太宗十思疏》中以水舟、朽索为喻、警示居安思危的句子", traps: { 覆: ["复", "履"] } },
         ],
     },
     {
@@ -111,6 +120,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "六王毕，四海一；蜀山兀，阿房出。", key: true, traps: { 兀: ["冗", "元"] } },
             { text: "廊腰缦回，檐牙高啄。", key: true, traps: { 缦: ["漫", "蔓"] } },
             { text: "鼎铛玉石，金块珠砾，弃掷逦迤。", key: true, traps: { 铛: ["当", "挡"] } },
+            { text: "有不见者，三十六年。", key: true },
             { text: "秦爱纷奢，人亦念其家。", key: true, cue: "《阿房宫赋》中写秦皇奢欲无度不顾百姓的一句", traps: { 纷: ["分", "芬"] } },
             { text: "奈何取之尽锱铢，用之如泥沙？", key: true, cue: "《阿房宫赋》中写秦人对财物搜刮无度的一句", traps: { 锱: ["资", "缁"], 铢: ["珠", "株"] } },
             { text: "灭六国者六国也，非秦也；族秦者秦也，非天下也。", key: true, cue: "《阿房宫赋》中论述六国与秦族灭根源的一句" },
@@ -122,6 +132,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "六国破灭，非兵不利，战不善，弊在赂秦。", key: true, cue: "《六国论》开篇提出中心论点的一句", traps: { 赂: ["洛", "路"] } },
             { text: "日削月割，以趋于亡。", key: true },
+            { text: "思厥先祖父，暴霜露，斩荆棘，以有尺寸之地。", key: true },
             { text: "今日割五城，明日割十城，然后得一夕安寝。", key: true, cue: "《六国论》中写割地苟安终不得安的一句" },
             { text: "以事秦之心礼天下之奇才，并力西向。", key: true, cue: "《六国论》中写六国抗秦应有之策的一句" },
             { text: "苟以天下之大，下而从六国破亡之故事，是又在六国下矣。", key: true, cue: "《六国论》结尾以天下视角警讽北宋的一句" },
@@ -138,8 +149,10 @@ export const MLGX_PIECES: MlgxPiece[] = [
         examObs: [{ y: 0, q: "全国卷", note: "寄蜉蝣于天地，渺沧海之一粟（高频）" }],
         lines: [
             { text: "清风徐来，水波不兴。", key: true },
-            { text: "白露横江，水光接天。", key: true },
+            { text: "月出于东山之上，徘徊于斗牛之间。", key: true, cue: "《赤壁赋》中写月出东山、缓缓行于斗宿牛宿之间的两句", motifs: ["星宿"] },
+            { text: "白露横江，水光接天。", key: true, motifs: ["颜色"] },
             { text: "纵一苇之所如，凌万顷之茫然。", key: true, cont: true },
+            { text: "飘飘乎如遗世独立，羽化而登仙。", key: true, cue: "《赤壁赋》中写泛舟超然、仿佛脱离尘世而成仙的两句" },
             { text: "寄蜉蝣于天地，渺沧海之一粟。", key: true, cue: "《赤壁赋》中写人于天地间渺小如虫蚁米粒的一句", traps: { 蜉: ["浮", "俘"], 粟: ["栗", "票"] } },
             { text: "哀吾生之须臾，羡长江之无穷。", key: true, cont: true },
             { text: "惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色。", key: true },
@@ -152,14 +165,14 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《项脊轩志》·归有光", src: "《项脊轩志》", author: "归有光", dynasty: "明", stage: "high", genre: "prose",
         lines: [
-            { text: "三五之夜，明月半墙，桂影斑驳。", key: true, traps: { 斑: ["班", "般"], 驳: ["驱"] } },
+            { text: "三五之夜，明月半墙，桂影斑驳。", key: true, traps: { 斑: ["班", "般"], 驳: ["驱"] }, motifs: ["花名"] },
             { text: "庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。", key: true, cue: "《项脊轩志》结尾借枇杷树寄托对亡妻思念的一句", traps: { 枇: ["批", "琵"], 杷: ["琶", "耙"], 亭: ["婷", "停"] } },
         ],
     },
     {
         key: "《子路、曾皙、冉有、公西华侍坐》·孔子", src: "《子路、曾皙、冉有、公西华侍坐》", author: "孔子弟子", dynasty: "先秦", stage: "high", genre: "prose",
         lines: [
-            { text: "莫春者，春服既成。", key: true },
+            { text: "莫春者，春服既成。", key: true, motifs: ["季节"] },
             { text: "浴乎沂，风乎舞雩，咏而归。", key: true, cue: "《侍坐》中写曾皙理想中浴水临风、咏歌而归图景的一句", traps: { 沂: ["析", "圻"], 雩: ["亏", "亏"] } },
             { text: "夫子哂之。", key: true, traps: { 哂: ["晒", "洒"] } },
             { text: "为国以礼，其言不让。", key: true },
@@ -177,6 +190,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "振长策而御宇内，吞二周而亡诸侯。", key: true },
             { text: "胡人不敢南下而牧马，士不敢弯弓而报怨。", key: true },
+            { text: "斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。", key: true, cue: "《过秦论》中写陈涉起义、天下豪杰纷纷响应的句子", traps: { 揭: ["竭", "碣"], 赢: ["羸", "嬴"] } },
             { text: "仁义不施而攻守之势异也。", key: true, cue: "《过秦论》结尾点明秦灭亡原因的一句" },
         ],
     },
@@ -190,6 +204,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《陈情表》·李密", src: "《陈情表》", author: "李密", dynasty: "晋", stage: "high", genre: "prose",
         lines: [
+            { text: "外无期功强近之亲，内无应门五尺之僮。", key: true },
             { text: "茕茕孑立，形影相吊。", key: true, cue: "《陈情表》中写孤苦无依、身影相伴的一句", traps: { 孑: ["子", "孓"] } },
             { text: "但以刘日薄西山，气息奄奄，人命危浅，朝不虑夕。", key: true, cue: "《陈情表》中写祖母病危的一句", traps: { 奄: ["掩", "淹"] } },
             { text: "臣无祖母，无以至今日；祖母无臣，无以终余年。", key: true, cue: "《陈情表》中写祖孙相依为命的一句" },
@@ -228,8 +243,8 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《登泰山记》·姚鼐", src: "《登泰山记》", author: "姚鼐", dynasty: "清", stage: "high", genre: "prose",
         lines: [
-            { text: "苍山负雪，明烛天南。", key: true, cue: "《登泰山记》中写雪照南天明亮如烛的一句" },
-            { text: "正赤如丹，下有红光动摇承之。", key: true },
+            { text: "苍山负雪，明烛天南。", key: true, cue: "《登泰山记》中写雪照南天明亮如烛的一句", motifs: ["颜色"] },
+            { text: "正赤如丹，下有红光动摇承之。", key: true, motifs: ["颜色"] },
         ],
     },
     {
@@ -257,11 +272,12 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《滕王阁序》·王勃", src: "《滕王阁序》", author: "王勃", dynasty: "唐", stage: "high", genre: "prose",
         lines: [
-            { text: "物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。", key: true },
-            { text: "潦水尽而寒潭清，烟光凝而暮山紫。", key: true, traps: { 潦: ["涝", "缭"] } },
+            { text: "星分翼轸，地接衡庐。", key: true, cue: "《滕王阁序》开篇写洪州星宿分野与地理连接的两句", motifs: ["星宿"] },
+            { text: "物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。", key: true, motifs: ["星宿"] },
+            { text: "潦水尽而寒潭清，烟光凝而暮山紫。", key: true, traps: { 潦: ["涝", "缭"] }, motifs: ["颜色"] },
             { text: "落霞与孤鹜齐飞，秋水共长天一色。", key: true, cue: "《滕王阁序》中被誉为千古绝唱的秋景名句", traps: { 鹜: ["骛"] } },
             { text: "渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。", key: true },
-            { text: "老当益壮，宁移白首之心；穷且益坚，不坠青云之志。", key: true, cue: "《滕王阁序》中写境遇虽困、志向愈坚的一句" },
+            { text: "老当益壮，宁移白首之心；穷且益坚，不坠青云之志。", key: true, cue: "《滕王阁序》中写境遇虽困、志向愈坚的一句", motifs: ["颜色"] },
         ],
     },
 
@@ -294,7 +310,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《涉江采芙蓉》·佚名", src: "《涉江采芙蓉》", author: "佚名", dynasty: "汉", stage: "high", genre: "poem",
         lines: [
-            { text: "涉江采芙蓉，兰泽多芳草。", key: true },
+            { text: "涉江采芙蓉，兰泽多芳草。", key: true, motifs: ["花名"] },
             { text: "采之欲遗谁？所思在远道。", key: true, cue: "《涉江采芙蓉》中写采花欲赠、所思在远方的一句", cont: true },
             { text: "同心而离居，忧伤以终老。", key: true, cue: "《涉江采芙蓉》结尾写同心离居、忧伤终老的一句" },
         ],
@@ -305,7 +321,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "对酒当歌，人生几何！", key: true, cue: "《短歌行》开篇感叹人生短暂的一句" },
             { text: "譬如朝露，去日苦多。", key: true, cont: true, cue: "《短歌行》中以朝露喻人生短促的一句" },
-            { text: "青青子衿，悠悠我心。", key: true, cue: "《短歌行》中借《诗经》写思慕贤才的一句", traps: { 衿: ["襟", "衾"] } },
+            { text: "青青子衿，悠悠我心。", key: true, cue: "《短歌行》中借《诗经》写思慕贤才的一句", traps: { 衿: ["襟", "衾"] }, motifs: ["颜色"] },
             { text: "明明如月，何时可掇？", key: true, traps: { 掇: ["辍", "缀"] } },
             { text: "越陌度阡，枉用相存。", key: true, traps: { 陌: ["佰", "百"] } },
             { text: "月明星稀，乌鹊南飞。", key: true, cue: "《短歌行》中写月夜乌鹊南飞的一句" },
@@ -319,7 +335,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "少无适俗韵，性本爱丘山。", key: true },
             { text: "误落尘网中，一去三十年。", key: true },
-            { text: "榆柳荫后檐，桃李罗堂前。", key: true },
+            { text: "榆柳荫后檐，桃李罗堂前。", key: true, motifs: ["花名"] },
             { text: "暧暧远人村，依依墟里烟。", key: true, cue: "《归园田居》中写远村依稀、炊烟袅袅的一句", traps: { 暧: ["暖", "嗳"], 墟: ["虚", "嘘"] } },
             { text: "狗吠深巷中，鸡鸣桑树颠。", key: true, traps: { 颠: ["巅", "掂"] } },
             { text: "久在樊笼里，复得返自然。", key: true, cue: "《归园田居》结尾写挣脱尘网重返自然的一句" },
@@ -336,7 +352,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《春江花月夜》·张若虚", src: "《春江花月夜》", author: "张若虚", dynasty: "唐", stage: "high", genre: "poem",
         lines: [
-            { text: "春江潮水连海平，海上明月共潮生。", key: true, cue: "《春江花月夜》开篇写明月随潮涌生的一句" },
+            { text: "春江潮水连海平，海上明月共潮生。", key: true, cue: "《春江花月夜》开篇写明月随潮涌生的一句", motifs: ["季节"] },
             { text: "江畔何人初见月？江月何年初照人？", key: true, cue: "《春江花月夜》中对宇宙人生发出哲思追问的一句", cont: true },
             { text: "人生代代无穷已，江月年年望相似。", key: true, traps: { 已: ["己", "巳"] }, cont: true },
             { text: "谁家今夜扁舟子？何处相思明月楼？", key: true, traps: { 扁: ["偏", "篇"] } },
@@ -347,10 +363,10 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《山居秋暝》·王维", src: "《山居秋暝》", author: "王维", dynasty: "唐", stage: "high", genre: "poem",
         examObs: [{ y: 0, q: "全国卷", note: "高频考查" }],
         lines: [
-            { text: "空山新雨后，天气晚来秋。", key: true },
+            { text: "空山新雨后，天气晚来秋。", key: true, motifs: ["季节"] },
             { text: "明月松间照，清泉石上流。", key: true, cue: "《山居秋暝》中写月照青松、泉流石上的一句", cont: true },
-            { text: "竹喧归浣女，莲动下渔舟。", key: true, cue: "《山居秋暝》中以声响与动态写浣女渔舟的一句", traps: { 喧: ["宣", "暄"] }, cont: true },
-            { text: "随意春芳歇，王孙自可留。", key: true, cont: true },
+            { text: "竹喧归浣女，莲动下渔舟。", key: true, cue: "《山居秋暝》中以声响与动态写浣女渔舟的一句", traps: { 喧: ["宣", "暄"] }, motifs: ["花名"], cont: true },
+            { text: "随意春芳歇，王孙自可留。", key: true, cont: true, motifs: ["季节"] },
         ],
     },
     {
@@ -362,7 +378,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "青泥何盘盘，百步九折萦岩峦。", key: true, traps: { 萦: ["莹", "萤"] } },
             { text: "剑阁峥嵘而崔嵬，一夫当关，万夫莫开。", key: true, cue: "《蜀道难》中写剑阁险要、易守难攻的一句", traps: { 峥: ["挣", "净"], 嵬: ["伟", "违"] } },
             { text: "侧身西望长咨嗟。", key: true, traps: { 咨: ["资", "姿"] } },
-            { text: "黄鹤之飞尚不得过，猿猱欲度愁攀援。", key: true, traps: { 猱: ["柔", "揉"] } },
+            { text: "黄鹤之飞尚不得过，猿猱欲度愁攀援。", key: true, traps: { 猱: ["柔", "揉"] }, motifs: ["颜色"] },
             { text: "飞湍瀑流争喧豗，砯崖转石万壑雷。", key: true },
             { text: "锦城虽云乐，不如早还家。", key: true },
         ],
@@ -382,9 +398,10 @@ export const MLGX_PIECES: MlgxPiece[] = [
         examObs: [{ y: 0, q: "全国卷", note: "天生我材必有用（高频）" }],
         lines: [
             { text: "君不见黄河之水天上来，奔流到海不复回。", key: true, cue: "《将进酒》开篇以黄河起兴感叹时光一去不返的一句" },
+            { text: "君不见高堂明镜悲白发，朝如青丝暮成雪。", key: true, cue: "《将进酒》中感叹时光催人老、青丝转眼成雪的两句", motifs: ["颜色"] },
             { text: "人生得意须尽欢，莫使金樽空对月。", key: true },
             { text: "天生我材必有用，千金散尽还复来。", key: true, cue: "《将进酒》中写自信豪迈的一句", traps: { 材: ["才", "财"] } },
-            { text: "钟鼓馔玉不足贵，但愿长醉不复醒。", key: true, traps: { 馔: ["撰", "篆"] } },
+            { text: "钟鼓馔玉不足贵，但愿长醉不复醒。", key: true, traps: { 馔: ["撰", "篆"] }, motifs: ["乐器"] },
             { text: "古来圣贤皆寂寞，惟有饮者留其名。", key: true },
             { text: "五花马，千金裘，呼儿将出换美酒，与尔同销万古愁。", key: true, cue: "《将进酒》结尾写散尽千金消万古愁的一句" },
         ],
@@ -403,7 +420,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         examObs: [{ y: 0, q: "全国卷", note: "出师未捷身先死（高频）" }],
         lines: [
             { text: "丞相祠堂何处寻？锦官城外柏森森。", key: true },
-            { text: "映阶碧草自春色，隔叶黄鹂空好音。", key: true, cont: true, traps: { 鹂: ["丽", "骊"] } },
+            { text: "映阶碧草自春色，隔叶黄鹂空好音。", key: true, cont: true, traps: { 鹂: ["丽", "骊"] }, motifs: ["季节"] },
             { text: "三顾频烦天下计，两朝开济老臣心。", key: true, cue: "《蜀相》中概括诸葛亮一生功业的一句", cont: true },
             { text: "出师未捷身先死，长使英雄泪满襟。", key: true, cue: "《蜀相》结尾写壮志未酬、英雄落泪的一句", cont: true, traps: { 襟: ["今", "禁"], 捷: ["婕", "睫"] } },
         ],
@@ -411,7 +428,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《客至》·杜甫", src: "《客至》", author: "杜甫", dynasty: "唐", stage: "high", genre: "poem",
         lines: [
-            { text: "舍南舍北皆春水，但见群鸥日日来。", key: true },
+            { text: "舍南舍北皆春水，但见群鸥日日来。", key: true, motifs: ["季节"] },
             { text: "花径不曾缘客扫，蓬门今始为君开。", key: true, cue: "《客至》中写喜迎客至的一句", traps: { 蓬: ["篷", "篷"] } },
             { text: "盘飧市远无兼味，樽酒家贫只旧醅。", key: true, cont: true, traps: { 飧: ["餐", "食"], 醅: ["陪", "培"] } },
             { text: "肯与邻翁相对饮，隔篱呼取尽余杯。", key: true, cont: true },
@@ -423,7 +440,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "风急天高猿啸哀，渚清沙白鸟飞回。", key: true, traps: { 渚: ["诸", "煮"] } },
             { text: "无边落木萧萧下，不尽长江滚滚来。", key: true, cue: "《登高》中写秋景苍茫辽阔、气势雄浑的一句", cont: true },
-            { text: "万里悲秋常作客，百年多病独登台。", key: true, cue: "《登高》中写漂泊多病、独自登台的一句", traps: { 作: ["做", "坐"] }, cont: true },
+            { text: "万里悲秋常作客，百年多病独登台。", key: true, cue: "《登高》中写漂泊多病、独自登台的一句", traps: { 作: ["做", "坐"] }, motifs: ["季节"], cont: true },
             { text: "艰难苦恨繁霜鬓，潦倒新停浊酒杯。", key: true, traps: { 鬓: ["宾", "滨"], 潦: ["涝", "缭"] }, cont: true },
         ],
     },
@@ -439,8 +456,9 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《琵琶行》·白居易", src: "《琵琶行》", author: "白居易", dynasty: "唐", stage: "high", genre: "poem",
         examObs: [{ y: 2026, q: "全国二卷", note: "五陵年少争缠头，一曲红绡不知数" }],
         lines: [
-            { text: "浔阳江头夜送客，枫叶荻花秋瑟瑟。", key: true, traps: { 荻: ["获", "狄"] } },
-            { text: "千呼万唤始出来，犹抱琵琶半遮面。", key: true, cue: "《琵琶行》中写琵琶女羞怯出场的名句" },
+            { text: "浔阳江头夜送客，枫叶荻花秋瑟瑟。", key: true, traps: { 荻: ["获", "狄"] }, motifs: ["季节"] },
+            { text: "千呼万唤始出来，犹抱琵琶半遮面。", key: true, cue: "《琵琶行》中写琵琶女羞怯出场的名句", motifs: ["乐器"] },
+            { text: "琵琶声停欲语迟。", key: true },
             { text: "转轴拨弦三两声，未成曲调先有情。", key: true, cue: "《琵琶行》中写调弦校音、情已先至的一句", traps: { 轴: ["舟", "压"] } },
             { text: "大弦嘈嘈如急雨，小弦切切如私语。", key: true, cue: "《琵琶行》中以比喻写弦音粗重与轻细的一句" },
             { text: "嘈嘈切切错杂弹，大珠小珠落玉盘。", key: true, cue: "《琵琶行》中写弦音交错如珠落玉盘的名句", cont: true },
@@ -448,6 +466,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "别有幽愁暗恨生，此时无声胜有声。", key: true, cue: "《琵琶行》中写无声胜有声的名句", traps: { 幽: ["悠", "忧"] } },
             { text: "东船西舫悄无言，唯见江心秋月白。", key: true },
             { text: "五陵年少争缠头，一曲红绡不知数。", key: true, cue: "《琵琶行》中写琵琶女当年受豪贵追捧的一句(2026 全国二卷考查)", traps: { 绡: ["宵", "销"] } },
+            { text: "我闻琵琶已叹息，又闻此语重唧唧。", key: true },
             { text: "同是天涯沦落人，相逢何必曾相识！", key: true, cue: "《琵琶行》中写诗人与琵琶女同病相怜的名句" },
             { text: "去来江口守空船，绕船月明江水寒。", key: true, cue: "《琵琶行》中写琵琶女独守空船的一句" },
             { text: "座中泣下谁最多？江州司马青衫湿。", key: true, cue: "《琵琶行》结尾写诗人泪湿青衫的一句", traps: { 湿: ["温", "嘘"] } },
@@ -457,7 +476,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《李凭箜篌引》·李贺", src: "《李凭箜篌引》", author: "李贺", dynasty: "唐", stage: "high", genre: "poem",
         lines: [
             { text: "吴丝蜀桐张高秋，空山凝云颓不流。", key: true, traps: { 凝: ["疑", "拟"] } },
-            { text: "昆山玉碎凤凰叫，芙蓉泣露香兰笑。", key: true, cue: "《李凭箜篌引》中以声写乐、惊天地泣鬼神的一句" },
+            { text: "昆山玉碎凤凰叫，芙蓉泣露香兰笑。", key: true, cue: "《李凭箜篌引》中以声写乐、惊天地泣鬼神的一句", motifs: ["花名"] },
             { text: "十二门前融冷光，二十三丝动紫皇。", key: true, traps: { 皇: ["黄", "煌"] } },
             { text: "女娲炼石补天处，石破天惊逗秋雨。", key: true, cue: "《李凭箜篌引》中写乐声惊天动地的一句", traps: { 娲: ["窝", "涡"] } },
         ],
@@ -466,8 +485,8 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《锦瑟》·李商隐", src: "《锦瑟》", author: "李商隐", dynasty: "唐", stage: "high", genre: "poem",
         examObs: [{ y: 2022, q: "新高考I卷", note: "沧海月明珠有泪，蓝田日暖玉生烟(待核)" }],
         lines: [
-            { text: "锦瑟无端五十弦，一弦一柱思华年。", key: true, cue: "《锦瑟》开篇借瑟弦写追忆年华的一句" },
-            { text: "庄生晓梦迷蝴蝶，望帝春心托杜鹃。", key: true, cue: "《锦瑟》中连用典故写迷惘哀怨的一句", cont: true },
+            { text: "锦瑟无端五十弦，一弦一柱思华年。", key: true, cue: "《锦瑟》开篇借瑟弦写追忆年华的一句", motifs: ["乐器"] },
+            { text: "庄生晓梦迷蝴蝶，望帝春心托杜鹃。", key: true, cue: "《锦瑟》中连用典故写迷惘哀怨的一句", cont: true, motifs: ["季节"] },
             { text: "沧海月明珠有泪，蓝田日暖玉生烟。", key: true, cue: "《锦瑟》中写美好事物可望而不可即的一句", traps: { 沧: ["苍", "仓"] }, cont: true },
             { text: "此情可待成追忆，只是当时已惘然。", key: true, traps: { 惘: ["罔", "网"] }, cont: true },
         ],
@@ -487,7 +506,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "烟柳画桥，风帘翠幕，参差十万人家。", key: true, cue: "《望海潮》中写烟柳画桥、人烟繁盛的一句(2025 全国一卷考查)", cont: true },
             { text: "云树绕堤沙，怒涛卷霜雪，天堑无涯。", key: true, cont: true, traps: { 堑: ["暂", "斩"] } },
             { text: "市列珠玑，户盈罗绮，竞豪奢。", key: true, traps: { 玑: ["机", "矶"] } },
-            { text: "重湖叠巘清嘉，有三秋桂子，十里荷花。", key: true, cue: "《望海潮》中写湖山桂荷的千古名句", cont: true, traps: { 巘: ["献", "溪"] } },
+            { text: "重湖叠巘清嘉，有三秋桂子，十里荷花。", key: true, cue: "《望海潮》中写湖山桂荷的千古名句", cont: true, traps: { 巘: ["献", "溪"] }, motifs: ["花名","季节"] },
         ],
     },
     {
@@ -544,7 +563,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《苏幕遮》·周邦彦", src: "《苏幕遮》", author: "周邦彦", dynasty: "宋", stage: "high", genre: "poem",
         lines: [
-            { text: "叶上初阳干宿雨，水面清圆，一一风荷举。", key: true, cue: "《苏幕遮》中写荷叶出水亭亭如举的一句" },
+            { text: "叶上初阳干宿雨，水面清圆，一一风荷举。", key: true, cue: "《苏幕遮》中写荷叶出水亭亭如举的一句", motifs: ["花名"] },
             { text: "五月渔郎相忆否？小楫轻舟，梦入芙蓉浦。", key: true, traps: { 楫: ["辑", "揖"], 浦: ["铺", "圃"] } },
         ],
     },
@@ -554,7 +573,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", key: true, cue: "《声声慢》开篇十四叠字写愁绪的一句", traps: { 凄: ["萋", "妻"] } },
             { text: "三杯两盏淡酒，怎敌他、晚来风急！", key: true, traps: { 盏: ["站", "浅"] } },
-            { text: "满地黄花堆积，憔悴损，如今有谁堪摘？", key: true, traps: { 憔: ["瞧", "樵"] } },
+            { text: "满地黄花堆积，憔悴损，如今有谁堪摘？", key: true, traps: { 憔: ["瞧", "樵"] }, motifs: ["花名"] },
             { text: "梧桐更兼细雨，到黄昏、点点滴滴。", key: true, cont: true },
             { text: "这次第，怎一个愁字了得！", key: true, cue: "《声声慢》结尾直抒愁怀的一句", cont: true },
         ],
@@ -572,7 +591,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《临安春雨初霁》·陆游", src: "《临安春雨初霁》", author: "陆游", dynasty: "宋", stage: "high", genre: "poem",
         lines: [
-            { text: "小楼一夜听春雨，深巷明朝卖杏花。", key: true, cue: "《临安春雨初霁》中写江南春色的名句" },
+            { text: "小楼一夜听春雨，深巷明朝卖杏花。", key: true, cue: "《临安春雨初霁》中写江南春色的名句", motifs: ["花名","季节"] },
             { text: "矮纸斜行闲作草，晴窗细乳戏分茶。", key: true, cont: true },
             { text: "素衣莫起风尘叹，犹及清明可到家。", key: true, cont: true },
         ],
@@ -626,7 +645,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《朝天子·咏喇叭》·王磐", src: "《朝天子·咏喇叭》", author: "王磐", dynasty: "明", stage: "high", genre: "poem",
         lines: [
-            { text: "喇叭，唢呐，曲儿小腔儿大。", key: true, cue: "《朝天子》中讽刺宦官装腔作势的一句", traps: { 唢: ["锁", "琐"] } },
+            { text: "喇叭，唢呐，曲儿小腔儿大。", key: true, cue: "《朝天子》中讽刺宦官装腔作势的一句", traps: { 唢: ["锁", "琐"] }, motifs: ["乐器"] },
         ],
     },
 
@@ -673,7 +692,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《饮酒·其五》·陶渊明", src: "《饮酒·其五》", author: "陶渊明", dynasty: "晋", stage: "junior", genre: "poem",
         lines: [
             { text: "问君何能尔？心远地自偏。", key: true },
-            { text: "采菊东篱下，悠然见南山。", key: true, cue: "《饮酒》中写物我两忘的千古名句", cont: true, traps: { 篱: ["离", "璃"] } },
+            { text: "采菊东篱下，悠然见南山。", key: true, cue: "《饮酒》中写物我两忘的千古名句", cont: true, traps: { 篱: ["离", "璃"] }, motifs: ["花名"] },
             { text: "山气日夕佳，飞鸟相与还。", key: true, cont: true },
             { text: "此中有真意，欲辨已忘言。", key: true, cont: true },
         ],
@@ -716,6 +735,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《春望》·杜甫", src: "《春望》", author: "杜甫", dynasty: "唐", stage: "junior", genre: "poem",
         lines: [
+            { text: "国破山河在，城春草木深。", key: true, cue: "《春望》开篇写国都残破而山河依旧、春城草木荒芜的两句" },
             { text: "感时花溅泪，恨别鸟惊心。", key: true, cue: "《春望》中借花鸟写忧国伤时的一句" },
             { text: "烽火连三月，家书抵万金。", key: true, cue: "《春望》中写战乱家信珍贵的一句", traps: { 抵: ["低", "底"] }, cont: true },
         ],
@@ -779,7 +799,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
     {
         key: "《雁门太守行》·李贺", src: "《雁门太守行》", author: "李贺", dynasty: "唐", stage: "junior", genre: "poem",
         lines: [
-            { text: "黑云压城城欲摧，甲光向日金鳞开。", key: true, cue: "《雁门太守行》中写大军压境的一句", traps: { 摧: ["催", "崔"] } },
+            { text: "黑云压城城欲摧，甲光向日金鳞开。", key: true, cue: "《雁门太守行》中写大军压境的一句", traps: { 摧: ["催", "崔"] }, motifs: ["颜色"] },
             { text: "报君黄金台上意，提携玉龙为君死。", key: true },
         ],
     },
@@ -810,7 +830,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         key: "《观沧海》·曹操", src: "《观沧海》", author: "曹操", dynasty: "汉", stage: "junior", genre: "poem",
         lines: [
             { text: "东临碣石，以观沧海。", key: true, traps: { 碣: ["竭", "揭"], 沧: ["苍", "仓"] } },
-            { text: "秋风萧瑟，洪波涌起。", key: true, traps: { 萧: ["箫", "潇"] } },
+            { text: "秋风萧瑟，洪波涌起。", key: true, traps: { 萧: ["箫", "潇"] }, motifs: ["季节"] },
             { text: "日月之行，若出其中；星汉灿烂，若出其里。", key: true, cue: "《观沧海》中写吞吐日月的大海的一句" },
         ],
     },
@@ -833,7 +853,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "几处早莺争暖树，谁家新燕啄春泥。", key: true, cue: "《钱塘湖春行》中写早春禽鸟的一句", traps: { 莺: ["鹰", "莹"], 燕: ["雁", "宴"], 啄: ["逐", "琢"] } },
             { text: "乱花渐欲迷人眼，浅草才能没马蹄。", key: true, traps: { 蹄: ["啼", "缔"] }, cont: true },
-            { text: "最爱湖东行不足，绿杨阴里白沙堤。", key: true, traps: { 堤: ["提", "题"] } },
+            { text: "最爱湖东行不足，绿杨阴里白沙堤。", key: true, traps: { 堤: ["提", "题"] }, motifs: ["颜色"] },
         ],
     },
     {
@@ -884,13 +904,14 @@ export const MLGX_PIECES: MlgxPiece[] = [
             { text: "阴风怒号，浊浪排空；日星隐曜，山岳潜形。", key: true, cue: "《岳阳楼记》中写洞庭风雨阴惨的一句", traps: { 曜: ["耀", "濯"], 号: ["嚎", "毫"] } },
             { text: "沙鸥翔集，锦鳞游泳。", key: true, traps: { 鳞: ["邻", "麟"] } },
             { text: "长烟一空，皓月千里。", key: true, traps: { 皓: ["浩", "洁"] } },
+            { text: "居庙堂之高则忧其民，处江湖之远则忧其君。", key: true, cue: "《岳阳楼记》中写无论身处朝堂还是江湖都心系君民的两句" },
             { text: "先天下之忧而忧，后天下之乐而乐。", key: true, cue: "《岳阳楼记》中写以天下为己任的名句" },
         ],
     },
     {
         key: "《爱莲说》·周敦颐", src: "《爱莲说》", author: "周敦颐", dynasty: "宋", stage: "junior", genre: "prose",
         lines: [
-            { text: "予独爱莲之出淤泥而不染，濯清涟而不妖。", key: true, cue: "《爱莲说》中写莲高洁不媚俗的一句", traps: { 濯: ["擢", "耀"], 涟: ["连", "链"] } },
+            { text: "予独爱莲之出淤泥而不染，濯清涟而不妖。", key: true, cue: "《爱莲说》中写莲高洁不媚俗的一句", traps: { 濯: ["擢", "耀"], 涟: ["连", "链"] }, motifs: ["花名"] },
         ],
     },
     {
@@ -898,6 +919,7 @@ export const MLGX_PIECES: MlgxPiece[] = [
         lines: [
             { text: "斯是陋室，惟吾德馨。", key: true, cue: "《陋室铭》点明主旨的一句", traps: { 馨: ["磬", "罄"] } },
             { text: "苔痕上阶绿，草色入帘青。", key: true },
+            { text: "谈笑有鸿儒，往来无白丁。", key: true, cue: "《陋室铭》中写往来者皆博学之士、无浅陋之人的两句" },
         ],
     },
     {
@@ -930,15 +952,144 @@ export interface MlgxLine {
     src: string;
     author: string;
     pieceKey: string;
-    stage: "high" | "junior";
+    stage: MlgxStage;
     genre: "poem" | "prose";
     examCount: number;              // 真题考查次数(篇目级) —— 页面显示「近年高考考查」徽标
     key?: boolean;
     cue?: string;
     traps?: Record<string, string[]>;
+    motifs?: MlgxMotif[];           // v1.2.0: 主题名词标签(星宿/乐器/花名/季节/颜色)
+    motifOnly?: true;               // v1.2.0: 仅作主题语料, 不参与常规出题
     neighbor?: { prev?: string; next?: string };   // 同篇相邻句
     contig?: boolean;               // 与数组前一句原文紧邻且同自然段(= MlgxLineV2.cont)
 }
+
+/* ============================================================================
+ * v1.2.0 主题语料(类飞花令): 句中必须**真的出现**该主题的名词, 只描写不算
+ * ----------------------------------------------------------------------------
+ * 判定规则与正反例见 docs/mlgx_motif_corpus.md:
+ *   ❌「转轴拨弦」轴/弦是部件  ❌「无边落木」句中没有「秋」  ❌「桃花潭水」是地名
+ *   ✅「玉笛」「琵琶」「万里悲秋」
+ * stage=primary 的篇目标 motifOnly, 只作主题/飞花令语料, 不进入常规 8 题 ——
+ * 否则高考玩家会在正式局里抽到《咏鹅》《春晓》。
+ * ========================================================================== */
+const MOTIF_PIECES: MlgxPiece[] = [
+    {
+        key: "《秋夕》·杜牧", src: "《秋夕》", author: "杜牧", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "天阶夜色凉如水，卧看牵牛织女星。", key: true, motifs: ["星宿"] }],
+    },
+    {
+        key: "《哥舒歌》·西鄙人", src: "《哥舒歌》", author: "西鄙人", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "北斗七星高，哥舒夜带刀。", key: true, motifs: ["星宿"] }],
+    },
+    {
+        key: "《赠卫八处士》·杜甫", src: "《赠卫八处士》", author: "杜甫", dynasty: "唐", stage: "high", genre: "poem",
+        lines: [{ text: "人生不相见，动如参与商。", key: true, motifs: ["星宿"] }],
+    },
+    {
+        key: "《迢迢牵牛星》·佚名", src: "《迢迢牵牛星》", author: "佚名", dynasty: "汉", stage: "high", genre: "poem",
+        lines: [{ text: "迢迢牵牛星，皎皎河汉女。", key: true, motifs: ["星宿"] }],
+    },
+    {
+        key: "《春夜洛城闻笛》·李白", src: "《春夜洛城闻笛》", author: "李白", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "谁家玉笛暗飞声，散入春风满洛城。", key: true, motifs: ["乐器", "季节"] }],
+    },
+    {
+        key: "《凉州词》·王之涣", src: "《凉州词》", author: "王之涣", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "羌笛何须怨杨柳，春风不度玉门关。", key: true, motifs: ["乐器", "季节"] }],
+    },
+    {
+        key: "《白雪歌送武判官归京》·岑参", src: "《白雪歌送武判官归京》", author: "岑参", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [
+            { text: "中军置酒饮归客，胡琴琵琶与羌笛。", key: true, motifs: ["乐器"] },
+            { text: "忽如一夜春风来，千树万树梨花开。", key: true, motifs: ["花名", "季节"] },
+        ],
+    },
+    {
+        key: "《渔家傲·秋思》·范仲淹", src: "《渔家傲·秋思》", author: "范仲淹", dynasty: "宋", stage: "junior", genre: "poem",
+        lines: [{ text: "羌管悠悠霜满地。", key: true, motifs: ["乐器", "季节"] }],
+    },
+    {
+        key: "《忆秦娥》·李白", src: "《忆秦娥》", author: "李白", dynasty: "唐", stage: "high", genre: "poem",
+        lines: [{ text: "箫声咽，秦娥梦断秦楼月。", key: true, motifs: ["乐器"] }],
+    },
+    {
+        key: "《寄扬州韩绰判官》·杜牧", src: "《寄扬州韩绰判官》", author: "杜牧", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "二十四桥明月夜，玉人何处教吹箫。", key: true, motifs: ["乐器"] }],
+    },
+    {
+        key: "《月夜忆舍弟》·杜甫", src: "《月夜忆舍弟》", author: "杜甫", dynasty: "唐", stage: "high", genre: "poem",
+        lines: [{ text: "戍鼓断人行，边秋一雁声。", key: true, motifs: ["乐器", "季节"] }],
+    },
+    {
+        key: "《晓出净慈寺送林子方》·杨万里", src: "《晓出净慈寺送林子方》", author: "杨万里", dynasty: "宋", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "接天莲叶无穷碧，映日荷花别样红。", key: true, motifs: ["花名", "颜色"] }],
+    },
+    {
+        key: "《过故人庄》·孟浩然", src: "《过故人庄》", author: "孟浩然", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "待到重阳日，还来就菊花。", key: true, motifs: ["花名"] }],
+    },
+    {
+        key: "《题都城南庄》·崔护", src: "《题都城南庄》", author: "崔护", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "人面桃花相映红。", key: true, motifs: ["花名", "颜色"] }],
+    },
+    {
+        key: "《惠崇春江晚景》·苏轼", src: "《惠崇春江晚景》", author: "苏轼", dynasty: "宋", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "竹外桃花三两枝，春江水暖鸭先知。", key: true, motifs: ["花名", "季节"] }],
+    },
+    {
+        key: "《游园不值》·叶绍翁", src: "《游园不值》", author: "叶绍翁", dynasty: "宋", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "满园春色关不住，一枝红杏出墙来。", key: true, motifs: ["花名", "季节"] }],
+    },
+    {
+        key: "《赏牡丹》·刘禹锡", src: "《赏牡丹》", author: "刘禹锡", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "唯有牡丹真国色，花开时节动京城。", key: true, motifs: ["花名"] }],
+    },
+    {
+        key: "《赠刘景文》·苏轼", src: "《赠刘景文》", author: "苏轼", dynasty: "宋", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "荷尽已无擎雨盖，菊残犹有傲霜枝。", key: true, motifs: ["花名"] }],
+    },
+    /* 说明: 《春晓》《观刈麦》虽是天然的"季节"语料, 但前者属考纲外小学篇目、
+       后者在既有版本中已被明确删除(core.test.ts 有回归锁), 故不回流。 */
+    {
+        key: "《秋词》·刘禹锡", src: "《秋词》", author: "刘禹锡", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "自古逢秋悲寂寥，我言秋日胜春朝。", key: true, motifs: ["季节"] }],
+    },
+    {
+        key: "《邯郸冬至夜思家》·白居易", src: "《邯郸冬至夜思家》", author: "白居易", dynasty: "唐", stage: "junior", genre: "poem",
+        lines: [{ text: "邯郸驿里逢冬至，抱膝灯前影伴身。", key: true, motifs: ["季节"] }],
+    },
+    {
+        key: "《咏鹅》·骆宾王", src: "《咏鹅》", author: "骆宾王", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "白毛浮绿水，红掌拨清波。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《咏柳》·贺知章", src: "《咏柳》", author: "贺知章", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "碧玉妆成一树高，万条垂下绿丝绦。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《渔歌子》·张志和", src: "《渔歌子》", author: "张志和", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "青箬笠，绿蓑衣，斜风细雨不须归。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《别董大》·高适", src: "《别董大》", author: "高适", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "千里黄云白日曛，北风吹雁雪纷纷。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《暮江吟》·白居易", src: "《暮江吟》", author: "白居易", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "一道残阳铺水中，半江瑟瑟半江红。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《绝句》·杜甫", src: "《绝句》", author: "杜甫", dynasty: "唐", stage: "primary", genre: "poem", motifOnly: true,
+        lines: [{ text: "两个黄鹂鸣翠柳，一行白鹭上青天。", key: true, motifs: ["颜色"] }],
+    },
+    {
+        key: "《江城子·密州出猎》·苏轼", src: "《江城子·密州出猎》", author: "苏轼", dynasty: "宋", stage: "junior", genre: "poem",
+        lines: [{ text: "会挽雕弓如满月，西北望，射天狼。", key: true, motifs: ["星宿"] }],
+    },
+];
+
+export const MLGX_PIECES: MlgxPiece[] = [...CORE_PIECES, ...MOTIF_PIECES];
 
 export const MLGX_LINES: MlgxLine[] = MLGX_PIECES.flatMap((p) => {
     const examCount = p.examObs?.length ?? 0;
@@ -954,6 +1105,8 @@ export const MLGX_LINES: MlgxLine[] = MLGX_PIECES.flatMap((p) => {
         key: l.key,
         cue: l.cue,
         traps: l.traps,
+        motifs: l.motifs,
+        motifOnly: p.motifOnly,
         neighbor: {
             prev: i > 0 ? p.lines[i - 1].text : undefined,
             next: i < p.lines.length - 1 ? p.lines[i + 1].text : undefined,

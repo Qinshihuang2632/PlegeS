@@ -9,6 +9,7 @@
  * 维护方式: 每次更新重写 UPDATE_ITEMS 为「本批」改动(玩家视角, 不写内部术语), 旧条目清除。
  */
 import { CLGZ_VERSION } from "@/game3/version";
+import { MLGX_VERSION } from "@/game6/version";
 
 export interface UpdateItem {
     tag: string;      // 游戏/平台名
@@ -22,6 +23,7 @@ export const UPDATE_ITEMS: UpdateItem[] = [
     // 维护约定严格执行: 只列「本批」改动, 旧批条目清除
     { tag: "错了个字", version: CLGZ_VERSION, text: "写错的时候不再把正确答案告诉你了——之前提示会直接说出该写哪个字,现在只告诉你自己写成了什么。凭记忆写才算数。" },
     { tag: "错了个字", version: CLGZ_VERSION, text: "结算页多了一个「手写笔迹贡献」:愿意的话可以把你写的笔画捐出来,帮把手写识别做得更准——两种方式二选一,匿名贡献,或用昵称实名贡献并进「特别鸣谢」。都不选完全不影响玩和上榜。" },
+    { tag: "默了个写", version: MLGX_VERSION, text: "题库扩到 404 句,还修了两个别扭的地方:字池拼句每段填满会自动跳到下一段,不再把逗号顶到行尾;篇章复原选满四句后不会再自己判分,等你点「提交判定」。" },
 ];
 function hashId(str: string): string {
     let h = 5381;

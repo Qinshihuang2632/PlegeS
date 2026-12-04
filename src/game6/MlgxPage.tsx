@@ -17,7 +17,7 @@ import { NameEntryDialog, storedIdentity } from "@/game/NameEntryDialog";
 import { reportPlayLog } from "@/game/playlog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { MLGX_VERSION } from "./version";
-import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, type MlgxQuestion } from "./core";
+import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与其他游戏共享)
 
@@ -389,18 +389,31 @@ function QuestionCard({ q, lockedRef, onSubmit, onTick }: {
         const chOf = (id: number) => q.pool.find((t) => t.id === id)?.ch ?? "";
         const flatPlaced: number[] = [];
         for (let gi = 0; gi < gaps; gi++) flatPlaced.push(...(byGap[gi] ?? []));
+        /** 各段应有字数(由目标句标点切分决定) */
+        const segLens = Array.from({ length: gaps }, (_, gi) => (segs[gi] ?? "").length);
         const submitTiles = () => {
             if (placedCount === 0 || lockedRef.current) return;
             onSubmit(flatPlaced, q.answerText);
         };
+        /** 落笔: 当前段已满则自动跳到下一个未满段; 填满后光标自动前移 ——
+         *  修复 v1.1.1 的显示错误: 原先不限制每段字数, 玩家把 10 个字全塞进第一段时,
+         *  原本在「千里孤坟」后的逗号会被顶到整行末尾(截图可见「千里孤坟无处话凄凉，」)。 */
         const tapTile = (id: number) => {
-            const ag = Math.min(activeGap, gaps - 1);
-            setByGap({ ...byGap, [ag]: [...(byGap[ag] ?? []), id] });
+            const filled = segLens.map((_, gi) => (byGap[gi] ?? []).length);
+            const cur = Math.min(activeGap, gaps - 1);
+            const target = filled[cur] < segLens[cur] ? cur : nextOpenSegment(filled, segLens, cur);
+            if (target < 0) return;   // 各段都已填满
+            const next = { ...byGap, [target]: [...(byGap[target] ?? []), id] };
+            setByGap(next);
+            const filledAfter = segLens.map((_, gi) => (next[gi] ?? []).length);
+            const after = filledAfter[target] < segLens[target] ? target : nextOpenSegment(filledAfter, segLens, target);
+            setActiveGap(after < 0 ? target : after);
             onTick();
         };
         const removeAt = (gi: number, pos: number) => {
             const arr = byGap[gi] ?? [];
             setByGap({ ...byGap, [gi]: arr.filter((_, k) => k !== pos) });
+            setActiveGap(gi);   // 删字后光标回到该段, 便于原地补写
             onTick();
         };
         return (
@@ -410,7 +423,7 @@ function QuestionCard({ q, lockedRef, onSubmit, onTick }: {
                     {q.examCount > 0 && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">近年高考考查</span>}
                 </p>
                 <p className="mb-1 mt-2 text-sm font-semibold leading-relaxed">{q.prompt}</p>
-                <p className="mb-3 text-xs text-muted-foreground">点选字块组成句子(不提示字数;标点已给出,点击标点把填写位置移到其后)</p>
+                <p className="mb-3 text-xs text-muted-foreground">点选字块组成句子(标点已给出;每段填满自动跳到下一段,点任意一段或标点可切换填写位置)</p>
                 {/* 答题行: 标点固定, 各段自由填字 */}
                 <div className="mb-4 flex flex-wrap items-end justify-center gap-x-0.5 gap-y-2">
                     {segs.slice(0, gaps).map((_, gi) => {
@@ -423,8 +436,9 @@ function QuestionCard({ q, lockedRef, onSubmit, onTick }: {
                                         onClick={() => { setActiveGap(gi); onTick(); }}
                                         className="px-0.5 text-2xl font-bold text-foreground/80">{puncts[gi - 1]}</button>
                                 )}
-                                <span className={cn("inline-flex min-w-10 flex-wrap items-center justify-end gap-0.5 border-b-2 px-0.5 pb-0.5",
-                                    active ? "border-primary" : "border-muted-foreground/40")}
+                                <span onClick={() => { setActiveGap(gi); onTick(); }}
+                                    className={cn("inline-flex min-w-10 cursor-text flex-wrap items-center justify-end gap-0.5 border-b-2 px-0.5 pb-0.5",
+                                        active ? "border-primary" : "border-muted-foreground/40")}
                                     aria-label={`第 ${gi + 1} 段${chars.length ? ",已填 " + chars.length + " 字" : "(空)"}`}>
                                     {chars.map((id, k) => (
                                         <button key={id} aria-label={`已填 ${chOf(id)}, 点击删除`}
@@ -499,7 +513,8 @@ function QuestionCard({ q, lockedRef, onSubmit, onTick }: {
                                     const next = [...picked, t];
                                     setPicked(next);
                                     onTick();
-                                    if (next.length === q.shown.length) setTimeout(() => onSubmit(next, q.correct.join("")), 200);
+                                    /* 修复: 原先选满 4 句会 200ms 后自动提交, 玩家没点按钮就被判分并跳题;
+                                       现在一律等玩家点「提交判定」(按钮在选满后才可用)。 */
                                 }}
                                 className={cn("rounded-xl border p-3 text-sm font-semibold transition",
                                     used ? "border-border/40 bg-muted/30 text-muted-foreground/30" : "border-border bg-card hover:border-primary/60 hover:bg-muted/60")}>

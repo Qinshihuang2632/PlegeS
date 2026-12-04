@@ -12,7 +12,7 @@
  */
 import {
     EXAM_WEIGHT, FLOWER_COMMON_POOL, FLOWER_HARD_POOL, JUNIOR_WEIGHT, MLGX_LINES, MLGX_PIECES, countLinesWith, normalizeLine,
-    type MlgxLine,
+    type MlgxLine, type MlgxStage,
 } from "./bank";
 
 export type MlgxMode = "easy" | "normal" | "hard";
@@ -105,15 +105,35 @@ function weightedPick<T>(items: readonly T[], weight: (x: T) => number, rng: () 
     return items[items.length - 1];
 }
 
-/** 抽取权重: 真题考过 ×EXAM_WEIGHT; 初中篇目 ×JUNIOR_WEIGHT(= 高中一般题目的 50%) */
-function lineWeight(l: { examCount: number; stage: "high" | "junior" }): number {
+/**
+ * 拼句题「分段填写」的落点计算(界面纯逻辑, 抽出来便于单测)
+ * @param filled 各段已填字数
+ * @param lens   各段应有字数(由目标句的标点位置决定)
+ * @param from   期望落点(当前光标所在段)
+ * @returns 从 from 起第一个没填满的段下标(环形查找); 全部填满返回 -1
+ */
+export function nextOpenSegment(filled: number[], lens: number[], from: number): number {
+    const n = lens.length;
+    if (n === 0) return -1;
+    const start = ((from % n) + n) % n;
+    for (let k = 0; k < n; k++) {
+        const gi = (start + k) % n;
+        if ((filled[gi] ?? 0) < (lens[gi] ?? 0)) return gi;
+    }
+    return -1;
+}
+
+/** 抽取权重: 真题考过 ×EXAM_WEIGHT; 初中篇目 ×JUNIOR_WEIGHT(= 高中一般题目的 50%);
+ *  小学语料(primary)只在主题/飞花令里用, 常规出题权重为 0 */
+function lineWeight(l: { examCount: number; stage: MlgxStage }): number {
+    if (l.stage === "primary") return 0;
     return (l.examCount > 0 ? EXAM_WEIGHT : 1) * (l.stage === "junior" ? JUNIOR_WEIGHT : 1);
 }
 
 /** 加权抽取一句 + 篇内 key 句优先 */
 function pickLine(rng: () => number, filter: (l: MlgxLine) => boolean): MlgxLine {
-    let cands = MLGX_LINES.filter(filter);
-    if (cands.length === 0) cands = MLGX_LINES.filter((l) => l.norm.length >= 4 && l.norm.length <= 9);
+    let cands = MLGX_LINES.filter((l) => !l.motifOnly && filter(l));
+    if (cands.length === 0) cands = MLGX_LINES.filter((l) => !l.motifOnly && l.norm.length >= 4 && l.norm.length <= 9);
     const line = weightedPick(cands, lineWeight, rng);
     if (!line.key && rng() < KEY_LINE_PROB) {
         const siblings = MLGX_LINES.filter((l) => l.pieceKey === line.pieceKey && filter(l) && l.key);
@@ -390,13 +410,14 @@ export class MlgxGame {
 /* ---------------- 紧邻关系派生表(只有 cont 标注的原文紧邻且同段句才进入) ---------------- */
 
 export interface CoupletPair {
-    src: string; author: string; examCount: number; stage: "high" | "junior";
+    src: string; author: string; examCount: number; stage: MlgxStage;
     given: string;      // 展示句
     answer: string;     // 应答句(与 given 原文紧邻)
 }
 
 /** 句对匹配合法联池: 紧邻上下句双向互为问答 */
 export const COUPLET_PAIRS: CoupletPair[] = MLGX_PIECES.flatMap((p) => {
+    if (p.motifOnly) return [];          // 小学主题语料不参与常规配对题
     const examCount = p.examObs?.length ?? 0;
     const out: CoupletPair[] = [];
     for (let i = 1; i < p.lines.length; i++) {
@@ -408,9 +429,10 @@ export const COUPLET_PAIRS: CoupletPair[] = MLGX_PIECES.flatMap((p) => {
 });
 
 /** 篇章复原合法窗口: 原文紧邻连续 ≥4 句的全部 4 句窗口 */
-export const ORDER_WINDOWS: { src: string; author: string; examCount: number; stage: "high" | "junior"; lines: string[] }[] = (() => {
-    const out: { src: string; author: string; examCount: number; stage: "high" | "junior"; lines: string[] }[] = [];
+export const ORDER_WINDOWS: { src: string; author: string; examCount: number; stage: MlgxStage; lines: string[] }[] = (() => {
+    const out: { src: string; author: string; examCount: number; stage: MlgxStage; lines: string[] }[] = [];
     for (const p of MLGX_PIECES) {
+        if (p.motifOnly) continue;       // 小学主题语料不参与常规排序题
         const examCount = p.examObs?.length ?? 0;
         let run: string[] = [];
         const flush = () => {

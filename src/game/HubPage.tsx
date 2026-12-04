@@ -353,7 +353,7 @@ export function HubPage() {
                         <li className="rounded-lg bg-muted/40 px-3 py-1.5">
                             <span className="font-semibold">@壹棵小玖菜</span>
                             <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
-                                化了个学 v2.1.8(题库修正)
+                                化了个学 v2.1.8(题库修正);默了个写 v1.2.0(理解性默写提法纠正 + 题库扩充建议)
                             </span>
                         </li>
                         <li className="rounded-lg bg-muted/40 px-3 py-1.5">
