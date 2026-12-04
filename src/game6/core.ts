@@ -180,21 +180,23 @@ export class MlgxGame {
         this.qs = this.buildRound();
     }
 
-    /** 每档题型配比(共 8 题): 简单 6句对+2短字池; 标准 2句对+4字池+2排序; 困难 1句对+4字池+2排序+1飞花令 */
+    /** 每档题型配比(共 8 题): 简单 6句对+2短字池; 标准 2句对+4字池+2排序;
+     *  困难 4字池+2排序+2飞花令(v1.2.2: 去掉句对匹配, 空出的 1 题给飞花令) */
     private mixFor(mode: MlgxMode): { couplet: number; tiles: number; order: number; flower: number } {
         if (mode === "easy") return { couplet: 6, tiles: 2, order: 0, flower: 0 };
         if (mode === "normal") return { couplet: 2, tiles: 4, order: 2, flower: 0 };
-        return { couplet: 1, tiles: 4, order: 2, flower: 1 };
+        return { couplet: 0, tiles: 4, order: 2, flower: 2 };
     }
 
     private buildRound(): MlgxQuestion[] {
         const mix = this.mixFor(this.mode);
         const used = new Set<string>();
+        const usedChars = new Set<string>();
         const qs: MlgxQuestion[] = [];
         for (let i = 0; i < mix.couplet; i++) this.pushCouplet(qs, used);
         for (let i = 0; i < mix.tiles; i++) this.pushTiles(qs, used);
         for (let i = 0; i < mix.order; i++) this.pushOrder(qs);
-        for (let i = 0; i < mix.flower; i++) this.pushFlower(qs);
+        for (let i = 0; i < mix.flower; i++) this.pushFlower(qs, usedChars);
         return shuffled(qs, this.rng);
     }
 
@@ -299,10 +301,14 @@ export class MlgxGame {
 
     /* ---- 缺字飞花令(原点选飞花令改版): 每句挖去一个字, 判断缺的字是否恰为令字 ----
        旧形式「点选含令字的句子」退化为考验眼力的扫描题; 改为挖空后凭记忆判断。 */
-    private pushFlower(qs: MlgxQuestion[]) {
+    private pushFlower(qs: MlgxQuestion[], usedChars: Set<string>) {
         const chars = [...FLOWER_COMMON_POOL, ...FLOWER_HARD_POOL]
             .filter((c) => { const n = countLinesWith(c); return n >= 3 && n <= 10; });
-        const char = chars[Math.floor(this.rng() * chars.length)] ?? FLOWER_COMMON_POOL[0];
+        // 同一局可能出 2 题飞花令(困难档): 优先避开已用过的令字, 避免两题几乎一样
+        const fresh = chars.filter((c) => !usedChars.has(c));
+        const pool = fresh.length > 0 ? fresh : chars;
+        const char = pool[Math.floor(this.rng() * pool.length)] ?? FLOWER_COMMON_POOL[0];
+        usedChars.add(char);
         const hitLines = MLGX_LINES.filter((l) => l.norm.includes(char));
         const missLines = MLGX_LINES.filter((l) => !l.norm.includes(char));
         const hitCount = Math.min(hitLines.length, 3 + Math.floor(this.rng() * 3));

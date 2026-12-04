@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
     EXAM_WEIGHT, FLOWER_COMMON_POOL, FLOWER_HARD_POOL, MLGX_LINES, MLGX_PIECES, countLinesWith, normalizeLine,
 } from "./bank";
-import { COUPLET_PAIRS, HINT_LIMIT, HP_MAX, MlgxGame, ORDER_WINDOWS, ROUND_TOTAL, nextOpenSegment } from "./core";
+import { COUPLET_PAIRS, HINT_LIMIT, HP_MAX, MlgxGame, ORDER_WINDOWS, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
 
 /** 可复现随机源(LCG) */
 function lcg(seed: number): () => number {
@@ -134,7 +134,17 @@ describe("mlgx 对局逻辑(v2)", () => {
             const count = (k: string) => g.qs.filter((q) => q.kind === k).length;
             if (mode === "easy") { expect(count("couplet")).toBe(6); expect(count("tiles")).toBe(2); }
             if (mode === "normal") { expect(count("couplet")).toBe(2); expect(count("tiles")).toBe(4); expect(count("order")).toBe(2); }
-            if (mode === "hard") { expect(count("tiles")).toBe(4); expect(count("order")).toBe(2); expect(count("flower")).toBe(1); }
+            // v1.2.2: 困难档去掉句对匹配, 改为 2 题飞花令
+            if (mode === "hard") { expect(count("couplet")).toBe(0); expect(count("tiles")).toBe(4); expect(count("order")).toBe(2); expect(count("flower")).toBe(2); }
+        }
+    });
+
+    it("困难档: 两题飞花令的令字必须不同(同一局不能出两道几乎一样的题)", () => {
+        for (let i = 0; i < 30; i++) {
+            const g = new MlgxGame("hard", lcg(200 + i));
+            const flowers = g.qs.filter((q) => q.kind === "flower") as Extract<MlgxQuestion, { kind: "flower" }>[];
+            expect(flowers.length).toBe(2);
+            expect(flowers[0].char).not.toBe(flowers[1].char);
         }
     });
 
