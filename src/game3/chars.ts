@@ -239,19 +239,29 @@ export const CLGZ_SUBJECTS: ClgzSubject[] = [
         ],
     },
     {
-        key: "histgeo",
-        label: "史地",
-        desc: "历史人物与地理地名",
+        key: "hist",
+        label: "历史",
+        desc: "历史人物与历史上著名的地点名",
         chars: [
             { ch: "嬴", word: "嬴政" }, { ch: "骞", word: "张骞" }, { ch: "奘", word: "玄奘" },
             { ch: "佗", word: "华佗" }, { ch: "昇", word: "毕昇" }, { ch: "窟", word: "莫高窟" },
-            { ch: "俑", word: "兵马俑" }, { ch: "煌", word: "敦煌" }, { ch: "鄱", word: "鄱阳湖" },
-            { ch: "疆", word: "新疆" }, { ch: "浙", word: "浙江" }, { ch: "徽", word: "安徽" },
-            { ch: "澳", word: "澳门" }, { ch: "噶", word: "准噶尔" }, { ch: "祁", word: "祁连山" },
-            { ch: "岷", word: "岷江" }, { ch: "喀", word: "喀斯特" }, { ch: "杭", word: "杭州" },
-            { ch: "锡", word: "无锡" }, { ch: "蚌", word: "蚌埠" }, { ch: "亳", word: "亳州" },
-            { ch: "赣", word: "江西(赣)" }, { ch: "邯", word: "邯郸" }, { ch: "汨", word: "汨罗江" },
-            { ch: "潋", word: "潋滟湖" },
+            { ch: "俑", word: "兵马俑" },
+            // 与地理交叉(既是历史名地, 也是地理地名)
+            { ch: "煌", word: "敦煌" }, { ch: "邯", word: "邯郸" }, { ch: "亳", word: "亳州" }, { ch: "汨", word: "汨罗江" },
+        ],
+    },
+    {
+        key: "geo",
+        label: "地理",
+        desc: "地形地貌与现代地名及其简称",
+        chars: [
+            { ch: "鄱", word: "鄱阳湖" }, { ch: "疆", word: "新疆" }, { ch: "浙", word: "浙江" },
+            { ch: "徽", word: "安徽" }, { ch: "澳", word: "澳门" }, { ch: "噶", word: "准噶尔" },
+            { ch: "祁", word: "祁连山" }, { ch: "岷", word: "岷江" }, { ch: "喀", word: "喀斯特" },
+            { ch: "杭", word: "杭州" }, { ch: "锡", word: "无锡" }, { ch: "蚌", word: "蚌埠" },
+            { ch: "赣", word: "江西(赣)" }, { ch: "潋", word: "潋滟湖" },
+            // 与历史交叉(既是现代地名, 也是历史名地)
+            { ch: "煌", word: "敦煌" }, { ch: "邯", word: "邯郸" }, { ch: "亳", word: "亳州" }, { ch: "汨", word: "汨罗江" },
         ],
     },
 ];

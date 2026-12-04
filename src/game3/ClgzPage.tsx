@@ -7,7 +7,7 @@
  * 榜单: 独立 API /clgz/api/rank, 排序 得分↓ → 用时↑ → 提交早者优先。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,14 @@ interface ResultInfo {
 }
 
 export function ClgzPage() {
-    const [subjects, setSubjects] = useState<string[]>(["chem"]);
+    /* v1.4.2 单科版: 学科子页用 /clgz?subject=xxx 进入, 该科目预选且锁定(不可多选) */
+    const [searchParams] = useSearchParams();
+    const lockedSubject = (() => {
+        const k = searchParams.get("subject");
+        return k && CLGZ_SUBJECTS.some((s) => s.key === k) ? k : null;
+    })();
+    const lockedLabel = CLGZ_SUBJECTS.find((s) => s.key === lockedSubject)?.label ?? "";
+    const [subjects, setSubjects] = useState<string[]>(() => (lockedSubject ? [lockedSubject] : ["chem"]));
     const [phase, setPhase] = useState<"select" | "play" | "result">("select");
     const [name, setName] = useState(() => localStorage.getItem(NAME_KEY)?.trim() || "");   // 当前生效昵称
     const [nameDraft, setNameDraft] = useState(() => localStorage.getItem(NAME_KEY)?.trim() || "");   // 输入框编辑值(未确认)
@@ -342,17 +349,24 @@ export function ClgzPage() {
             {phase === "select" && (
                 <div className="space-y-5">
                     <div className="rounded-2xl border bg-card p-5 shadow-sm">
-                        <h2 className="mb-1 text-lg font-bold">选择考察科目</h2>
-                        <p className="mb-4 text-sm text-muted-foreground">可单选或多选,所选科目共 {total} 字,每局随机抽 {Math.min(ROUNDS, total)} 字。</p>
+                        <h2 className="mb-1 text-lg font-bold">{lockedSubject ? "本局科目" : "选择考察科目"}</h2>
+                        <p className="mb-4 text-sm text-muted-foreground">
+                            {lockedSubject
+                                ? `当前为「${lockedLabel}」单科版,共 ${total} 字,每局随机抽 ${Math.min(ROUNDS, total)} 字。`
+                                : `可单选或多选,所选科目共 ${total} 字,每局随机抽 ${Math.min(ROUNDS, total)} 字。`}
+                        </p>
                         <div className="grid gap-2 sm:grid-cols-2">
                             {CLGZ_SUBJECTS.map((s) => {
                                 const on = subjects.includes(s.key);
+                                if (lockedSubject && !on) return null;   // 单科版: 只显示锁定的那一科
                                 return (
                                     <button
                                         key={s.key}
+                                        disabled={!!lockedSubject}
                                         onClick={() => setSubjects((prev) => on ? prev.filter((k) => k !== s.key) : [...prev, s.key])}
                                         className={cn(
                                             "rounded-xl border p-3 text-left transition",
+                                            lockedSubject ? "cursor-default" : "",
                                             on ? "border-primary bg-primary/10" : "border-border bg-card hover:bg-muted/50",
                                         )}
                                     >

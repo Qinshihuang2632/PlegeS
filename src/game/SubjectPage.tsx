@@ -1,0 +1,56 @@
+import { Link, useParams } from "react-router";
+import { Button } from "@/components/ui/button";
+import { PLATFORM_VERSION } from "@/version";
+import { findSubject } from "./subjects";
+
+/** 学科子页: /subject/:key —— 列出该学科的小游戏 */
+export function SubjectPage() {
+    const { key = "" } = useParams();
+    const subject = findSubject(key);
+
+    if (!subject) {
+        return (
+            <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-10 text-center">
+                <p className="text-lg font-bold">没有这个学科</p>
+                <Button asChild className="mt-4"><Link to="/">回到主界面</Link></Button>
+            </div>
+        );
+    }
+
+    return (
+        <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
+            <header className="mb-5 flex items-center gap-3">
+                <Button asChild variant="ghost" size="sm"><Link to="/">← 返回</Link></Button>
+                <span className="text-3xl leading-none" aria-hidden>{subject.char}</span>
+                <h1 className="text-xl font-bold">{subject.name}</h1>
+                <span className="ml-auto text-xs text-muted-foreground">{subject.games.length} 款</span>
+            </header>
+
+            <main className="grid gap-4 sm:grid-cols-2">
+                {subject.games.map((g) => (
+                    <Link
+                        key={g.title}
+                        to={g.to}
+                        className="group relative overflow-hidden rounded-2xl border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    >
+                        <h2 className="text-lg font-bold">{g.title}</h2>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{g.desc}</p>
+                        <span
+                            className={
+                                g.comingSoon
+                                    ? "mt-4 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
+                                    : "mt-4 inline-block rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success"
+                            }
+                        >
+                            {g.comingSoon ? "敬请期待" : "● 可玩"}
+                        </span>
+                    </Link>
+                ))}
+            </main>
+
+            <footer className="mt-8 text-center text-xs text-muted-foreground">
+                p了个s · 平台 {PLATFORM_VERSION}(仅供个人娱乐)
+            </footer>
+        </div>
+    );
+}
