@@ -22,8 +22,8 @@ describe("物质库", () => {
         expect(HLGX_SUBSTANCES.length).toBeGreaterThan(100);
     });
 
-    it("共8个类别(含混合物)", () => {
-        expect(Object.keys(HLGX_CATS).length).toBe(8);
+    it("共9个类别(含稀有气体与混合物)", () => {
+        expect(Object.keys(HLGX_CATS).length).toBe(9);
     });
 
     it("全部物质都有性质简介", () => {
@@ -145,8 +145,44 @@ describe("布局与分布", () => {
         const g = new HuaGame();
         const cnt: Record<string, number> = {};
         g.tiles.forEach(t => { cnt[t.sub.c] = (cnt[t.sub.c] || 0) + 1; });
-        expect(Object.keys(cnt).length).toBe(8);
+        expect(Object.keys(cnt).length).toBe(9);
         for (const v of Object.values(cnt)) expect(v).toBeGreaterThanOrEqual(3);
+    });
+
+    /* v2.3.16: 揭示规则 —— 只看得到「可点边界 + 再下一层」 */
+    it("开局只揭示『可点边界 + 下一层』(挑战布局: 4 尖端 + 16 张第二层)", () => {
+        const g = new HuaGame("extreme");
+        expect(g.tiles.filter(t => t.revealed).length).toBe(20);
+        expect(g.tiles.filter(t => t.revealed && !t.blocked).length).toBe(4);
+        // 第三层(36 张)上方全是"可见不可点", 只被它们压着 → 不揭示
+        expect(g.tiles.filter(t => t.L === 2).every(t => t.revealed)).toBe(false);
+        // 柱子(L3~L5, 与第三层完全重合)走竖列特例 → 不揭示
+        for (let L = 3; L <= 5; L++) {
+            expect(g.tiles.filter(t => t.L === L).every(t => !t.revealed)).toBe(true);
+        }
+        // 8×8 层被柱子压住 → 不揭示
+        expect(g.tiles.filter(t => t.L === 6).every(t => !t.revealed)).toBe(true);
+    });
+
+    it("清掉尖端后, 第二层变得可点, 第三层随之揭示", () => {
+        const g = new HuaGame("extreme");
+        for (const t of g.tiles.filter(t => t.L === 0)) expect(g.pickTile(t)).toBe("ok");
+        const l1 = g.tiles.filter(t => t.L === 1);
+        const l2 = g.tiles.filter(t => t.L === 2);
+        expect(l1.every(t => !t.blocked && t.revealed)).toBe(true);
+        /* 第二层仍是"可见不可点"(除非四角都没被 L1 压到 —— 角阵边缘会有点漏空) */
+        expect(l2.every(t => t.blocked)).toBe(true);
+        expect(l2.filter(t => t.revealed).length).toBeGreaterThan(l2.length / 2);
+    });
+
+    it("竖列特例: 完全重合的柱子必须整列清空才揭示", () => {
+        const g = new HuaGame("extreme");
+        const col = g.tiles.filter(t => t.L === 3 && t.x === 25 && t.y === 25);
+        expect(col.length).toBe(1);
+        expect(col[0].revealed).toBe(false);
+        // 柱子最上面那层(L5)也还没揭示——它被 L2 的完全重合块压着
+        const top = g.tiles.filter(t => t.L === 5 && t.x === 25 && t.y === 25)[0];
+        expect(top.revealed).toBe(false);
     });
 
     it("各类卡牌数 ≡0 或 ≡2 (mod 3), 永不≡1(避免剩1张卡死)", () => {
@@ -164,6 +200,39 @@ describe("布局与分布", () => {
         st.forEach(s => { cnt[s.c] = (cnt[s.c] || 0) + 1; });
         for (const v of Object.values(cnt)) {
             expect(v % 3, `挑战布局类别 ${JSON.stringify(cnt)} mod3=${v % 3}`).not.toBe(1);
+        }
+    });
+
+    /* v2.9.12: 同物质分散 —— 修复「同种物质贴在一起、随手就能凑三消」 */
+    it("同层紧贴的两张卡不会是同一物质(挑战布局 20 局, 冲突率 <0.5%)", () => {
+        let pairs = 0, clashes = 0;
+        for (let n = 0; n < 20; n++) {
+            const g = new HuaGame("extreme");
+            const ts = g.tiles;
+            for (let i = 0; i < ts.length; i++) {
+                for (let j = i + 1; j < ts.length; j++) {
+                    const a = ts[i], b = ts[j];
+                    if (a.L !== b.L) continue;
+                    if (Math.hypot(a.x - b.x, a.y - b.y) > 66) continue;
+                    pairs++;
+                    if (a.sub === b.sub) clashes++;
+                }
+            }
+        }
+        expect(pairs).toBeGreaterThan(1000);
+        expect(clashes / pairs).toBeLessThan(0.005);
+    });
+
+    it("同物质分散不改变类别配额(总数与各类数仍满足规则)", () => {
+        for (const mode of ["normal", "challenge", "extreme"] as const) {
+            const g = new HuaGame(mode);
+            const cnt: Record<string, number> = {};
+            g.tiles.forEach(t => { cnt[t.sub.c] = (cnt[t.sub.c] || 0) + 1; });
+            expect(Object.keys(cnt).length).toBe(9);
+            for (const v of Object.values(cnt)) {
+                expect(v).toBeGreaterThanOrEqual(3);
+                expect(v % 3).not.toBe(1);
+            }
         }
     });
 

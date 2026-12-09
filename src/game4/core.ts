@@ -34,17 +34,17 @@ export const FLGL_MODES: { mode: FlglMode; label: string }[] = [
 /** 出牌间隔(秒): 也即满载后留给玩家的清理时间(v1.1.7: 简单 5.5 / 标准 4 / 困难 2.5) */
 export const FLGL_INTERVAL: Record<FlglMode, number> = { easy: 5.5, normal: 4, hard: 2.5 };
 
-const ALL_CATS: Category[] = ["metal", "nonmetal", "oxide", "acid", "base", "salt", "organic", "mix"];
+const ALL_CATS: Category[] = ["metal", "noble", "nonmetal", "oxide", "acid", "base", "salt", "organic", "mix"];
 
 /**
- * 各难度可选类别(v1.1.4): 简单去掉「有机物/混合物」(6 类), 标准去掉「混合物」(7 类), 困难全 8 类。
+ * 各难度可选类别(v1.2.1): 简单去掉「有机物/混合物/稀有气体」(6 类), 标准去掉「混合物」(8 类), 困难全 9 类。
  * 均衡抽样在前 2×N 张内保证每类恰 2 张(N=该模式类别数), 其余随机类别。
  */
 /** 各难度可选类别(v1.1.4): 简单去掉「有机物/混合物」(6 类), 标准去掉「混合物」(7 类), 困难全 8 类。
  * 均衡抽样在前 2×N 张内保证每类恰 2 张(N=该模式类别数), 其余随机类别。
  */
 export const CATS_OF: Record<FlglMode, Category[]> = {
-    easy: ALL_CATS.filter((c) => c !== "organic" && c !== "mix"),
+    easy: ALL_CATS.filter((c) => c !== "organic" && c !== "mix" && c !== "noble"),
     normal: ALL_CATS.filter((c) => c !== "mix"),
     hard: ALL_CATS,
 };

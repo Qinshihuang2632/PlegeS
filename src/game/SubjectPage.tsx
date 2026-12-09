@@ -48,6 +48,17 @@ export function SubjectPage() {
                 ))}
             </main>
 
+            {/* 附属入口: 与排行榜/玩法介绍同款的小点击卡(目前只有化学有: 物质图鉴) */}
+            {subject.links && subject.links.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {subject.links.map((l) => (
+                        <Button key={l.to} asChild variant="outline" size="sm">
+                            <Link to={l.to}>{l.title}</Link>
+                        </Button>
+                    ))}
+                </div>
+            )}
+
             <footer className="mt-8 text-center text-xs text-muted-foreground">
                 p了个s · 平台 {PLATFORM_VERSION}(仅供个人娱乐)
             </footer>

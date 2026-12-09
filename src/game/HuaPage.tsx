@@ -29,9 +29,13 @@ import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "./playlog";
 import { BoardTile, TrayCell } from "./game-ui";
 import { GameRules } from "./GameRules";
+import { HLGX_DESC } from "./substances";
 import { useGame } from "./useGame";
 
 const TUTORIAL_KEY = "hlgx_tutorial_done_v1";
+
+/* v2.3.17: 长按预览 —— 移动端没有 hover, 长按卡牌把「名称+简介」显示在屏幕底部 */
+type PeekInfo = { n: string; desc: string; layer: number };
 
 /* 昵称记忆: 刷新/重进后预填上次输入, 无需重新打字(localStorage, 隐私模式降级为空) */
 const NAME_STORAGE_KEY = "hlgx_name";
@@ -76,6 +80,14 @@ export function HuaPage() {
     const [muted, setMuted] = useState(false);
     const [rulesOpen, setRulesOpen] = useState(false);
     const [shakeId, setShakeId] = useState<number | null>(null);
+    const [peek, setPeek] = useState<PeekInfo | null>(null);
+    const peekTimer = useRef<number | null>(null);
+    /* 长按预览: 松手/超时自动收起(移动端没有 hover, 不常驻) */
+    const showPeek = (sub: { n: string }, layer: number) => {
+        setPeek({ n: sub.n, desc: HLGX_DESC[sub.n] || "性质待补充", layer });
+        if (peekTimer.current !== null) window.clearTimeout(peekTimer.current);
+        peekTimer.current = window.setTimeout(() => setPeek(null), 1800);
+    };
     const [scale, setScale] = useState(1);
     const boardRef = useRef<HTMLDivElement>(null);
     const trayRef = useRef<HTMLDivElement>(null);
@@ -515,6 +527,7 @@ export function HuaPage() {
                             tile={t}
                             zIndex={10 + (game.layers.length - 1 - t.L)}
                             onClick={() => onPick(t)}
+                            onPeek={showPeek}
                             shake={shakeId === t.id}
                         />
                     ))}
@@ -756,6 +769,19 @@ export function HuaPage() {
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
+            {/* v2.3.17 长按预览条(移动端看简介的入口) */}
+            {peek && (
+                <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-1">
+                    <div className="mx-auto max-w-md rounded-xl border bg-card px-4 py-2.5 shadow-lg">
+                        <p className="text-sm font-semibold">
+                            {peek.n}
+                            <span className="ml-2 text-xs font-normal text-muted-foreground">第 {peek.layer} 层</span>
+                        </p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{peek.desc}</p>
+                    </div>
+                </div>
+            )}
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={headerName}

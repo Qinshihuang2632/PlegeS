@@ -42,6 +42,9 @@ export interface Tile {
     color: number;               // 位置决定配色(同层相邻不同色)
     removed: boolean;
     blocked: boolean;
+    /* v2.3.16: 是否揭示物质名 —— 只看得到「可点边界」以及它下面一层;
+       深层卡显示背面, 防止玩家按"下下层有我要的卡"定向点选 */
+    revealed: boolean;
 }
 
 /* 操作返回码: 供 UI 提示文案/音效使用(行为与旧版一致) */
@@ -153,7 +156,16 @@ export function slotColorIdx(r: number, c: number, L: number): number {
  * 按各类物质数量等比分配卡牌(取3的倍数), 保证任意物质出现概率近似相等,
  * 总数=棋盘槽数, 且各类卡牌数≡0或≡2(mod3)避免剩1张卡死
  */
-export function buildStack(total: number): Substance[] {
+/** 可注入随机源的洗牌(便于测试复现) */
+function shuffleBy<T>(arr: T[], rng: () => number): T[] {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+export function buildStack(total: number, rng: () => number = Math.random): Substance[] {
     const cats = Object.keys(HLGX_CATS) as Category[];
     const byCat: Record<string, Substance[]> = {};
     cats.forEach(c => { byCat[c] = HLGX_SUBSTANCES.filter(s => s.c === c); });
@@ -189,14 +201,65 @@ export function buildStack(total: number): Substance[] {
         }
     }
     if (diff < 0) counts[order[0]] += diff;  // 极边缘兜底(仅保证总数正确)
-    // 组卡: 每类随机洗牌后循环取物质(各物质出现近似均匀), 再全局打散
+    /* 组卡(v2.9.12): 类内「公平轮转」—— 每轮把该类物质重新打乱后各取一张,
+       确保**所有物质都用过一遍之后**才开始重复; 相比按权重随机的抽样, 这样重复数量最少,
+       且同一物质的重复不会挤在同几轮里(每轮顺序都不同)。
+       注意: 类内配额 counts[c] 由总卡数与该类物质数决定, 配额 > 物质数时重复不可避免,
+       但可以保证"重复的那几张尽量分散"——位置维度由 spreadSameSubstance() 继续处理。 */
     const stack: Substance[] = [];
     cats.forEach(c => {
-        const list = shuffleArr([...byCat[c]]);
-        for (let k = 0; k < counts[c]; k++) stack.push(list[k % list.length]);
+        const pool = byCat[c];
+        let bag: Substance[] = [];
+        for (let k = 0; k < counts[c]; k++) {
+            if (bag.length === 0) bag = shuffleBy([...pool], rng);   // 每轮重新洗牌
+            stack.push(bag.pop()!);
+        }
     });
-    shuffleArr(stack);
+    shuffleBy(stack, rng);
     return stack;
+}
+
+/**
+ * 同物质分散(v2.9.12): 把「同层、空间上贴在一起」的同物质卡牌拆开
+ * ------------------------------------------------------------------
+ * 判定用**像素距离**而非 r/c —— 挑战布局是四组独立的角阵, r/c 是各角自己的局部坐标,
+ * 跨角同 r/c 会被误判成邻居。
+ * @param tiles 已带坐标(L/x/y/size/sub)的卡牌数组, 原地交换 sub
+ * @returns 实际交换次数
+ */
+export function spreadSameSubstance<T extends { L: number; x: number; y: number; size: number; sub: Substance }>(
+    tiles: T[],
+    rng: () => number = Math.random,
+): number {
+    const NEAR = 116;                        // ≈ 两格(58×2): 同物质副本至少隔两格, 避免"一眼看到两块挨着"
+    const near = (a: T, b: T) => a.L === b.L && a !== b && Math.hypot(a.x - b.x, a.y - b.y) <= NEAR;
+    const clashAt = (pos: number, val: Substance) => tiles.some((t, i) => i !== pos && near(tiles[pos], t) && t.sub === val);
+
+    let total = 0;
+    for (let pass = 0; pass < 6; pass++) {
+        let fixed = 0;
+        for (let i = 0; i < tiles.length; i++) {
+            for (let j = i + 1; j < tiles.length; j++) {
+                if (tiles[i].sub !== tiles[j].sub || !near(tiles[i], tiles[j])) continue;
+                /* 换到一个远处的同类槽位: 换过去后两边都不能产生新的相邻同物质 */
+                const cand: number[] = [];
+                for (let k = 0; k < tiles.length; k++) {
+                    if (k === i || k === j) continue;
+                    if (tiles[k].sub === tiles[i].sub) continue;
+                    if (near(tiles[k], tiles[i])) continue;
+                    if (clashAt(k, tiles[i].sub)) continue;
+                    cand.push(k);
+                }
+                if (cand.length === 0) continue;
+                const k = cand[Math.floor(rng() * cand.length)];
+                const tmp = tiles[i].sub; tiles[i].sub = tiles[k].sub; tiles[k].sub = tmp;
+                fixed++; total++;
+                break;
+            }
+        }
+        if (fixed === 0) break;
+    }
+    return total;
 }
 
 /* ==================== 游戏状态机 ==================== */
@@ -262,7 +325,6 @@ export class HuaGame {
 
         const slots = this.mode === "extreme" ? buildExtremeSlots() : buildSlots(this.layers);
         const stack = buildStack(slots.length);
-        shuffleArr(stack);                    // 打散到各层
 
         this.tiles = slots.map((slot, i) => {
             const pos = slot.px ?? slotXY(slot, this.layers);
@@ -271,9 +333,12 @@ export class HuaGame {
                 x: pos.x, y: pos.y,           // 缓存坐标
                 size: slot.size ?? TILE_W,    // 挑战模式大卡(150/75)
                 sub: stack[i], color: slotColorIdx(slot.r, slot.c, slot.L),
-                removed: false, blocked: false,
+                removed: false, blocked: false, revealed: true,
             };
         });
+        /* v2.9.12: 铺好后再做「同物质分散」——同层贴在一起的两张同物质卡换开,
+           避免玩家一眼看到两块同物质挨着、随手就能凑三消(按像素距离判定, 兼容挑战布局的四角阵) */
+        spreadSameSubstance(this.tiles);
         this.rebuildLayers();
         this.refreshBlocked();
         this.emit();
@@ -299,10 +364,45 @@ export class HuaGame {
         return false;
     }
 
+    /* 揭示判定(v2.3.16, 用户 2026-12-10 定的规则):
+       可见 = ①自己能点; 或 ②上方压着一张「能点」的卡(即只往下多看一层)。
+       于是金字塔自然形成"可点边界 + 再下一层"的雾化效果: 边界清掉一层, 下层跟着露一层。
+       特例: 与上方**完全重合**的竖列(柱子), 必须等上方整列清空才显示 —— 否则每抽走一张就翻出一张, 太送。 */
+    isRevealed(t: Tile): boolean {
+        if (!t.blocked) return true;
+        /* 四个四分之一中心点采样: 每点只看压在该点上的**最上面**那张(层号最小),
+           避免"远处卡擦到一角"就被当成覆盖(任意重叠判定会泄漏) */
+        const q = t.size / 4, half = t.size / 2;
+        const pts: [number, number][] = [
+            [t.x + q, t.y + q], [t.x + q + half, t.y + q],
+            [t.x + q, t.y + q + half], [t.x + q + half, t.y + q + half],
+        ];
+        let clickable = false;
+        const shell = t.L > 0 ? this.tilesByLayer[t.L - 1] : [];   // 只查**紧邻上一层**("上一层"), 不跨层隔空点亮
+        for (const [px, py] of pts) {
+            let top: Tile | null = null;
+            for (const o of shell) {
+                if (o.removed) continue;
+                if (px < o.x || px > o.x + o.size || py < o.y || py > o.y + o.size) continue;
+                top = o;
+            }
+            if (!top) continue;                                // 该角上方没卡
+            /* 竖列特例: 被完全重合的卡压着 → 必须整列清空才露出 */
+            if (top.x === t.x && top.y === t.y && top.size === t.size) return false;
+            if (!top.blocked) clickable = true;                // 任一角的上方是可点卡 → 可见不可点
+        }
+        return clickable;
+    }
+
     private refreshBlocked() {
+        // blocked 与 revealed 都只依赖 blocked, 故两趟足够(不必按层序迭代)
         for (const t of this.tiles) {
             if (t.removed) continue;
             t.blocked = this.isBlocked(t);    // 仅状态变化时 UI 才需要动
+        }
+        for (const t of this.tiles) {
+            if (t.removed) continue;
+            t.revealed = this.isRevealed(t);
         }
     }
 
@@ -413,6 +513,7 @@ export class HuaGame {
         const alive = this.tiles.filter(t => !t.removed);
         const subs = shuffleArr(alive.map(t => t.sub));
         alive.forEach((t, i) => { t.sub = subs[i]; });
+        spreadSameSubstance(alive);      // v2.9.12: 洗牌后同样做同物质分散, 与开局一致
         this.emit();
         return "done";
     }

@@ -18,6 +18,8 @@ export interface SubjectDef {
     name: string;      // 学科全名
     blurb: string;     // 主界面一句话(桌面端 4 列必须很短)
     games: SubjectGame[];
+    /** 子页底部的附属入口(小点击卡, 与排行榜/玩法介绍同款) */
+    links?: { title: string; to: string }[];
 }
 
 const clgz = (subject: string, label: string, desc: string): SubjectGame => ({
@@ -58,10 +60,11 @@ export const SUBJECTS: SubjectDef[] = [
     },
     {
         key: "chemistry", char: "化", name: "化学", blurb: "物质消除 · 配平 · 分类",
+        links: [{ title: "物质图鉴", to: "/hlgx/atlas" }, { title: "查看排行榜", to: "/hlgx/rank" }],
         games: [
             {
                 title: "化了个学",
-                desc: "消除同类物质,玩法类似「羊了个羊」。物质库 296 种,简单 / 标准 / 困难 / 挑战四档布局,血量 / 计时 / 排行榜 / 有机酸双身份一应俱全。",
+                desc: "消除同类物质,玩法类似「羊了个羊」。物质库 303 种,简单 / 标准 / 困难 / 挑战四档布局,血量 / 计时 / 排行榜 / 有机酸双身份一应俱全。",
                 to: "/hlgx/hua",
             },
             {
@@ -71,7 +74,7 @@ export const SUBJECTS: SubjectDef[] = [
             },
             {
                 title: "分了个类",
-                desc: "传送带送来 296 种物质,拖进类别按钮(难度越高类别越全、出牌越快,困难只有 4 个卡位)。手速与化学功底的双重考验,满载即败。",
+                desc: "传送带送来 303 种物质,拖进类别按钮(难度越高类别越全、出牌越快,困难只有 4 个卡位)。手速与化学功底的双重考验,满载即败。",
                 to: "/flgl",
             },
             clgz("chem", "化学", "手写考察仪器与物质名的规范字(坩埚、锥形瓶、羧基、羟基……),AI 识别判定——写对且可辨认即得分。"),

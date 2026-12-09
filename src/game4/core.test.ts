@@ -140,26 +140,26 @@ describe("分了个类 · 核心", () => {
         }
     });
 
-    it("v1.1.4 类别难度逻辑: 简单前 12 张 6 类各 2(无有机物/混合物), 标准前 14 张 7 类各 2(无混合物), 困难 8 类齐", () => {
+    it("类别难度逻辑(v1.2.1): 简单前 12 张 6 类各 2(无有机物/混合物/稀有气体), 标准前 16 张 8 类各 2, 困难 9 类齐", () => {
         const easy = buildDeck("easy", seedRng(5));
         const eastCount = new Map<string, number>();
         for (const s of easy.slice(0, 12)) eastCount.set(s.c, (eastCount.get(s.c) ?? 0) + 1);
         expect([...eastCount.values()].every((v) => v === 2)).toBe(true);
         expect(eastCount.size).toBe(6);
-        expect(easy.every((s) => s.c !== "organic" && s.c !== "mix")).toBe(true);
-        // 标准(v1.1.4): 取消易错掺入, 7 类均衡(前 14 张每类各 2), 且全程无混合物
+        expect(easy.every((s) => s.c !== "organic" && s.c !== "mix" && s.c !== "noble")).toBe(true);
+        // 标准(v1.2.1): 8 类均衡(前 16 张每类各 2), 且全程无混合物
         const normal = buildDeck("normal", seedRng(5));
         const nCount = new Map<string, number>();
-        for (const s of normal.slice(0, 14)) nCount.set(s.c, (nCount.get(s.c) ?? 0) + 1);
+        for (const s of normal.slice(0, 16)) nCount.set(s.c, (nCount.get(s.c) ?? 0) + 1);
         expect([...nCount.values()].every((v) => v === 2)).toBe(true);
-        expect(nCount.size).toBe(7);
+        expect(nCount.size).toBe(8);
         expect(normal.every((s) => s.c !== "mix")).toBe(true);
-        // 困难全 8 类随机: 单局 20 张可能凑不齐 8 类, 多种子并集断言 8 类齐全
+        // 困难全 9 类随机: 单局 20 张可能凑不齐 9 类, 多种子并集断言 9 类齐全
         const catsSeen = new Set<string>();
         for (let seed = 0; seed < 40; seed++) {
             for (const s of buildDeck("hard", seedRng(seed))) catsSeen.add(s.c);
         }
-        expect(catsSeen.size).toBe(8);
+        expect(catsSeen.size).toBe(9);
     });
 
     it("易错池 ≥ 30 且清单名称全部在物质库中有效", () => {

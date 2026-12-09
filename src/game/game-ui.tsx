@@ -1,6 +1,7 @@
 /*
  * 化了个学 · 卡牌/手牌 UI 组件(棋盘与手牌槽共用)
  */
+import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { TILE_W, type Tile } from "./core";
 import { HLGX_DESC } from "./substances";
@@ -33,13 +34,29 @@ export function substanceInfo(sub: Tile["sub"], layer = 1): string {
    v2.2.2: 公式过长(>10 字符放不下)也省略; 名称/公式字号按字符数收缩,
    配合 nowrap 保证不换行、整体居中(修复「普通玻璃」断行、油水混合物偏左等)
    v2.2.6: 左上角显示层数角标(顶层=1), 悬浮简介同时显示层数 */
-export function TileFace({ tile, size = TILE_W, className, onClick, title }: {
+export function TileFace({ tile, size = TILE_W, className, onClick, onPeek, title }: {
     tile: Tile;
     size?: number;
     className?: string;
     onClick?: () => void;
+    /** v2.3.17: 长按预览(移动端没有 hover, 用长按把简介显示到屏幕底部) */
+    onPeek?: (sub: Tile["sub"], layer: number) => void;
     title?: string;
 }) {
+    /* 长按 450ms 触发预览; 触发后这次抬手不再算点击, 否则"看简介"会顺手把牌捡走 */
+    const timerRef = useRef<number | null>(null);
+    const peekedRef = useRef(false);
+    const clear = () => {
+        if (timerRef.current !== null) { window.clearTimeout(timerRef.current); timerRef.current = null; }
+    };
+    const onDown = () => {
+        peekedRef.current = false;
+        clear();
+        timerRef.current = window.setTimeout(() => {
+            peekedRef.current = true;
+            onPeek?.(tile.sub, tile.L + 1);
+        }, 450);
+    };
     const k = size / TILE_W; // 缩放系数
     const f = tile.sub.f;
     const hasFormula = !!f && f !== "—" && [...f].length <= 10;
@@ -53,16 +70,33 @@ export function TileFace({ tile, size = TILE_W, className, onClick, title }: {
     const nSize = fitFont(mainName, hasFormula ? 13 : 16.5, size) * k;
     const subSize = subName ? Math.max(7, fitFont(subName, 11, size) * k) : 0;
     const layer = tile.L + 1;   // 顶层(最先接触)为第 1 层
+    /* v2.3.16: 未揭示的卡只显示背面(问号), 物质名与悬停说明都不给, 防止提前规划 */
+    const hidden = tile.revealed === false;
     return (
         <div
-            className={cn("hlgx-tile", className)}
-            style={{ width: size, height: size, background: TILE_COLORS[tile.color] }}
-            title={title ?? substanceInfo(tile.sub, layer)}
-            onClick={onClick}
+            className={cn("hlgx-tile select-none", hidden && "hlgx-tile-hidden", className)}
+            style={{ width: size, height: size, background: TILE_COLORS[tile.color], touchAction: "manipulation" }}
+            title={hidden ? "尚未揭示" : (title ?? substanceInfo(tile.sub, layer))}
+            onPointerDown={onDown}
+            onPointerUp={clear}
+            onPointerLeave={clear}
+            onPointerCancel={clear}
+            onContextMenu={(e) => e.preventDefault()}
+            onClick={() => {
+                clear();
+                if (peekedRef.current) { peekedRef.current = false; return; }   // 长按预览后不拾取
+                onClick?.();
+            }}
         >
-            {hasFormula && <span className="hlgx-tile-f" style={{ fontSize: fSize }}>{f}</span>}
-            <span className="hlgx-tile-n" style={{ fontSize: nSize }}>{mainName}</span>
-            {subName && <span className="hlgx-tile-n" style={{ fontSize: subSize, opacity: 0.85 }}>{subName}</span>}
+            {hidden ? (
+                <span className="hlgx-tile-q" style={{ fontSize: Math.max(12, 20 * k) }}>?</span>
+            ) : (
+                <>
+                    {hasFormula && <span className="hlgx-tile-f" style={{ fontSize: fSize }}>{f}</span>}
+                    <span className="hlgx-tile-n" style={{ fontSize: nSize }}>{mainName}</span>
+                    {subName && <span className="hlgx-tile-n" style={{ fontSize: subSize, opacity: 0.85 }}>{subName}</span>}
+                </>
+            )}
             <span className="hlgx-tile-layer" style={{ fontSize: Math.max(5.5, 7 * k) }}>{layer}</span>
         </div>
     );
@@ -74,10 +108,11 @@ export function TileFace({ tile, size = TILE_W, className, onClick, title }: {
  * 其正下方已解锁卡牌的点击(同心金字塔中心坐标重合, z 更高的幽灵容器盖住目标)。
  * v2.2.8 加固: removed 时 wrapper 再显式加内联 pointerEvents:none(双保险,
  * 即使样式类被覆盖也绝不拦截) —— 视觉 QA 复验(qa-extreme.mjs 12/12 通过)。 */
-export function BoardTile({ tile, zIndex, onClick, shake }: {
+export function BoardTile({ tile, zIndex, onClick, onPeek, shake }: {
     tile: Tile;
     zIndex: number; // 顶层最大(与旧版一致: 10 + 总层数-1-L)
     onClick?: () => void;
+    onPeek?: (sub: Tile["sub"], layer: number) => void;
     shake: boolean;
 }) {
     return (
@@ -96,6 +131,7 @@ export function BoardTile({ tile, zIndex, onClick, shake }: {
                 tile={tile}
                 size={tile.size}   // 挑战模式大卡(150/75)字号/角标随之缩放
                 onClick={onClick}
+                onPeek={onPeek}
                 className={cn(
                     "hlgx-tile-board",
                     tile.removed && "hlgx-tile-removed",

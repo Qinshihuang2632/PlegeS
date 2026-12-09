@@ -460,8 +460,8 @@ export function FlglPage() {
                         </Button>
                     </div>
 
-                    {/* 类别按钮(屏幕中间): 数量随难度 —— 简单 6 / 标准 7 / 困难 8 */}
-                    <div className={cn("grid gap-2", st.mode === "easy" ? "grid-cols-3" : "grid-cols-4")}>
+                    {/* 类别按钮(屏幕中间): 数量随难度 —— 简单 6(3×2) / 标准 8(4×2) / 困难 9(3×3) */}
+                    <div className={cn("grid gap-2", st.mode === "normal" ? "grid-cols-4" : "grid-cols-3")}>
                         {CAT_LIST_OF(st.mode).map(([cat, info]) => {
                             const isFlash = flash?.cat === cat;
                             const isHover = hoverCat === cat;
