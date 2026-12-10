@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
 import { findSubject } from "./subjects";
+import { LevelNav } from "./LevelNav";
 
 /** 学科子页: /subject/:key —— 列出该学科的小游戏 */
 export function SubjectPage() {
@@ -20,8 +21,8 @@ export function SubjectPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
             <header className="mb-5 flex items-center gap-3">
-                <Button asChild variant="ghost" size="sm"><Link to="/">← 返回</Link></Button>
-                <span className="text-3xl leading-none" aria-hidden>{subject.char}</span>
+                <LevelNav />
+                {/* v2.9.12: 标题只留两字学科名 —— 「数 数学」读起来是重复, 单字只在主界面卡片做大字标识 */}
                 <h1 className="text-xl font-bold">{subject.name}</h1>
                 <span className="ml-auto text-xs text-muted-foreground">{subject.games.length} 款</span>
             </header>

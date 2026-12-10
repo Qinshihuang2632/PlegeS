@@ -7,7 +7,7 @@
  *   - 全部弹窗带「✕」关闭; 非首页带「返回大厅」
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -31,6 +31,7 @@ import { BoardTile, TrayCell } from "./game-ui";
 import { GameRules } from "./GameRules";
 import { HLGX_DESC } from "./substances";
 import { useGame } from "./useGame";
+import { LevelNav } from "./LevelNav";
 
 const TUTORIAL_KEY = "hlgx_tutorial_done_v1";
 
@@ -425,9 +426,7 @@ export function HuaPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏: 返回大厅 / 标题 / 静音+重开(v2.3.10: 标题独占一行, 玩法/昵称移到下方行, 移动端不再挤压成竖排 —— 与英了个语同构) */}
             <header className="mb-2 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/chemistry" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">化了个学</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Tooltip>

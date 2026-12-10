@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-    HINT_LIMIT, ROUND_CARDS, isYearlyCorrect, judge, locate, moveSide,
+    HINT_LIMIT, ROUND_CARDS, ROUND_CARDS_OF, isYearlyCorrect, judge, locate, moveSide,
     newGame, select, seedRng, swapAdjacent, tick, useHint, type LlgsState,
 } from "./core";
 import { bank } from "./bank";
@@ -40,7 +40,7 @@ describe("历了个史 · 题库与开局", () => {
         expect(normal.length).toBeGreaterThan(easy.length);
     });
 
-    it("开局: 5 卡各成列、初始乱序; 简单/标准年份互异, 困难允许同年并列", () => {
+    it("开局: 5/5/6 卡各成列、初始乱序; 简单/标准年份互异, 困难允许同年并列", () => {
         for (let seed = 0; seed < 20; seed++) {
             for (const m of ["easy", "normal"] as const) {
                 const st = newGame(m, seedRng(seed));
@@ -50,14 +50,14 @@ describe("历了个史 · 题库与开局", () => {
                 expect(isYearlyCorrect(st.cols)).toBe(false);
             }
             const h = newGame("hard", seedRng(seed));
-            expect(h.cols.flat()).toHaveLength(ROUND_CARDS);
+            expect(h.cols.flat()).toHaveLength(ROUND_CARDS_OF.hard);   // v1.3.2: 困难 6 张
             expect(isYearlyCorrect(h.cols)).toBe(false);
         }
         // 困难大步长种子取样应出现同年并列局
         let tie = 0;
         for (let seed = 1; seed <= 200; seed += 7) {
             const h = newGame("hard", seedRng(seed * 977));
-            if (new Set(h.cols.flat().map((c) => c.ev.y)).size < ROUND_CARDS) tie++;
+            if (new Set(h.cols.flat().map((c) => c.ev.y)).size < ROUND_CARDS_OF.hard) tie++;
         }
         expect(tie).toBeGreaterThan(0);
     });

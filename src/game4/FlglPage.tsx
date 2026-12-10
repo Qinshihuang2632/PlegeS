@@ -23,6 +23,7 @@ import { RankPartToggle, readSkipRank, storeSkipRank } from "@/game/RankPartTogg
 import { NameEntryDialog, storedIdentity } from "@/game/NameEntryDialog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/game/playlog";
+import { LevelNav } from "@/game/LevelNav";
 import {
     BELT_CAPACITY_OF, CATS_OF, FLGL_INTERVAL, ROUND_TOTAL, judge, newGame, spawnNow, tick, wrongHint,
     type FlglCard, type FlglMode, type FlglState,
@@ -295,9 +296,7 @@ export function FlglPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏: 返回 / 标题 / 重开(标题独占一行, v2.3.10 同构) */}
             <header className="mb-2 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/chemistry" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">分了个类</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button

@@ -18,6 +18,7 @@ import { reportPlayLog } from "@/game/playlog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { MLGX_VERSION } from "./version";
 import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
+import { LevelNav } from "@/game/LevelNav";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与其他游戏共享)
 
@@ -187,7 +188,7 @@ export function MlgxPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             {/* 顶栏 */}
             <header className="mb-2 flex items-center gap-2">
-                <Link to="/" className="shrink-0 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">← 返回大厅</Link>
+                <LevelNav parent="/subject/chinese" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">默了个写</h1>
                 <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{MLGX_VERSION}</span>
             </header>

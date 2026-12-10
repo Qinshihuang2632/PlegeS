@@ -14,7 +14,6 @@ export interface SubjectGame {
 
 export interface SubjectDef {
     key: string;
-    char: string;      // 卡片大字
     name: string;      // 学科全名
     blurb: string;     // 主界面一句话(桌面端 4 列必须很短)
     games: SubjectGame[];
@@ -30,7 +29,7 @@ const clgz = (subject: string, label: string, desc: string): SubjectGame => ({
 
 export const SUBJECTS: SubjectDef[] = [
     {
-        key: "chinese", char: "语", name: "语文", blurb: "易错字手写 · 古诗文默写",
+        key: "chinese", name: "语文", blurb: "易错字手写 · 古诗文默写",
         games: [
             {
                 title: "默了个写",
@@ -41,11 +40,11 @@ export const SUBJECTS: SubjectDef[] = [
         ],
     },
     {
-        key: "math", char: "数", name: "数学", blurb: "几何与函数术语手写",
+        key: "math", name: "数学", blurb: "几何与函数术语手写",
         games: [clgz("math", "数学", "手写考察几何与函数术语的规范字,AI 识别判定——写对且可辨认即得分,写错会告诉你实际写成了哪个字。")],
     },
     {
-        key: "english", char: "英", name: "英语", blurb: "课标单词交叉拼图",
+        key: "english", name: "英语", blurb: "课标单词交叉拼图",
         games: [
             {
                 title: "英了个语",
@@ -55,11 +54,11 @@ export const SUBJECTS: SubjectDef[] = [
         ],
     },
     {
-        key: "physics", char: "物", name: "物理", blurb: "力学与光学概念手写",
+        key: "physics", name: "物理", blurb: "力学与光学概念手写",
         games: [clgz("phys", "物理", "手写考察力学与光学概念的规范字,AI 识别判定——写对且可辨认即得分,写错会告诉你实际写成了哪个字。")],
     },
     {
-        key: "chemistry", char: "化", name: "化学", blurb: "物质消除 · 配平 · 分类",
+        key: "chemistry", name: "化学", blurb: "物质消除 · 配平 · 分类",
         links: [{ title: "物质图鉴", to: "/hlgx/atlas" }, { title: "查看排行榜", to: "/hlgx/rank" }],
         games: [
             {
@@ -81,11 +80,11 @@ export const SUBJECTS: SubjectDef[] = [
         ],
     },
     {
-        key: "biology", char: "生", name: "生物", blurb: "结构器官与术语手写",
+        key: "biology", name: "生物", blurb: "结构器官与术语手写",
         games: [clgz("bio", "生物", "手写考察结构、器官与生物学术语的规范字,AI 识别判定——写对且可辨认即得分,写错会告诉你实际写成了哪个字。")],
     },
     {
-        key: "history", char: "史", name: "历史", blurb: "时间轴点选 · 240 条史实",
+        key: "history", name: "历史", blurb: "时间轴点选 · 240 条史实",
         games: [
             {
                 title: "历了个史",
@@ -96,7 +95,7 @@ export const SUBJECTS: SubjectDef[] = [
         ],
     },
     {
-        key: "geography", char: "地", name: "地理", blurb: "地形地貌与地名手写",
+        key: "geography", name: "地理", blurb: "地形地貌与地名手写",
         games: [clgz("geo", "地理", "手写考察地形地貌与现代地名及其简称的规范字(鄱阳湖、喀斯特、祁连山、赣……),AI 识别判定。")],
     },
 ];

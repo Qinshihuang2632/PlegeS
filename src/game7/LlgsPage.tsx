@@ -22,7 +22,8 @@ import { reportPlayLog } from "@/game/playlog";
 import { LlgsRules } from "./LlgsRules";
 import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
-import { HINT_LIMIT, ROUND_CARDS, flatCols, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
+import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
+import { LevelNav } from "@/game/LevelNav";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(全平台共享)
 
@@ -39,6 +40,7 @@ const MODE_TABS: { mode: LlgsMode; label: string }[] = [
 interface ResultInfo {
     win: boolean;
     score: number;
+    total: number;   // v1.3.2: 本局张数(5 或 6), 结算显示用
     time: number;
     attempts: number;
     hintsUsed: number;
@@ -112,9 +114,10 @@ export function LlgsPage() {
         setPhase("result");
         if (st.phase === "win") HLGX_Audio.win();
         const time = Math.max(1, Math.ceil(st.elapsed));
-        const score = ROUND_CARDS;
+        const score = flatCols(st.cols).length;
+        const total = flatCols(st.cols).length;
         const info: ResultInfo = {
-            win: true, score, time,
+            win: true, score, total, time,
             attempts: st.attempts,
             hintsUsed: HINT_LIMIT - st.hintsLeft,
             skipped: false, surpassed: null, failed: false,
@@ -216,12 +219,10 @@ export function LlgsPage() {
     }
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-xl px-3 pb-10 pt-3">
+        <div className="mx-auto min-h-dvh w-full max-w-xl px-2 pb-10 pt-3">
             {/* 顶栏 */}
             <header className="mb-2 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/history" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">历了个史</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button
@@ -243,7 +244,7 @@ export function LlgsPage() {
                     {/* 状态栏 */}
                     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl bg-muted/50 px-4 py-2 text-sm">
                         <span>⏱ <b className="tabular-nums font-mono">{fmtTime(Math.floor(st.elapsed))}</b></span>
-                        <span>已归位 <b>{flatCols(st.cols).filter((c) => c.done).length}</b>/{ROUND_CARDS}</span>
+                        <span>已归位 <b>{flatCols(st.cols).filter((c) => c.done).length}</b>/{flatCols(st.cols).length}</span>
                         <span>提交 <b className="tabular-nums font-mono">{st.attempts}</b> 次</span>
                         <span>提示 <b>{st.hintsLeft}</b> 次</span>
                     </div>
@@ -261,16 +262,16 @@ export function LlgsPage() {
                     )}
 
                     {/* 事件卡区(v1.3.0 列模型渲染) */}
-                    <div className="rounded-2xl border bg-card p-3 shadow-sm">
-                        <p className="mb-2 text-xs font-semibold text-muted-foreground">
+                    <div className="rounded-2xl border bg-card p-2 shadow-sm">
+                        <p className="mb-1.5 text-xs font-semibold text-muted-foreground">
                             事件卡(乱序):点选后卡上出现选中框{mode === "hard" ? ",同年事件请并列摆放" : ""}
                         </p>
-                        <div className="flex items-stretch gap-1.5">
+                        <div className="flex items-stretch gap-1">
                             {st.cols.map((col, ci) => (
                                 <div
                                     key={ci}
                                     className={cn(
-                                        "flex flex-1 flex-col justify-center gap-1 rounded-xl p-1",
+                                        "flex flex-1 flex-col justify-center gap-1 rounded-xl p-0.5",
                                         col.length > 1 && "border border-dashed border-primary/40 bg-primary/5",
                                     )}
                                     style={{ minHeight: "4.5rem", height: col.length > 1 ? (col.length * 1.75 + "rem") : undefined }}
@@ -350,7 +351,7 @@ export function LlgsPage() {
                     <p className="mt-1 text-sm font-bold tracking-widest text-primary">
                         {result.attempts === 1 ? "一次通过,太强了!" : result.attempts <= 3 ? "几次就排对了,不错!" : "多试几次终于排对了,记住它们!"}
                     </p>
-                    <p className="mt-2 text-3xl font-extrabold text-primary">{result.score} / {ROUND_CARDS} 张</p>
+                    <p className="mt-2 text-3xl font-extrabold text-primary">{result.score} / {result.total} 张</p>
                     <p className="mt-1 text-sm text-muted-foreground">
                         用时 {fmtTime(result.time)} · 提交 {result.attempts} 次 · 提示 {result.hintsUsed} 次
                     </p>
@@ -416,9 +417,7 @@ function ReadyScreen(props: {
     return (
         <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-3 pb-10 pt-3">
             <header className="flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/history" className="-ml-2" />
                 <h1 className="flex-1 text-center text-lg font-extrabold">历了个史</h1>
                 <Button
                     variant="ghost"
@@ -465,11 +464,11 @@ function ReadyScreen(props: {
 
             <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
                 <p className="text-3xl" aria-hidden>⏳</p>
-                <h2 className="mt-2 text-lg font-bold">把 5 张事件卡按时间先后排好</h2>
+                <h2 className="mt-2 text-lg font-bold">把 {ROUND_CARDS_OF[props.mode]} 张事件卡按时间先后排好</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     拖动卡片调整顺序,点「提交判定」——正确的卡变绿锁定,错位卡标红继续调整;全部归位即通关,不设扣血,多试几次也能赢。
                 </p>
-                <Button className="mt-5" size="lg" onClick={props.onStart}>开始排序({ROUND_CARDS} 张)</Button>
+                <Button className="mt-5" size="lg" onClick={props.onStart}>开始排序({ROUND_CARDS_OF[props.mode]} 张)</Button>
             </div>
 
             <footer className="mt-6 text-center text-xs text-muted-foreground">历了个史 · {LLGS_VERSION}(仅供个人娱乐)</footer>
@@ -492,7 +491,7 @@ function EventCard({ name, done, wrong, selected, compact, onClick }: {
             aria-label={name}
             aria-pressed={selected}
             className={cn(
-                "flex touch-none select-none items-center justify-center rounded-lg border px-1 text-center font-bold leading-snug shadow-sm transition break-words",
+                "flex touch-none select-none items-center justify-center rounded-lg border px-0.5 text-center font-bold leading-snug shadow-sm transition break-words",
                 compact ? "h-12 text-[11px]" : "h-16 text-xs",
                 done ? "cursor-default border-success/60 bg-success/15 text-success"
                     : wrong ? "border-destructive bg-destructive/10 text-destructive hover:bg-destructive/20"

@@ -4,8 +4,9 @@
  * 管理功能(清榜/删除)已全部移入 /admin, 本页不提供任何管理入口
  */
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
+import { LevelNav } from "./LevelNav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { fmtTime } from "./core";
@@ -119,7 +120,7 @@ export function RankPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             <header className="mb-3 flex items-center gap-2">
                 <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
+                    <LevelNav />
                 </Button>
                 <h1 className="flex-1 text-center text-lg font-extrabold">排行榜</h1>
                 <div className="w-16" aria-hidden />

@@ -23,6 +23,7 @@ import { NameEntryDialog, storedIdentity } from "@/game/NameEntryDialog";
 import { HLGX_Audio } from "@/game/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/game/playlog";
+import { LevelNav } from "@/game/LevelNav";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与化了个学共享)
 
@@ -445,9 +446,7 @@ export function YlgyPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-lg px-3 pb-10 pt-3">
             <header className="mb-3 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/english" className="-ml-2" />
                 <h1 className="flex-1 text-center text-lg font-extrabold">英了个语</h1>
                 <div className="flex shrink-0 items-center gap-1">
                 <Button

@@ -22,6 +22,7 @@ import { PlgpRules } from "./PlgpRules";
 import { HLGX_Audio } from "@/game/audio";
 import { PLGP_VERSION } from "./version";
 import type { PlgpWrongEntry } from "./core";
+import { LevelNav } from "@/game/LevelNav";
 import {
     HINT_LIMIT, PLGP_MODES, ROUND_TOTAL,
     appendDigit, backspace, clearBlank, currentEquation, mcOptions, newGame, setBlank, submit, tick, useHint,
@@ -285,9 +286,7 @@ export function PlgpPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏 */}
             <header className="mb-2 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <Link to="/">← 返回大厅</Link>
-                </Button>
+                <LevelNav parent="/subject/chemistry" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">配了个平</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button

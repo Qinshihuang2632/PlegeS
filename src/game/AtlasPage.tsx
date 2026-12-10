@@ -5,11 +5,10 @@
  * 桌面可悬停看简介, 手机端没有 hover —— 图鉴就是"想慢慢看"的正式入口。
  */
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PLATFORM_VERSION } from "@/version";
 import { HLGX_CATS, HLGX_DESC, HLGX_SUBSTANCES, type Category } from "./substances";
+import { LevelNav } from "./LevelNav";
 
 export function AtlasPage() {
     const [q, setQ] = useState("");
@@ -33,7 +32,7 @@ export function AtlasPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
             <header className="mb-4 flex items-center gap-3">
-                <Button asChild variant="ghost" size="sm"><Link to="/subject/chemistry">← 返回</Link></Button>
+                <LevelNav parent="/subject/chemistry" />
                 <h1 className="text-xl font-bold">物质图鉴</h1>
                 <span className="ml-auto text-xs text-muted-foreground">{total} 条</span>
             </header>

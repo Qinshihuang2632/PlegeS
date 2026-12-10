@@ -28,6 +28,7 @@ import { NameEntryDialog, storedIdentity } from "@/game/NameEntryDialog";
 import { HLGX_Audio } from "@/game/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { CLGZ_VERSION } from "./version";
+import { LevelNav } from "@/game/LevelNav";
 
 const ROUNDS = 8;      // 每局题数
 const PAD_SIZE = 280;  // 手写板逻辑尺寸(归一化笔迹坐标时用, 必须与 HandwritingPad 的 size 一致)
@@ -50,6 +51,12 @@ export function ClgzPage() {
         return k && CLGZ_SUBJECTS.some((s) => s.key === k) ? k : null;
     })();
     const lockedLabel = CLGZ_SUBJECTS.find((s) => s.key === lockedSubject)?.label ?? "";
+    /* 单科版从学科子页进来 → 「上一级」回该学科; 多选版没有明确父级, 只留大厅 */
+    const PARENT_OF: Record<string, string> = {
+        chinese: "/subject/chinese", math: "/subject/math", phys: "/subject/physics",
+        chem: "/subject/chemistry", bio: "/subject/biology", hist: "/subject/history", geo: "/subject/geography",
+    };
+    const parentPath = lockedSubject ? PARENT_OF[lockedSubject] : undefined;
     const [subjects, setSubjects] = useState<string[]>(() => (lockedSubject ? [lockedSubject] : ["chem"]));
     const [phase, setPhase] = useState<"select" | "play" | "result">("select");
     const [name, setName] = useState(() => localStorage.getItem(NAME_KEY)?.trim() || "");   // 当前生效昵称
@@ -310,7 +317,7 @@ export function ClgzPage() {
         <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-8 pt-6 sm:pt-10">
             {/* 顶栏: 返回大厅 / 标题 / 静音(标题独占一行, 昵称/排行移到下方行, 移动端不再挤压成竖排 —— 与化了个学同构) */}
             <header className="mb-2 flex items-center gap-2">
-                <Link to="/" className="shrink-0 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">← 返回大厅</Link>
+                <LevelNav parent={parentPath} />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">错了个字</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button

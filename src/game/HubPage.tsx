@@ -43,10 +43,8 @@ export function HubPage() {
                         to={`/subject/${s.key}`}
                         className="group relative w-full overflow-hidden rounded-2xl border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-2.25rem)/4)]"
                     >
-                        <div className="flex items-baseline gap-2">
-                            <span className="text-3xl leading-none" aria-hidden>{s.char}</span>
-                            <h2 className="text-base font-bold">{s.name}</h2>
-                        </div>
+                        {/* v2.9.12: 学科名直接做大字(去掉"单字大字 + 小字全名"的双重标注) */}
+                        <h2 className="text-2xl font-bold leading-none tracking-tight">{s.name}</h2>
                         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{s.blurb}</p>
                         <span className="mt-3 inline-block rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-semibold text-success">
                             {s.games.length} 款
@@ -76,6 +74,8 @@ export function HubPage() {
             </nav>
 
             <footer className="mt-5 text-center text-xs text-muted-foreground">
+                <Link to="/support" className="hover:text-foreground">激励作者</Link>
+                <span className="mx-1.5" aria-hidden>·</span>
                 p了个s · 平台 {PLATFORM_VERSION}(仅供个人娱乐)
             </footer>
 

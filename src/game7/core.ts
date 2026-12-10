@@ -17,7 +17,10 @@
 import { bank, type LlgsEvent, type LlgsMode } from "./bank";
 export type { LlgsEvent, LlgsMode } from "./bank";
 
-export const ROUND_CARDS = 5;     // 每局事件卡数
+export const ROUND_CARDS = 5;     // 每局事件卡数(简单/标准)
+/* v1.3.2: 困难档 5 → 6 张 —— 5 张太容易靠排除法蒙对, 加一张后列数与同年并列的组合更多;
+   手机上一次排 6 张需要压缩卡间距与槽内边距(见 LlgsPage), 字号不变 */
+export const ROUND_CARDS_OF: Record<LlgsMode, number> = { easy: 5, normal: 5, hard: 6 };
 export const HINT_LIMIT = 2;      // 提示道具每局次数
 
 /* 难度 → 题库池 */
@@ -92,7 +95,7 @@ function recomputeDone(st: LlgsState) {
     }
 }
 
-/** 开局: 按难度抽 5 张事件, 每卡独立成列并随机排列(保证初始非全对)。
+/** 开局: 按难度抽 5/5/6 张事件, 每卡独立成列并随机排列(保证初始非全对)。
     简单/标准: 年份去重(同年不同局共现); 困难(v1.2.0): 解除去重, 75% 局强制含一组同年事件。 */
 export function newGame(mode: LlgsMode, rng: () => number = Math.random): LlgsState {
     const pool = POOL_OF[mode];
@@ -112,7 +115,7 @@ export function newGame(mode: LlgsMode, rng: () => number = Math.random): LlgsSt
         seenYear.add(gy);
     }
     for (const ev of rest) {
-        if (picked.length >= ROUND_CARDS) break;
+        if (picked.length >= ROUND_CARDS_OF[mode]) break;
         if (seenYear.has(ev.y)) continue;   // 强制组之外不重复年份
         seenYear.add(ev.y);
         picked.push(ev);
