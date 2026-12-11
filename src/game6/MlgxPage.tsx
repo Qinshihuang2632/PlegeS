@@ -19,6 +19,7 @@ import { fetchRankToken } from "@/lib/rankToken";
 import { MLGX_VERSION } from "./version";
 import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
 import { LevelNav } from "@/game/LevelNav";
+import { ReadyOverlay } from "@/game/ReadyOverlay";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与其他游戏共享)
 
@@ -46,6 +47,7 @@ export function MlgxPage() {
     const [feedback, setFeedback] = useState<Feedback | null>(null);
     const lockedRef = useRef(false);          // 判定动画期间锁输入
     const [elapsed, setElapsed] = useState(0);
+    const [started, setStarted] = useState(false);   // v1.2.4: 点开始后才开局计时
     const rankTokenRef = useRef("");          // v2.8.0: 一次性成绩提交凭证
     const submittedRef = useRef(false);
 
@@ -62,12 +64,21 @@ export function MlgxPage() {
 
     const g = gameRef.current;
 
+    /* v1.1.2: 本页是"打开即开局", 不像其他游戏有"开始"按钮 —— 必须在挂载时就把成绩凭证取好。
+        v1.1.1 及以前只在 restart() 里取, 首局提交时才现取, 服务端会话刚建立、用时必然超过容差,
+       于是首局成绩一律报"成绩校验失败:上报用时短于实际游戏时长"。 */
     useEffect(() => {
+        void fetchRankToken("mlgx", gameRef.current.mode ?? "easy").then((t) => { rankTokenRef.current = t; });
+    }, []);
+
+    /* v1.2.4: 统一开局流程 —— 未点「开始」前不计时、不生成题目(此前打开页面即开局) */
+    useEffect(() => {
+        if (!started) return;
         const t = setInterval(() => {
             if (!gameRef.current.done) setElapsed(Math.floor((Date.now() - gameRef.current.startAt) / 1000));
         }, 500);
         return () => clearInterval(t);
-    }, []);
+    }, [started]);
 
     const restart = (m: "easy" | "normal" | "hard" = mode) => {
         setMode(m);
@@ -179,7 +190,7 @@ export function MlgxPage() {
     const confirmRankPart = (participate: boolean) => {
         setSkipRank(!participate);
         storeSkipRank(!participate);
-        restart();
+        if (started) restart();   // v1.2.4: 未开局时只记录偏好
     };
 
     const q = g.cur;
@@ -187,13 +198,13 @@ export function MlgxPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             {/* 顶栏 */}
-            <header className="mb-2 flex items-center gap-2">
+            <header className="relative z-50 mb-2 flex items-center gap-2">
                 <LevelNav parent="/subject/chinese" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">默了个写</h1>
                 <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{MLGX_VERSION}</span>
             </header>
             {/* 昵称行: 输入 + 二次确认 + 排行参与开关 + 错误提示(与错了个字同构) */}
-            <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+            <div className="relative z-50 mb-2 flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1">
                     <input
                         value={nameDraft}
@@ -212,7 +223,7 @@ export function MlgxPage() {
             </div>
 
             {/* 难度切换 */}
-            <div className="mb-2 flex gap-1 rounded-full bg-muted p-1">
+            <div className="relative z-50 mb-2 flex gap-1 rounded-full bg-muted p-1">
                 {MLGX_MODES.map(({ mode: m, label }) => (
                     <button key={m} onClick={() => restart(m)}
                         className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
@@ -314,6 +325,20 @@ export function MlgxPage() {
             />
 
             {/* 改名二次确认(确认后保存并重开本局) */}
+            {/* v1.2.4: 开局屏 —— 选好难度/昵称/排行后点开始, 才生成题目并计时 */}
+            {!started && (
+                <ReadyOverlay
+                    title="默了个写"
+                    lines={[
+                        "每局 8 题, 按提示把古诗文名句默写出来。",
+                        "简单/标准/困难: 难度越高, 提示越少、干扰越多。",
+                        "写错不重来, 直接换下一题; 提示道具计入排名。",
+                    ]}
+                    buttonLabel="开始默写(8 题)"
+                    onStart={() => { restart(mode); setStarted(true); }}
+                />
+            )}
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={nameDraft}

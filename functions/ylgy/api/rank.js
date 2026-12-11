@@ -82,7 +82,9 @@ export async function onRequestPost({ request, env }) {
 
     // 成绩合理性: 10 秒以内通关不可能(防脚本刷假成绩); 失败局(hp=0)放宽 ——
     // 真实玩家快速失败(乱填几个字母血量耗尽)应当能上榜, 刷失败记录无排名收益
-    if (secs < 10 && hp > 0) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);
+    /* v1.6.4: 按难度分档 —— 简单 4 词 16 格 / 标准 6 词 30 格 / 困难 8 词 40 格 */
+    const MIN_SECS = { easy: 5, normal: 10, hard: 20 }[mode] ?? 5;
+    if (secs < MIN_SECS && hp > 0) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);
 
     // 游戏会话凭证(v2.8.0 防刷榜): 开局下发的一次性 token, 全部校验通过才销毁
     const token = String(body.token ?? "");
@@ -91,7 +93,7 @@ export async function onRequestPost({ request, env }) {
     if (sess.rec.mode !== mode) return json({ ok: false, msg: "会话与难度不匹配,请重新开局后再提交" }, 400);
     // 服务端实际经过时长必须 ≥ 上报用时(容忍 10s 误差): 不玩游戏直接构造成绩无法通过
     const serverSecs = Math.floor((Date.now() - sess.rec.startedAt) / 1000);
-    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时短于实际游戏时长,请稍后重试" }, 400);
+    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时与服务端记录不符,请稍后重试" }, 400);
 
     const entries = await loadMode(env, mode);
     if (entries.length >= RANK_LIMIT) return json({ ok: false, msg: "榜单已满" }, 400);

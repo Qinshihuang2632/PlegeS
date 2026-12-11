@@ -11,7 +11,7 @@ import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { fmtTime } from "@/game/core";
+
 import { detectPlatform } from "@/game/platform";
 import { NameConfirmDialog, validateNickname } from "@/game/NameConfirmDialog";
 import { HLGX_Audio } from "@/game/audio";
@@ -22,7 +22,7 @@ import { reportPlayLog } from "@/game/playlog";
 import { LlgsRules } from "./LlgsRules";
 import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
-import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
+import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, fmtTimeFine, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
 import { LevelNav } from "@/game/LevelNav";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(全平台共享)
@@ -113,7 +113,7 @@ export function LlgsPage() {
         submittedRef.current = true;
         setPhase("result");
         if (st.phase === "win") HLGX_Audio.win();
-        const time = Math.max(1, Math.ceil(st.elapsed));
+        const time = Math.max(0.1, Math.round(st.elapsed * 10) / 10);   // v1.3.4: 0.1 秒精度
         const score = flatCols(st.cols).length;
         const total = flatCols(st.cols).length;
         const info: ResultInfo = {
@@ -165,7 +165,8 @@ export function LlgsPage() {
     /* 计时 */
     useEffect(() => {
         if (phase !== "playing") return;
-        const t = setInterval(() => setSt((prev) => (prev && prev.phase === "playing" ? tick(prev, 0.5) : prev)), 500);
+        /* v1.3.4: 采样从 500ms 提到 100ms —— 只改显示精度是假的, 计时本身得有 0.1 秒分辨率 */
+        const t = setInterval(() => setSt((prev) => (prev && prev.phase === "playing" ? tick(prev, 0.1) : prev)), 100);
         return () => clearInterval(t);
     }, [phase]);
 
@@ -243,7 +244,7 @@ export function LlgsPage() {
                 <div className="space-y-3">
                     {/* 状态栏 */}
                     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl bg-muted/50 px-4 py-2 text-sm">
-                        <span>⏱ <b className="tabular-nums font-mono">{fmtTime(Math.floor(st.elapsed))}</b></span>
+                        <span>⏱ <b className="tabular-nums font-mono">{fmtTimeFine(st.elapsed)}</b></span>
                         <span>已归位 <b>{flatCols(st.cols).filter((c) => c.done).length}</b>/{flatCols(st.cols).length}</span>
                         <span>提交 <b className="tabular-nums font-mono">{st.attempts}</b> 次</span>
                         <span>提示 <b>{st.hintsLeft}</b> 次</span>
@@ -353,7 +354,7 @@ export function LlgsPage() {
                     </p>
                     <p className="mt-2 text-3xl font-extrabold text-primary">{result.score} / {result.total} 张</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                        用时 {fmtTime(result.time)} · 提交 {result.attempts} 次 · 提示 {result.hintsUsed} 次
+                        用时 {fmtTimeFine(result.time)} · 提交 {result.attempts} 次 · 提示 {result.hintsUsed} 次
                     </p>
                     <div className="mt-3 text-sm">
                         {result.failed ? (

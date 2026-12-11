@@ -21,7 +21,23 @@ export const ROUND_CARDS = 5;     // 每局事件卡数(简单/标准)
 /* v1.3.2: 困难档 5 → 6 张 —— 5 张太容易靠排除法蒙对, 加一张后列数与同年并列的组合更多;
    手机上一次排 6 张需要压缩卡间距与槽内边距(见 LlgsPage), 字号不变 */
 export const ROUND_CARDS_OF: Record<LlgsMode, number> = { easy: 5, normal: 5, hard: 6 };
+
+/* v1.3.3 难度三档统一调参 —— 三档都收紧, 不是只改困难
+   年份窗口: 抽卡只从「跨度 W 年」的密集窗口里取, 逼玩家记确切先后(跨度大时可以靠"古代/现代"蒙过去)
+   同年并列: 同一年的事件需上下并列, 顺序不限, 处理成本更高
+   数据实测可行锚点: 简单 8% / 标准 19% / 困难 10%(含并列 7%), 窗口不满足时自动放宽(见 windowEvents) */
+export const WINDOW_OF: Record<LlgsMode, number> = { easy: 200, normal: 120, hard: 60 };
+export const TIE_RATE_OF: Record<LlgsMode, number> = { easy: 0, normal: 0.4, hard: 1 };
 export const HINT_LIMIT = 2;      // 提示道具每局次数
+
+/* v1.3.4: 计时精度 0.1 秒 —— 强者普遍 5 秒左右, 整数秒会大量并列, 名次分不出来。
+   显示统一 mm:ss.d(如 00:05.3), 存储与排序用 0.1 秒精度的数字。 */
+export function fmtTimeFine(s: number): string {
+    const v = Math.max(0, Math.round(s * 10) / 10);
+    const m = Math.floor(v / 60);
+    const ss = v - m * 60;
+    return (m < 10 ? "0" + m : String(m)) + ":" + (ss < 10 ? "0" : "") + ss.toFixed(1);
+}
 
 /* 难度 → 题库池 */
 const POOL_OF: Record<LlgsMode, LlgsEvent[]> = {
@@ -95,16 +111,52 @@ function recomputeDone(st: LlgsState) {
     }
 }
 
+/**
+ * 取一个「年份窗口」内的事件集(v1.3.3)
+ * 在题库年份范围内滑动锚点, 收集满足「不同年份数 ≥ needDistinct」的窗口,
+ * 需要同年并列时再要求窗口内存在同一年 ≥2 条; 从中随机取一个。
+ * @returns 窗口内事件; 没有合格窗口时返回 null(调用方逐级放宽/回退全库)
+ */
+function windowEvents(pool: LlgsEvent[], W: number, needDistinct: number, wantTie: boolean, rng: () => number): LlgsEvent[] | null {
+    const years = pool.map((e) => e.y);
+    const lo = Math.min(...years), hi = Math.max(...years);
+    const cands: LlgsEvent[][] = [];
+    for (let a = lo; a <= hi; a += 5) {
+        const evs = pool.filter((e) => e.y >= a && e.y < a + W);
+        if (new Set(evs.map((e) => e.y)).size < needDistinct) continue;
+        if (wantTie) {
+            const cnt: Record<number, number> = {};
+            let dup = false;
+            for (const e of evs) { cnt[e.y] = (cnt[e.y] ?? 0) + 1; if (cnt[e.y] >= 2) dup = true; }
+            if (!dup) continue;
+        }
+        cands.push(evs);
+    }
+    if (cands.length === 0) return null;
+    return cands[Math.floor(rng() * cands.length)];
+}
+
 /** 开局: 按难度抽 5/5/6 张事件, 每卡独立成列并随机排列(保证初始非全对)。
-    简单/标准: 年份去重(同年不同局共现); 困难(v1.2.0): 解除去重, 75% 局强制含一组同年事件。 */
+    v1.3.3: 三档都先选「年份窗口」再抽卡(简单 200 年 / 标准 120 年 / 困难 60 年),
+    同年并列按档位概率出现(0% / 40% / 100%); 窗口放不下时依次放宽 1.6x / 2.6x, 最后回退全库。 */
 export function newGame(mode: LlgsMode, rng: () => number = Math.random): LlgsState {
     const pool = POOL_OF[mode];
+    const need = ROUND_CARDS_OF[mode];
+    const wantTie = rng() < TIE_RATE_OF[mode];
+    /* 同年并列时同一年会占 3 张, 不同年份数要求可以放宽 2 */
+    const needDistinct = wantTie ? Math.max(3, need - 2) : need;
+    let src = windowEvents(pool, WINDOW_OF[mode], needDistinct, wantTie, rng);
+    for (const mul of [1.6, 2.6]) {
+        if (!src) src = windowEvents(pool, WINDOW_OF[mode] * mul, needDistinct, wantTie, rng);
+    }
+    const poolPick = src ?? pool;
+
     const picked: LlgsEvent[] = [];
     const seenYear = new Set<number>();
-    const rest = shuffle([...pool], rng);
-    if (mode === "hard" && rng() < 0.75) {
+    const rest = shuffle([...poolPick], rng);
+    if (wantTie) {
         const byYear = new Map<number, LlgsEvent[]>();
-        for (const ev of pool) {
+        for (const ev of poolPick) {
             const arr = byYear.get(ev.y) ?? [];
             arr.push(ev);
             byYear.set(ev.y, arr);
@@ -115,10 +167,18 @@ export function newGame(mode: LlgsMode, rng: () => number = Math.random): LlgsSt
         seenYear.add(gy);
     }
     for (const ev of rest) {
-        if (picked.length >= ROUND_CARDS_OF[mode]) break;
+        if (picked.length >= need) break;
         if (seenYear.has(ev.y)) continue;   // 强制组之外不重复年份
         seenYear.add(ev.y);
         picked.push(ev);
+    }
+    /* 窗口内事件不够(同年组只有 2 条 / 窗口偏窄)时, 从全库补齐到目标张数 */
+    if (picked.length < need) {
+        for (const ev of shuffle([...pool], rng)) {
+            if (picked.length >= need) break;
+            if (picked.some((p) => p.n === ev.n)) continue;
+            picked.push(ev);
+        }
     }
     // 每卡独立成列, 随机排列(保证初始非全对)
     let order = shuffle(picked.map((ev) => ({ ev, done: false })), rng);

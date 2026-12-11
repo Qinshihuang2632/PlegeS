@@ -185,7 +185,7 @@ export function ClgzPage() {
     // 计时
     useEffect(() => {
         if (phase !== "play") return;
-        const t = setInterval(() => setElapsed(Math.floor((Date.now() - startAtRef.current) / 1000)), 500);
+        const t = setInterval(() => setElapsed(Math.ceil((Date.now() - startAtRef.current) / 1000)), 500);   // v1.4.3: 与化了个学统一为向上取整
         return () => clearInterval(t);
     }, [phase]);
 
@@ -240,7 +240,7 @@ export function ClgzPage() {
     };
 
     const finish = async () => {
-        const time = Math.floor((Date.now() - startAtRef.current) / 1000);
+        const time = Math.max(1, Math.ceil((Date.now() - startAtRef.current) / 1000));   // v1.4.3: 向上取整(此前 floor 会少算不足 1 秒的部分)
         setElapsed(time);
         setPhase("result");
         // v1.0.8 音效: 全对 → 通关音, 否则 → 失败音(错了个字无血量/胜负机制, 以是否全对判定)

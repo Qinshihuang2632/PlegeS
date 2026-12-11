@@ -10,6 +10,7 @@ import { LevelNav } from "./LevelNav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { fmtTime } from "./core";
+import { fmtTimeFine } from "@/game7/core";
 import { detectPlatform, PLATFORM_LABEL, type Platform } from "./platform";
 import { APP_VERSION } from "@/version";
 import { YLGY_VERSION } from "@/game2/version";
@@ -229,7 +230,7 @@ export function RankPage() {
                                                 ? `${e.score ?? 0} 分`
                                                 : `❤ ${e.hp}(${game === "ylgy" ? (e.clears ?? 0) + "字母" : (e.clears !== undefined ? e.clears + "组" : "—")})`}
                                         </td>
-                                        <td className="px-4 py-2.5 tabular-nums">{fmtTime(e.time)}</td>
+                                        <td className="px-4 py-2.5 tabular-nums">{game === "llgs" ? fmtTimeFine(e.time) : fmtTime(e.time)}</td>
                                         <td className="px-4 py-2.5 text-xs text-muted-foreground">{e.version || "旧版"}</td>
                                         {game !== "clgz" && game !== "flgl" && <td className="px-4 py-2.5">{e.tools}</td>}
                                         <td className="px-4 py-2.5 text-xs text-muted-foreground">{e.date}</td>
@@ -250,7 +251,7 @@ export function RankPage() {
                                 </div>
                                 <div className="text-right text-xs leading-relaxed">
                                     {(game === "clgz" || game === "flgl" || game === "plgp" || game === "llgs" || game === "mlgx") ? (
-                                        <p className="font-semibold">{e.score ?? 0} 分 · ⏱ {fmtTime(e.time)}</p>
+                                        <p className="font-semibold">{e.score ?? 0} 分 · ⏱ {game === "llgs" ? fmtTimeFine(e.time) : fmtTime(e.time)}</p>
                                     ) : (
                                         <p>❤ {e.hp}({game === "ylgy" ? (e.clears ?? 0) + "字母" : (e.clears !== undefined ? e.clears + "组" : "—")}) · ⏱ {fmtTime(e.time)}</p>
                                     )}

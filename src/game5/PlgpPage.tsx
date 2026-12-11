@@ -344,7 +344,7 @@ export function PlgpPage() {
             {phase === "ready" && (
                 <div className="space-y-4">
                     <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-                        <div className="mb-2 text-4xl" aria-hidden>平</div>
+                        
                         <h2 className="text-lg font-bold">开始配平</h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                             每局 {ROUND_TOTAL} 道方程式,{mode === "easy" ? "点选正确的系数组合。" : "把每个物质前的系数补齐。"}<br />

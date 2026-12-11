@@ -98,7 +98,9 @@ export async function onRequestPost({ request, env }) {
     const version = String(body.version ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 16);
 
     // 成绩合理性: 8 题点选 10 秒以内不可能完成(防脚本刷假成绩)
-    if (secs < 10) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);
+    /* v1.2.4: 按难度分档 —— 8 题点选 */
+    const MIN_SECS = { easy: 10, normal: 15, hard: 20 }[mode] ?? 10;
+    if (secs < MIN_SECS) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);
 
     // v2.8.0 一次性会话令牌: 存在 + IP 一致 + 难度匹配 + 服务端时长校验
     const token = String(body.token ?? "");
@@ -106,7 +108,7 @@ export async function onRequestPost({ request, env }) {
     if (!sess.ok) return json({ ok: false, msg: sess.msg }, 400);
     if (sess.rec.mode !== mode) return json({ ok: false, msg: "会话与难度不匹配,请重新开局后再提交" }, 400);
     const serverSecs = Math.floor((Date.now() - sess.rec.startedAt) / 1000);
-    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时短于实际游戏时长,请稍后重试" }, 400);
+    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时与服务端记录不符,请稍后重试" }, 400);
 
     const entries = await loadMode(env, mode);
     if (entries.length >= RANK_LIMIT) return json({ ok: false, msg: "榜单已满" }, 400);

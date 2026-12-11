@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-    HINT_LIMIT, ROUND_CARDS, ROUND_CARDS_OF, isYearlyCorrect, judge, locate, moveSide,
+    HINT_LIMIT, ROUND_CARDS, ROUND_CARDS_OF, fmtTimeFine, isYearlyCorrect, judge, locate, moveSide,
     newGame, select, seedRng, swapAdjacent, tick, useHint, type LlgsState,
 } from "./core";
 import { bank } from "./bank";
@@ -19,6 +19,17 @@ function mk(cols: number[][]): LlgsState {
         sel: null, attempts: 0, hintsLeft: HINT_LIMIT, lastWrong: null, elapsed: 0,
     };
 }
+
+describe("历了个史 · 计时精度(v1.3.4)", () => {
+    it("0.1 秒格式化: 不足 10 秒也不并列, 超 1 分钟带分", () => {
+        expect(fmtTimeFine(5.0)).toBe("00:05.0");
+        expect(fmtTimeFine(5.3)).toBe("00:05.3");
+        expect(fmtTimeFine(5.34)).toBe("00:05.3");   // 四舍五入到 1 位
+        expect(fmtTimeFine(5.96)).toBe("00:06.0");
+        expect(fmtTimeFine(65.4)).toBe("01:05.4");
+        expect(fmtTimeFine(0)).toBe("00:00.0");
+    });
+});
 
 describe("历了个史 · 题库与开局", () => {
     it("题库 ≥ 60 条且事件名唯一, 字段完整", () => {
@@ -40,15 +51,22 @@ describe("历了个史 · 题库与开局", () => {
         expect(normal.length).toBeGreaterThan(easy.length);
     });
 
-    it("开局: 5/5/6 卡各成列、初始乱序; 简单/标准年份互异, 困难允许同年并列", () => {
+    it("开局: 5/5/6 卡各成列、初始乱序; 简单年份互异, 标准/困难可含同年并列(v1.3.3)", () => {
         for (let seed = 0; seed < 20; seed++) {
-            for (const m of ["easy", "normal"] as const) {
-                const st = newGame(m, seedRng(seed));
-                expect(st.cols.flat()).toHaveLength(ROUND_CARDS);
-                expect(st.cols.every((c) => c.length === 1)).toBe(true);   // 每卡独立成列
-                expect(new Set(st.cols.flat().map((c) => c.ev.y)).size).toBe(ROUND_CARDS);
-                expect(isYearlyCorrect(st.cols)).toBe(false);
-            }
+            // 简单: 同年并列概率 0 → 年份必互异
+            const e = newGame("easy", seedRng(seed));
+            expect(e.cols.flat()).toHaveLength(ROUND_CARDS);
+            expect(e.cols.every((c) => c.length === 1)).toBe(true);
+            expect(new Set(e.cols.flat().map((c) => c.ev.y)).size).toBe(ROUND_CARDS);
+            expect(isYearlyCorrect(e.cols)).toBe(false);
+            // 标准: 40% 概率含同年并列, 故不同年份数在 4~5 之间
+            const n = newGame("normal", seedRng(seed));
+            expect(n.cols.flat()).toHaveLength(ROUND_CARDS);
+            expect(n.cols.every((c) => c.length === 1)).toBe(true);
+            const nd = new Set(n.cols.flat().map((c) => c.ev.y)).size;
+            expect(nd).toBeGreaterThanOrEqual(4);
+            expect(nd).toBeLessThanOrEqual(ROUND_CARDS);
+            expect(isYearlyCorrect(n.cols)).toBe(false);
             const h = newGame("hard", seedRng(seed));
             expect(h.cols.flat()).toHaveLength(ROUND_CARDS_OF.hard);   // v1.3.2: 困难 6 张
             expect(isYearlyCorrect(h.cols)).toBe(false);

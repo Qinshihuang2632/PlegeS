@@ -44,7 +44,8 @@ function resolvePlatform(body, request) {
 
 /** 排序键: 归位张数↓ → 用时↑ → 提交次数↑ → 提示使用↑ */
 function cmpKey(e) {
-    return [-(e.score | 0), e.time | 0, e.attempts | 0, e.tools | 0];
+    // v1.3.4: time 改为 0.1 秒精度的数字(此前 |0 会截断成整数, 导致 5.1 与 5.9 并列)
+    return [-(e.score | 0), Number(e.time) || 0, e.attempts | 0, e.tools | 0];
 }
 function keyLess(a, b) {
     for (let i = 0; i < a.length; i++) {
@@ -95,13 +96,16 @@ export async function onRequestPost({ request, env }) {
     if (/[<>]/.test(name)) return json({ ok: false, msg: "昵称包含非法字符" }, 400);
 
     const score = clampInt(body.score, 0, SCORE_MAX, 0);
-    const secs = Math.max(0, clampInt(body.time, 0, Number.MAX_SAFE_INTEGER, 0));
+    /* v1.3.4: 计时 0.1 秒精度 —— 接受小数并四舍五入到 1 位, 上限 24 小时(防脏数据) */
+    const rawTime = Number(body.time);
+    const secs = Number.isFinite(rawTime) ? Math.min(86400, Math.max(0, Math.round(rawTime * 10) / 10)) : 0;
     const attempts = clampInt(body.attempts, 1, ATTEMPTS_MAX, 1);
     const tools = clampInt(body.tools, 0, TOOLS_MAX, 0);
     const version = String(body.version ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 16);
 
-    // 成绩合理性: 10 秒以内排完 5 张不可能(防脚本刷假成绩)
-    if (secs < 10) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);
+    // 成绩合理性: 纯排序题, 手快的玩家确实能 5 秒内做完(2026-12-11 有玩家被误判),
+    // 故下限从 10s 放宽到 4s —— 只保留最基本的防脚本意义
+    if (secs < 3) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);   // v1.3.5: 三档统一 3.0s(0.1 秒精度)
 
     // v2.8.0 一次性会话令牌: 存在 + IP 一致 + 难度匹配 + 服务端时长校验
     const token = String(body.token ?? "");
@@ -110,7 +114,7 @@ export async function onRequestPost({ request, env }) {
     if (sess.rec.mode !== mode) return json({ ok: false, msg: "会话与难度不匹配,请重新开局后再提交" }, 400);
     // 服务端实际经过时长必须 ≥ 上报用时(容忍 10s 误差)
     const serverSecs = Math.floor((Date.now() - sess.rec.startedAt) / 1000);
-    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时短于实际游戏时长,请稍后重试" }, 400);
+    if (serverSecs + 10 < secs) return json({ ok: false, msg: "成绩校验失败:上报用时与服务端记录不符,请稍后重试" }, 400);
 
     const entries = await loadMode(env, mode);
     if (entries.length >= RANK_LIMIT) return json({ ok: false, msg: "榜单已满" }, 400);

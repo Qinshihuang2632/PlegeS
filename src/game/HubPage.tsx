@@ -13,7 +13,7 @@ import { Link } from "react-router";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
-import { UPDATE_ID, UPDATE_ITEMS, UPDATE_SEEN_KEY } from "@/game/updateNotice";
+import { UPDATE_ID, LATEST_UPDATES, UPDATE_SEEN_KEY } from "@/game/updateNotice";
 import { SUBJECTS } from "./subjects";
 
 export function HubPage() {
@@ -76,6 +76,8 @@ export function HubPage() {
             <footer className="mt-5 text-center text-xs text-muted-foreground">
                 <Link to="/support" className="hover:text-foreground">激励作者</Link>
                 <span className="mx-1.5" aria-hidden>·</span>
+                <Link to="/updates" className="hover:text-foreground">更新日志</Link>
+                <span className="mx-1.5" aria-hidden>·</span>
                 p了个s · 平台 {PLATFORM_VERSION}(仅供个人娱乐)
             </footer>
 
@@ -87,7 +89,7 @@ export function HubPage() {
                         <DialogDescription>本次更新内容,感谢每一位玩家与贡献者!</DialogDescription>
                     </DialogHeader>
                     <ul className="space-y-2">
-                        {UPDATE_ITEMS.map((u) => (
+                        {LATEST_UPDATES.map((u) => (
                             <li key={u.tag + u.version} className="rounded-lg bg-muted/40 px-3 py-2">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">{u.tag}</span>

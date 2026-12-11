@@ -354,7 +354,7 @@ export function FlglPage() {
             {phase === "ready" && (
                 <div className="space-y-4">
                     <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-                        <div className="mb-2 text-4xl" aria-hidden>类</div>
+                        
                         <h2 className="text-lg font-bold">开始分类</h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                             每局 {ROUND_TOTAL} 张物质卡,传送带容量 {BELT_CAPACITY_OF[mode]} 张(出牌间隔 {FLGL_INTERVAL[mode]} 秒)。<br />

@@ -24,6 +24,7 @@ import { HLGX_Audio } from "@/game/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/game/playlog";
 import { LevelNav } from "@/game/LevelNav";
+import { ReadyOverlay } from "@/game/ReadyOverlay";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与化了个学共享)
 
@@ -55,6 +56,7 @@ const KB_ROWS = ["qwertyuiop".split(""), "asdfghjkl".split(""), "zxcvbnm".split(
 export function YlgyPage() {
     const [game, setGame] = useState(() => new YlgyGame("easy"));
     const [curMode, setCurMode] = useState<YlgyMode>("easy");
+    const [started, setStarted] = useState(false);   // v1.6.4: 点开始后才生成题目并计时
     const [name, setName] = useState(readName());   // 当前生效昵称
     const [nameDraft, setNameDraft] = useState(readName());   // 输入框编辑值(未确认)
     const [nameTip, setNameTip] = useState("");
@@ -445,7 +447,7 @@ export function YlgyPage() {
 
     return (
         <div className="mx-auto min-h-dvh w-full max-w-lg px-3 pb-10 pt-3">
-            <header className="mb-3 flex items-center gap-2">
+            <header className="relative z-50 mb-3 flex items-center gap-2">
                 <LevelNav parent="/subject/english" className="-ml-2" />
                 <h1 className="flex-1 text-center text-lg font-extrabold">英了个语</h1>
                 <div className="flex shrink-0 items-center gap-1">
@@ -464,10 +466,10 @@ export function YlgyPage() {
             </header>
 
             {/* 难度 + 玩法入口 */}
-            <div className="mb-2 flex items-center gap-2">
+            <div className="relative z-50 mb-2 flex items-center gap-2">
                 <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
                     {MODE_TABS.map(({ mode, label }) => (
-                        <button key={mode} onClick={() => newGame(mode)}
+                        <button key={mode} onClick={() => (started ? newGame(mode) : setCurMode(mode))}
                             className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
                                 curMode === mode ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
                             {label}
@@ -480,7 +482,7 @@ export function YlgyPage() {
             </div>
 
             {/* 昵称行: 输入 + 二次确认 + 排行参与开关 + 错误提示(独占一行, 窄屏自动换行, v1.6.1) */}
-            <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+            <div className="relative z-50 mb-2 flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1">
                     <input
                         value={nameDraft}
@@ -752,6 +754,20 @@ export function YlgyPage() {
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
+            {/* v1.6.4: 开局屏 */}
+            {!started && (
+                <ReadyOverlay
+                    title="英了个语"
+                    lines={[
+                        "每局给出若干英文单词, 在格子里把它们填完。",
+                        "简单 4 个词 / 标准 6 个词 / 困难 8 个词, 词越长、格子越大。",
+                        "填错扣血(共 3 点), 全部填对即通关。",
+                    ]}
+                    buttonLabel="开始填字"
+                    onStart={() => { newGame(curMode); setStarted(true); }}
+                />
+            )}
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={nameDraft}

@@ -22,7 +22,7 @@ import { HLGX_Audio } from "./audio";
 import { hasBadWord } from "./badwords";
 import { NameConfirmDialog } from "./NameConfirmDialog";
 import { RankPartToggle } from "./RankPartToggle";
-import { fmtTime, TOOL_LIMIT, type Mode, type Tile } from "./core";
+import { fmtTime, HLGX_DIFFICULTIES, TOOL_LIMIT, type Mode, type Tile } from "./core";
 import { detectPlatform, PLATFORM_LABEL } from "./platform";
 import { APP_VERSION } from "@/version";
 import { fetchRankToken } from "@/lib/rankToken";
@@ -32,6 +32,7 @@ import { GameRules } from "./GameRules";
 import { HLGX_DESC } from "./substances";
 import { useGame } from "./useGame";
 import { LevelNav } from "./LevelNav";
+import { ReadyOverlay } from "./ReadyOverlay";
 
 const TUTORIAL_KEY = "hlgx_tutorial_done_v1";
 
@@ -96,6 +97,8 @@ export function HuaPage() {
 
     /* ---- 昵称/开局 ---- */
     const [nameOpen, setNameOpen] = useState(false);
+    const [started, setStarted] = useState(false);   // v2.3.17: 点开始后才开局计时
+    const [readyMode, setReadyMode] = useState<Mode>("normal");   // 开局屏里选的难度
     const [nameDialogMode, setNameDialogMode] = useState<"first" | "change">("first");   // v2.2.7: 首次输入/更换昵称
     const [name, setName] = useState<string>(() => readStoredName());   // 预填上次输入
     const [headerName, setHeaderName] = useState<string>(() => readStoredName());   // 局内昵称输入框(编辑值)
@@ -152,7 +155,8 @@ export function HuaPage() {
             setRankActive(!!saved && !savedSkip);
             setHeaderName(saved);   // v2.3.6: 局内输入框预填当前昵称
             if (!seen) setTutorialOpen(true);
-            else beginPlay();
+            /* v2.3.17: 不再自动开局 —— 统一到开局屏, 由玩家点「开始」 */
+
         } else {
             setNameOpen(true);
         }
@@ -162,8 +166,7 @@ export function HuaPage() {
     const closeTutorial = () => {
         localStorage.setItem(TUTORIAL_KEY, "1");
         setTutorialOpen(false);
-        if (playerNameRef.current || readStoredSkip()) beginPlay();
-        else setNameOpen(true);
+        if (!(playerNameRef.current || readStoredSkip())) setNameOpen(true);   // v2.3.17: 引导结束不自动开局
     };
 
     /* 棋盘缩放适配小屏(v2.3.15 修复): 以「净内容宽」(卡牌实际外延)为基准缩放, 左右各留 2px 对称。
@@ -211,6 +214,7 @@ export function HuaPage() {
     const beginPlay = () => {
         setNameOpen(false);
         setNameTip("");
+        setStarted(true);
         game.newGame();
         startTimer();
         refreshRankToken(game.mode);   // v2.8.0: 申领本局成绩提交凭证
@@ -243,7 +247,8 @@ export function HuaPage() {
 
     /* 首次确认 → 开新局; 更换昵称 → 按来源决定: 结算页换名重开一局, 局内换名不打断当前局 */
     const finishNameDialog = () => {
-        if (nameDialogMode === "first" || nameChangeRestartRef.current) beginPlay();
+        /* v2.3.17: 还没点开始时, 确认昵称只保存, 不要跳过开局屏直接开局 */
+        if (started && (nameDialogMode === "first" || nameChangeRestartRef.current)) beginPlay();
         else setNameOpen(false);
         nameChangeRestartRef.current = false;
     };
@@ -425,10 +430,15 @@ export function HuaPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏: 返回大厅 / 标题 / 静音+重开(v2.3.10: 标题独占一行, 玩法/昵称移到下方行, 移动端不再挤压成竖排 —— 与英了个语同构) */}
-            <header className="mb-2 flex items-center gap-2">
+            <header className="relative z-50 mb-2 flex items-center gap-2">
                 <LevelNav parent="/subject/chemistry" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">化了个学</h1>
                 <div className="flex shrink-0 items-center gap-1">
+                    {/* v2.3.17: 开局前也能改昵称(全站昵称共用, 这里给个入口) */}
+                    <Button variant="ghost" size="sm" className="h-8 max-w-24 truncate px-2 text-xs"
+                        onClick={openNameChange} title="修改昵称 / 是否参与排行榜">
+                        {playerNameRef.current ?? "设昵称"}
+                    </Button>
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setMuted(!muted); HLGX_Audio.setMuted(!muted); }} aria-label="静音开关">
@@ -447,15 +457,15 @@ export function HuaPage() {
             </header>
 
             {/* 难度切换 + 玩法入口(与英了个语同构: 玩法在难度行右侧) */}
-            <div className="mb-2 flex items-center gap-2">
+            <div className="relative z-50 mb-2 flex items-center gap-2">
                 <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
                     {MODE_TABS.map(({ mode, label }) => (
                         <button
                             key={mode}
-                            onClick={() => restart(mode)}
+                            onClick={() => (started ? restart(mode) : setReadyMode(mode))}
                             className={cn(
                                 "flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
-                                game.mode === mode
+                                (started ? game.mode : readyMode) === mode
                                     ? "bg-card text-foreground shadow"
                                     : "text-muted-foreground hover:text-foreground",
                             )}
@@ -779,6 +789,21 @@ export function HuaPage() {
                         <p className="mt-0.5 text-xs text-muted-foreground">{peek.desc}</p>
                     </div>
                 </div>
+            )}
+
+            {/* v2.3.17: 开局屏 —— 之前记住昵称就自动开局, 玩家没机会重选难度/排行 */}
+            {!started && (
+                <ReadyOverlay
+                    title="化了个学"
+                    lines={[
+                        `本局 ${HLGX_DIFFICULTIES[readyMode].layers.reduce((a, b) => a + b * b, 0)} 张牌,难度以面板里选中的为准。`,
+                        "点未被压住的牌进手牌槽, 凑齐 3 张同类消除; 槽满且无三消则失败。",
+                        "能点的牌看得到物质名, 下一层只能看个大概, 更深的显示「?」。",
+                        "长按卡牌可查看它的性质简介。",
+                    ]}
+                    buttonLabel="开始消牌"
+                    onStart={() => { game.applyMode(readyMode); beginPlay(); }}
+                />
             )}
 
             <NameConfirmDialog

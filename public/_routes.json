@@ -25,7 +25,8 @@
     "/feedback",
     "/thanks",
     "/subject/*",
-    "/support"
+    "/support",
+    "/updates"
   ],
   "exclude": []
 }
