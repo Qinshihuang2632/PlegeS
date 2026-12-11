@@ -6,8 +6,12 @@
 后台「数据采集 → 玩家贡献」导出的分片(JSON)或 JSONL, 清洗成可训练的样板:
     python scripts/clean_clgz_contrib.py <输入目录或文件...> -o out/
 
-输入格式(两种都吃)
-------------------
+输入格式(三种都吃, 自动识别)
+------------------------------
+0. **后台「导出全部 JSONL」(最常用)**: 每行
+   {"uid","char","label":"correct|wrong_char","device","writer","canvasSize":280,
+    "strokes":[{"points":[{"x","y"}]}]}   ← 坐标是像素(0~canvasSize), 需归一化
+1. 分片 JSON:
 1. 分片 JSON:  {"ok":true,"shard":"clgz_contrib:2026-12-11:0","records":[...]}
                (后台接口 /admin/api/contrib?shard=... 的返回原样存盘即可)
 2. JSONL:      每行一条记录
@@ -85,8 +89,41 @@ def iter_records(paths):
                     yield obj if isinstance(obj, dict) else {"__bad__": "line_not_object"}
 
 
+def to_internal(rec):
+    """把三种格式统一成内部结构: char/kind/recognized/ok/canvas/strokes(0~1)/writer/device"""
+    if not isinstance(rec, dict):
+        return {"__bad__": "not_object"}
+
+    # A. 后台导出格式: canvasSize + strokes[].points[{x,y}](像素坐标)
+    st = rec.get("strokes")
+    if isinstance(st, list) and st and isinstance(st[0], dict):
+        size = float(rec.get("canvasSize") or 280)
+        strokes = []
+        for one in st:
+            pts = []
+            for q in (one.get("points") or []):
+                x, y = q.get("x"), q.get("y")
+                if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+                    pts.append([round(min(1.0, max(0.0, x / size)), 3),
+                                round(min(1.0, max(0.0, y / size)), 3)])
+            if len(pts) >= 2:
+                strokes.append(pts)
+        label = str(rec.get("label") or "")
+        return {
+            "char": rec.get("char"), "kind": "artifact",
+            "recognized": "",                     # 后台导出不含 OCR 结果
+            "ok": label == "correct",
+            "canvas": [int(size), int(size)], "strokes": strokes,
+            "writer": str(rec.get("writer") or ""), "device": rec.get("device") or "",
+        }
+
+    # B/C. 原始 KV 记录(strokes 为 [[x,y]] 已归一化)
+    return dict(rec)
+
+
 def check(rec, min_strokes, min_points):
     """返回 (清洗后的记录, None) 或 (None, 丢弃原因)"""
+    rec = to_internal(rec)
     if "__bad__" in rec:
         return None, rec["__bad__"]
 
@@ -134,7 +171,7 @@ def check(rec, min_strokes, min_points):
         "char": ch,
         "kind": kind,
         "recognized": recognized,
-        "ok": bool(rec.get("sysJudge")),
+        "ok": bool(rec.get("ok")),
         "canvas": [int(canvas[0]), int(canvas[1])],
         "strokes": clean_strokes,
         "writer": str(rec.get("writer") or ""),
@@ -170,6 +207,7 @@ def main():
 
     drops = Counter()
     kept = []
+    conflicts = []
     seen = set()
 
     for rec in iter_records(args.inputs):
@@ -177,10 +215,11 @@ def main():
         if why:
             drops[why] += 1
             continue
-        if not out["ok"] and out["recognized"] != out["char"]:
-            if not args.keep_mismatch:
-                drops[("mismatch" if out["recognized"] else "unjudged")] += 1
-                continue
+        # ok=False 的统称"冲突样本": 可能是玩家写错, 也可能是 OCR 认错 —— 不丢, 单独归档待纠错
+        if not out["ok"] and not args.keep_mismatch:
+            conflicts.append({**out, "writer_hash": writer_hash(out["writer"])})
+            drops["conflict_to_review"] += 1
+            continue
         fp = shape_hash(out)
         who = writer_hash(out["writer"])
         if (fp, who) in seen:
@@ -228,8 +267,17 @@ def main():
                 per_char[r["char"]] += 1
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
+    with open(os.path.join(args.out, "conflicts.jsonl"), "w", encoding="utf-8") as fh:
+        for c in conflicts:
+            fh.write(json.dumps({
+                "char": c["char"], "target": c["char"], "kind": c["kind"],
+                "canvas": c["canvas"], "strokes": c["strokes"],
+                "device": c["device"], "writer_hash": c["writer_hash"],
+            }, ensure_ascii=False) + "\n")
+
     stats = {
         "kept": len(kept),
+        "conflicts": len(conflicts),
         "people": n_people,
         "by_split": dict(by_split),
         "by_kind": dict(Counter(r["kind"] for r in kept)),
@@ -246,6 +294,7 @@ def main():
         "",
         f"- 保留样本: **{stats['kept']}** 条 / 贡献者 **{n_people}** 人 / 覆盖 **{stats['chars']}** 个字",
         f"- 切分(按人): train {by_split.get('train', 0)} / val {by_split.get('val', 0)} / test {by_split.get('test', 0)}",
+        f"- 冲突样本: **{len(conflicts)}** 条(已单独写入 conflicts.jsonl, 供人工/自动纠错)",
         f"- 题型: {stats['by_kind']}",
         f"- 设备: {stats['by_device']}",
         "",
