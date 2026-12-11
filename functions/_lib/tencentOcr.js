@@ -17,6 +17,9 @@
 import { json } from "./ranklib.js";
 
 export const OCR_CONFIG_KEY = "clgz:ocr:config";
+/* v1.4.4: OCR 用量计数(免费 1000 次/月, 超量计费) —— 此前用量完全不可见。
+   只统计"真正打到腾讯并成功返回"的调用(网络失败不计数, 与腾讯计费口径一致)。 */
+const OCR_USAGE_KEY = "clgz:ocr:usage";
 const OCR_HOST = "ocr.tencentcloudapi.com";
 const OCR_SERVICE = "ocr";
 const OCR_VERSION = "2018-11-19";
@@ -70,6 +73,29 @@ async function sha256Hex(msg) {
 
 /** 通用手写体识别: 图片 base64(纯 base64, 不含 dataURL 前缀) + 目标字
  *  → {ok:true, recognized, isTarget, empty} | {ok:false, msg, dbg?}(前端降级依据; 字段名 recognized 与前端 clgzAi.ts 契约一致) */
+/** 累加本月调用次数: { month: "2026-12", n: 123 } */
+async function bumpOcrUsage(env) {
+    try {
+        const month = new Date().toISOString().slice(0, 7);
+        const raw = await env.RANKINGS.get(OCR_USAGE_KEY);
+        let rec = null;
+        try { rec = raw ? JSON.parse(raw) : null; } catch { rec = null; }
+        const n = rec && rec.month === month ? (Number(rec.n) || 0) + 1 : 1;
+        await env.RANKINGS.put(OCR_USAGE_KEY, JSON.stringify({ month, n }));
+    } catch { /* 计数失败不影响识别 */ }
+}
+
+/** 读取本月用量(后台展示用) */
+export async function readOcrUsage(env) {
+    const month = new Date().toISOString().slice(0, 7);
+    try {
+        const raw = await env.RANKINGS.get(OCR_USAGE_KEY);
+        const rec = raw ? JSON.parse(raw) : null;
+        if (rec && rec.month === month) return { month, n: Number(rec.n) || 0 };
+    } catch { /* 忽略 */ }
+    return { month, n: 0 };
+}
+
 export async function ocrHandwriting(env, imageBase64, target) {
     const cfg = await loadOcrConfig(env);
     if (!cfg.enabled || !cfg.secretId || !cfg.secretKey) {
@@ -120,6 +146,7 @@ export async function ocrHandwriting(env, imageBase64, target) {
         if (tErr) return { ok: false, msg: "腾讯 OCR 错误: " + (tErr.Code ?? "") + " " + (tErr.Message ?? ""), dbg: "sid=" + sidMask + " key=" + keyMask };
         // 关键修复(v1.1.2): GeneralHandwritingOCR 的返回字段是 TextDetections,
         // 之前错写成 TextItems → 手写结果永远读不到, 于是整条链路实际只在用印刷体 GeneralBasicOCR。
+        void bumpOcrUsage(env);   // 成功返回即已计费, 异步累加不阻塞识别
         const items = data?.Response?.TextDetections ?? [];
         const text = items.map((it) => (it?.DetectedText ?? "")).join("").replace(/\s+/g, "");
         // 只做手写体识别: 返回手写识别文本; 为空则前端按「难以辨认」处理(多尺寸变体重试后)。

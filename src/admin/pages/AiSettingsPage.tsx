@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { apiGetAiConfig, apiGetOcrConfig, apiSaveAiConfig, apiSaveOcrConfig, apiTestAi, apiTestOcr } from "../api";
 import { cn } from "@/lib/utils";
 import type { AiConfig, AiProvider, OcrConfig } from "../types";
+import type { OcrUsage } from "../api";
 
 export function AiSettingsPage() {
     const [scope, setScope] = useState<"ylgy" | "clgz">("ylgy");
@@ -219,10 +220,12 @@ function ClgzOcrSection() {
     const [busy, setBusy] = useState(false);
     const [testing, setTesting] = useState(false);
     const [testResult, setTestResult] = useState<string>("");
+    const [usage, setUsage] = useState<OcrUsage | null>(null);   // v1.4.4: 本月 OCR 调用量
 
     const load = useCallback(async () => {
         setCfg(null);
         const r = await apiGetOcrConfig();
+        if (r?.usage) setUsage(r.usage);
         if (r?.ok && r.config) {
             setCfg(r.config);
             setEnabled(r.config.enabled);
@@ -289,6 +292,14 @@ function ClgzOcrSection() {
                                 当前状态:{cfg.enabled ? "已启用" : "已停用"} · Region {cfg.region}
                                 {cfg.hasKey ? ` · Key ${cfg.secretIdMasked}` : " · 未配置密钥"}
                             </p>
+                            {usage && (
+                                <p className={cn("mt-1 text-xs font-semibold",
+                                    usage.remaining === 0 ? "text-destructive"
+                                        : usage.n > usage.freeQuota * 0.8 ? "text-amber-600" : "text-muted-foreground")}>
+                                    本月已调用 {usage.n} 次 · 免费 {usage.freeQuota} 次/月 · 剩余 {usage.remaining}
+                                    {usage.remaining === 0 && "(已超出免费额度, 超出部分按量计费)"}
+                                </p>
+                            )}
                         </div>
                         <label className="flex cursor-pointer items-center gap-2 text-sm">
                             <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)}

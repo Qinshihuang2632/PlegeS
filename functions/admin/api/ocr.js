@@ -10,7 +10,7 @@ import { json } from "../../_lib/ranklib.js";
 import { verifySession, unauthorized, csrfGuard } from "../../_lib/auth.js";
 import { clientIp } from "../../_lib/ratelimit.js";
 import { appendAudit } from "../../_lib/audit.js";
-import { loadOcrConfig, saveOcrConfig, ocrHandwriting } from "../../_lib/tencentOcr.js";
+import { loadOcrConfig, readOcrUsage, saveOcrConfig, ocrHandwriting } from "../../_lib/tencentOcr.js";
 
 function maskKey(key) {
     if (!key) return "";
@@ -21,8 +21,10 @@ function maskKey(key) {
 export async function onRequestGet({ request, env }) {
     if (!(await verifySession(env, request))) return unauthorized();
     const cfg = await loadOcrConfig(env);
+    const usage = await readOcrUsage(env);   // v1.4.4: 本月调用量(免费 1000 次/月)
     return json({
         ok: true,
+        usage: { month: usage.month, n: usage.n, freeQuota: 1000, remaining: Math.max(0, 1000 - usage.n) },
         config: {
             enabled: cfg.enabled,
             region: cfg.region,

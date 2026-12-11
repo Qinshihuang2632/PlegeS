@@ -136,7 +136,8 @@ export async function apiClearPlayLog(): Promise<{ ok: boolean; msg?: string }> 
 
 /* ---------- 错了个字 · 手写 OCR 配置(v1.1.0) ---------- */
 
-export async function apiGetOcrConfig(): Promise<{ ok: boolean; config: OcrConfig } | null> {
+export interface OcrUsage { month: string; n: number; freeQuota: number; remaining: number }
+export async function apiGetOcrConfig(): Promise<{ ok: boolean; config: OcrConfig; usage?: OcrUsage } | null> {
     const res = await fetch("/admin/api/ocr");
     return res.ok ? j(res) : null;
 }
