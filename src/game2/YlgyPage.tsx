@@ -465,22 +465,6 @@ export function YlgyPage() {
             </div>
             </header>
 
-            {/* 难度 + 玩法入口 */}
-            <div className="relative z-50 mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
-                    {MODE_TABS.map(({ mode, label }) => (
-                        <button key={mode} onClick={() => (started ? newGame(mode) : setCurMode(mode))}
-                            className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
-                                curMode === mode ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
-                            {label}
-                        </button>
-                    ))}
-                </div>
-                <Button variant="ghost" size="sm" onClick={() => setRulesOpen(true)} className="shrink-0">
-                    玩法
-                </Button>
-            </div>
-
             {/* 昵称行: 输入 + 二次确认 + 排行参与开关 + 错误提示(独占一行, 窄屏自动换行, v1.6.1) */}
             <div className="relative z-50 mb-2 flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1">
@@ -497,6 +481,22 @@ export function YlgyPage() {
                     <Button size="sm" variant="ghost" className="h-8 w-8 shrink-0 p-0" onClick={requestNameConfirm} aria-label="确认修改昵称">✓</Button>
                 </div>
                 <RankPartToggle active={rankActive} onConfirmedChange={confirmRankPart} />
+            </div>
+
+            {/* 难度 + 玩法入口 */}
+            <div className="relative z-50 mb-2 flex items-center gap-2">
+                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                    {MODE_TABS.map(({ mode, label }) => (
+                        <button key={mode} onClick={() => (started ? newGame(mode) : setCurMode(mode))}
+                            className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
+                                curMode === mode ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
+                            {label}
+                        </button>
+                    ))}
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setRulesOpen(true)} className="shrink-0">
+                    玩法
+                </Button>
             </div>
             {nameTip && (
                 <p className="mb-2 text-center text-xs font-semibold text-destructive">{nameTip}</p>

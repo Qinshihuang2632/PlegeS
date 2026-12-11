@@ -432,19 +432,6 @@ function ReadyScreen(props: {
                 </Button>
             </header>
 
-            <div className="mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
-                    {MODE_TABS.map(({ mode: m, label }) => (
-                        <button key={m} onClick={() => props.setMode(m)}
-                            className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
-                                props.mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
-                            {label}
-                        </button>
-                    ))}
-                </div>
-                <Button variant="ghost" size="sm" onClick={props.onRules} className="shrink-0">玩法</Button>
-            </div>
-
             {/* 昵称行 + 排行开关（窄屏换行） */}
             <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1">
@@ -461,6 +448,19 @@ function ReadyScreen(props: {
                 </div>
                 <RankPartToggle active={props.rankActive} onConfirmedChange={props.onRankToggle} />
                 {props.nameTip && <span className="text-xs font-semibold text-destructive">{props.nameTip}</span>}
+            </div>
+
+            <div className="mb-2 flex items-center gap-2">
+                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                    {MODE_TABS.map(({ mode: m, label }) => (
+                        <button key={m} onClick={() => props.setMode(m)}
+                            className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
+                                props.mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
+                            {label}
+                        </button>
+                    ))}
+                </div>
+                <Button variant="ghost" size="sm" onClick={props.onRules} className="shrink-0">玩法</Button>
             </div>
 
             <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">

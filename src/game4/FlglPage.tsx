@@ -313,25 +313,6 @@ export function FlglPage() {
                 </div>
             </header>
 
-            {/* 难度切换 + 玩法入口 */}
-            <div className="mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
-                    {MODE_TABS.map(({ mode: m, label }) => (
-                        <button
-                            key={m}
-                            onClick={() => { if (phase === "playing") start(m); else { setMode(m); setPhase("ready"); } }}
-                            className={cn(
-                                "flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
-                                mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",
-                            )}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
-                <Button variant="ghost" size="sm" onClick={() => setRulesOpen(true)} className="shrink-0">玩法</Button>
-            </div>
-
             {/* 昵称行 + 排行参与开关(v2.6.1) */}
             <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1">
@@ -349,6 +330,25 @@ export function FlglPage() {
                 </div>
                 <RankPartToggle active={rankActive} onConfirmedChange={confirmRankPart} />
                 {nameTip && <span className="text-xs font-semibold text-destructive">{nameTip}</span>}
+            </div>
+
+            {/* 难度切换 + 玩法入口 */}
+            <div className="mb-2 flex items-center gap-2">
+                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                    {MODE_TABS.map(({ mode: m, label }) => (
+                        <button
+                            key={m}
+                            onClick={() => { if (phase === "playing") start(m); else { setMode(m); setPhase("ready"); } }}
+                            className={cn(
+                                "flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
+                                mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",
+                            )}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setRulesOpen(true)} className="shrink-0">玩法</Button>
             </div>
 
             {phase === "ready" && (
