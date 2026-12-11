@@ -104,7 +104,7 @@ export function LlgsPage() {
         setSt(newGame(m));
         setPhase("playing");
         rankTokenRef.current = "";
-        void fetchRankToken("llgs", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("llgs", m).then((t) => { if (t) rankTokenRef.current = t; });
     };
 
     /* 结算与提交 */

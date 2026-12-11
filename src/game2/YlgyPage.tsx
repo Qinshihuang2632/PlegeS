@@ -119,7 +119,7 @@ export function YlgyPage() {
         startTimer();
         // v2.8.0: 开局申领成绩提交凭证(失败不阻塞游戏, 提交时补领)
         rankTokenRef.current = "";
-        void fetchRankToken("ylgy", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("ylgy", m).then((t) => { if (t) rankTokenRef.current = t; });
         // v1.6.0: 清理上一局的 AI 检测状态与提示
         setAiTip(null);
         setAiChecking(false);
@@ -169,7 +169,7 @@ export function YlgyPage() {
     useEffect(() => {
         startTimer();
         // v2.8.0: 首局(组件初始化即开局)也要申领成绩提交凭证
-        void fetchRankToken("ylgy", "easy").then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("ylgy", "easy").then((t) => { if (t) rankTokenRef.current = t; });
         /* eslint-disable-next-line react-hooks/exhaustive-deps */
     }, []);
 

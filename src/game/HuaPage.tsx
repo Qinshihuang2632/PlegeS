@@ -113,7 +113,7 @@ export function HuaPage() {
     const rankTokenRef = useRef("");   // v2.8.0: 一次性成绩提交凭证(开局申领, 提交时携带)
     const refreshRankToken = (m: Mode) => {   // 失败不阻塞游戏, 提交时补领
         rankTokenRef.current = "";
-        void fetchRankToken("hlgx", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("hlgx", m).then((t) => { if (t) rankTokenRef.current = t; });
     };
 
     /* ---- 新手引导(首次进入) ---- */

@@ -125,7 +125,7 @@ export function FlglPage() {
         submittedRef.current = false;
         // v2.8.0: 开局申领成绩提交凭证(失败不阻塞游戏, 提交时补领)
         rankTokenRef.current = "";
-        void fetchRankToken("flgl", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("flgl", m).then((t) => { if (t) rankTokenRef.current = t; });
     };
 
     /* 游戏时钟: 100ms 推进一次核心状态 */

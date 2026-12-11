@@ -108,7 +108,7 @@ export function PlgpPage() {
         submittedRef.current = false;
         // v2.8.0: 开局申领成绩提交凭证(失败不阻塞游戏, 提交时补领)
         rankTokenRef.current = "";
-        void fetchRankToken("plgp", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("plgp", m).then((t) => { if (t) rankTokenRef.current = t; });
     };
 
     const confirmEntry = (n: string, skip: boolean) => {

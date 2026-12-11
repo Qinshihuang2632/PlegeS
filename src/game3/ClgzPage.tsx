@@ -179,7 +179,7 @@ export function ClgzPage() {
         setPhase("play");
         // v2.8.0: 开局申领成绩提交凭证(失败不阻塞游戏, 提交时补领)
         rankTokenRef.current = "";
-        void fetchRankToken("clgz", "all").then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("clgz", "all").then((t) => { if (t) rankTokenRef.current = t; });
     };
 
     // 计时

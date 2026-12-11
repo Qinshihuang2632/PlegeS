@@ -68,7 +68,7 @@ export function MlgxPage() {
         v1.1.1 及以前只在 restart() 里取, 首局提交时才现取, 服务端会话刚建立、用时必然超过容差,
        于是首局成绩一律报"成绩校验失败:上报用时短于实际游戏时长"。 */
     useEffect(() => {
-        void fetchRankToken("mlgx", gameRef.current.mode ?? "easy").then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("mlgx", gameRef.current.mode ?? "easy").then((t) => { if (t) rankTokenRef.current = t; });
     }, []);
 
     /* v1.2.4: 统一开局流程 —— 未点「开始」前不计时、不生成题目(此前打开页面即开局) */
@@ -89,7 +89,7 @@ export function MlgxPage() {
         submittedRef.current = false;
         setResult(null);
         rankTokenRef.current = "";
-        void fetchRankToken("mlgx", m).then((t) => { rankTokenRef.current = t; });
+        void fetchRankToken("mlgx", m).then((t) => { if (t) rankTokenRef.current = t; });
         refresh();
     };
 
