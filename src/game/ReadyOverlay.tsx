@@ -29,7 +29,7 @@ export function ReadyModeTabs<T extends string>({ options, value, onChange }: {
     );
 }
 
-export function ReadyOverlay({ title, lines, buttonLabel, onStart, className, children }: {
+export function ReadyOverlay({ title, lines, buttonLabel, onStart, className, children, inline }: {
     title: string;
     /** 关卡简介: 几道题、什么题型、怎么计分 —— 帮玩家开打前了解情况 */
     lines: string[];
@@ -38,10 +38,16 @@ export function ReadyOverlay({ title, lines, buttonLabel, onStart, className, ch
     className?: string;
     /** 面板内的额外内容(通常是难度选择) */
     children?: ReactNode;
+    /** 内嵌模式: 只盖住所在的相对定位容器(棋盘区), 而不是整页 —— 与其它游戏的开局卡观感一致 */
+    inline?: boolean;
 }) {
     return (
-        <div className={cn("fixed inset-0 z-40 flex items-center justify-center bg-background/92 px-4 backdrop-blur-sm", className)}>
-            <div className="w-full max-w-sm rounded-2xl border bg-card p-6 text-center shadow-lg">
+        <div className={cn(
+            inline ? "absolute inset-0 z-20 flex items-center justify-center bg-background/80 px-2"
+                : "fixed inset-0 z-40 flex items-center justify-center bg-background/92 px-4 backdrop-blur-sm",
+            className,
+        )}>
+            <div className={cn("w-full max-w-sm rounded-2xl border bg-card p-5 text-center", inline ? "shadow-sm" : "shadow-lg")}>
                 <h2 className="text-lg font-bold">{title}</h2>
                 <ul className="mt-3 space-y-1.5 text-left text-[13px] leading-relaxed text-muted-foreground">
                     {lines.map((t, i) => <li key={i}>· {t}</li>)}

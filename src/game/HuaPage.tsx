@@ -434,11 +434,6 @@ export function HuaPage() {
                 <LevelNav parent="/subject/chemistry" className="-ml-2" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">化了个学</h1>
                 <div className="flex shrink-0 items-center gap-1">
-                    {/* v2.3.17: 开局前也能改昵称(全站昵称共用, 这里给个入口) */}
-                    <Button variant="ghost" size="sm" className="h-8 max-w-24 truncate px-2 text-xs"
-                        onClick={openNameChange} title="修改昵称 / 是否参与排行榜">
-                        {playerNameRef.current ?? "设昵称"}
-                    </Button>
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setMuted(!muted); HLGX_Audio.setMuted(!muted); }} aria-label="静音开关">
@@ -515,7 +510,21 @@ export function HuaPage() {
             </div>
 
             {/* 棋盘(小屏自动缩放; 净宽居中, 卡面左右对称) */}
-            <div ref={boardRef} className="relative mx-auto w-full" style={{ height: netBoard.h * scale + 4 }}>
+            <div ref={boardRef} className="relative mx-auto w-full" style={{ height: started ? netBoard.h * scale + 4 : 360 }}>
+                {!started && (
+                    <ReadyOverlay
+                        inline
+                        title="化了个学"
+                        lines={[
+                            `本局 ${HLGX_DIFFICULTIES[readyMode].layers.reduce((a, b) => a + b * b, 0)} 张牌,难度以上面选中的为准。`,
+                            "点未被压住的牌进手牌槽,凑齐 3 张同类消除;槽满且无三消则失败。",
+                            "能点的牌看得到物质名,下一层只能看个大概,更深的显示「?」。",
+                            "长按卡牌可查看它的性质简介。",
+                        ]}
+                        buttonLabel="开始消牌"
+                        onStart={() => { game.applyMode(readyMode); beginPlay(); }}
+                    />
+                )}
                 <div className="absolute inset-x-0 top-0 flex justify-center">
                     <div
                         className="relative"
