@@ -17,7 +17,7 @@ export const MODES = ["easy", "normal", "hard"];
 export const SCORE_MAX = 5;        // 每局 5 张事件卡(防刷上限)
 const ATTEMPTS_MAX = 99;           // 提交判定次数上限
 const TOOLS_MAX = 2;               // 提示每局 2 次
-const SUBMIT_TTL = 10;             // 同一 IP 提交窗口(秒; v2.9.5 由 60s 调整)
+const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;            // 单难度榜单条目上限
 const KEY_PREFIX = "llgs:";        // KV 键前缀(与其他游戏榜单分离)
 

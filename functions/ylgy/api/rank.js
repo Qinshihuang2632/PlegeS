@@ -13,7 +13,7 @@ import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
 export const MODES = ["easy", "normal", "hard"];
-const SUBMIT_TTL = 10;             // 同一 IP 提交窗口(秒; v2.9.5 由 60s 调整)
+const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;     // 单难度榜单条目上限
 const KEY_PREFIX = "ylgy:";   // KV 键前缀(与化了个学榜单分离)
 /* 成绩物理上限(v2.8.0): fills ≤ 总字母数(词数×词长); tools ≤ 填空提示2 + 含义提示1 */

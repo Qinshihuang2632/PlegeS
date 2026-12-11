@@ -13,7 +13,7 @@ import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
 export const MODES = ["all"];
-const SUBMIT_TTL = 60;      // 同一 IP 提交间隔(秒)
+const SUBMIT_TTL = 3;      // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;     // 单难度榜单条目上限
 const KEY_PREFIX = "clgz:"; // KV 键前缀(与化了个学/英了个语榜单分离)
 const SCORE_MAX = 8;        // 每局题数(v2.8.0: 收紧至物理上限, 原 999 是假成绩温床)

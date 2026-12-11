@@ -20,7 +20,7 @@ import { countIncr, clientIp } from "../../_lib/ratelimit.js";
 import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
-const SUBMIT_TTL = 60;      // 同一 IP 提交间隔(秒, KV TTL 下限为 60)
+const SUBMIT_TTL = 3;      // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;     // 单难度榜单条目上限
 /* 各难度消除组数上限(v2.8.0 成绩合理性): 总牌数 easy55/normal140/challenge204/extreme368, 每组 3 张 */
 const CLEARS_MAX = { easy: 18, normal: 46, challenge: 68, extreme: 122 };

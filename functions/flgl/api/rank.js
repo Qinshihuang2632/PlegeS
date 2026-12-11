@@ -15,7 +15,7 @@ import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
 export const MODES = ["easy", "normal", "hard"];
 export const SCORE_MAX = 20;       // 每局物质总数(防刷上限)
-const SUBMIT_TTL = 30;             // 同一 IP 提交窗口(秒; v2.9.5 由 60s 调整)
+const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;            // 单难度榜单条目上限
 const KEY_PREFIX = "flgl:";        // KV 键前缀(与其他游戏榜单分离)
 
