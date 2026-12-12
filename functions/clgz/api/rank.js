@@ -41,7 +41,9 @@ function resolvePlatform(body, request) {
 
 /** 排序键: 得分↓ → 用时↑ */
 function cmpKey(e) {
-    return [-(e.score | 0), e.time | 0];
+    /* v1.4.6: 先比「一次写对的题数」, 再比总分, 最后比用时 —— 首提交即正确才说明真会写。
+       旧记录没有 perfect 字段, 按 0 计(会自动排在同分的新纪录之后)。 */
+    return [-(e.perfect | 0), -(e.score | 0), e.time | 0];
 }
 function keyLess(a, b) {
     for (let i = 0; i < a.length; i++) {
@@ -88,6 +90,7 @@ export async function onRequestPost({ request, env }) {
 
     const score = clampInt(body.score, 0, SCORE_MAX, 0);
     const secs = Math.max(0, clampInt(body.time, 0, Number.MAX_SAFE_INTEGER, 0));
+    const perfect = clampInt(body.perfect, 0, 8, 0);   // v1.4.6: 一次写对的题数(0~8), 榜单第一排序键
     const version = String(body.version ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 16);
 
     // 成绩合理性: 10 秒以内完成 8 题手写不可能(防脚本刷假成绩)
@@ -112,6 +115,7 @@ export async function onRequestPost({ request, env }) {
     const entry = {
         name,
         score,
+        perfect,
         time: secs,
         platform,
         version,

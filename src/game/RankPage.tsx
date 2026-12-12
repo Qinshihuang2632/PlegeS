@@ -24,6 +24,7 @@ interface RankEntry {
     name: string;
     hp: number;
     time: number;
+    perfect?: number;   // v1.4.6: 错了个字「一次写对」题数(旧记录无此字段)
     tools: number;
     clears?: number;    // v2.2.0: 成功消除组数(旧条目缺省 0)
     version?: string;   // v2.2.0: 通关版本(旧条目无此字段)
@@ -227,7 +228,9 @@ export function RankPage() {
                                         <td className="px-4 py-2.5 font-semibold">{e.name}</td>
                                         <td className="px-4 py-2.5">
                                             {(game === "clgz" || game === "flgl" || game === "plgp" || game === "llgs" || game === "mlgx")
-                                                ? `${e.score ?? 0} 分`
+                                                ? (game === "clgz"
+                                                    ? `${e.score ?? 0} 分 · 一次写对 ${e.perfect ?? 0}`
+                                                    : `${e.score ?? 0} 分`)
                                                 : `❤ ${e.hp}(${game === "ylgy" ? (e.clears ?? 0) + "字母" : (e.clears !== undefined ? e.clears + "组" : "—")})`}
                                         </td>
                                         <td className="px-4 py-2.5 tabular-nums">{game === "llgs" ? fmtTimeFine(e.time) : fmtTime(e.time)}</td>

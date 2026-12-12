@@ -83,6 +83,9 @@ export function ClgzPage() {
     const [idx, setIdx] = useState(0);
     const [score, setScore] = useState(0);
     const [wrong, setWrong] = useState<string[]>([]);
+    /* v1.4.6: 一次写对的题数(首提交即正确) —— 榜单第一排序键, 比总分更能区分水平 */
+    const [perfect, setPerfect] = useState(0);
+    const triesRef = useRef(0);        // 本题已提交判定的次数
     const [result, setResult] = useState<ResultInfo | null>(null);
     const [rulesOpen, setRulesOpen] = useState(false);
     const [muted, setMuted] = useState(HLGX_Audio.isMuted());
@@ -162,6 +165,8 @@ export function ClgzPage() {
         setQueue(shuffled.slice(0, Math.min(ROUNDS, shuffled.length)));
         setIdx(0);
         setScore(0);
+        setPerfect(0);
+        triesRef.current = 0;
         setWrong([]);
         setResult(null);
         submittedRef.current = false;
@@ -192,6 +197,7 @@ export function ClgzPage() {
     const next = (got: boolean) => {
         if (got) setScore((s) => s + 1);
         else setWrong((w) => [...w, cur.ch]);
+        triesRef.current = 0;
         if (idx + 1 >= queue.length) finish();
         else setIdx((i) => i + 1);
     };
@@ -203,6 +209,7 @@ export function ClgzPage() {
 
     const judgeWithAi = (imageBase64: string, target: string, kind: SampleKind) => {
         const strokeSnapshot = padStrokesRef.current;   // v1.4.0: 先快照笔迹, 判定期内不被清空影响
+        triesRef.current += 1;
         setAiChecking(true);
         setAiFeedback(null);
         void (async () => {
@@ -227,6 +234,7 @@ export function ClgzPage() {
             });
             if (sample) samplesRef.current = [...samplesRef.current, sample].slice(-CONTRIB_MAX_SAMPLES);
             if (d.isTarget || hitAlt) {
+                if (triesRef.current === 1) setPerfect((p) => p + 1);   // 第一次提交就写对
                 HLGX_Audio.correct();
                 setAiFeedback(`AI 识别为「${d.recognized || target}」——正确!`);
                 setTimeout(() => next(true), 600);
@@ -235,9 +243,12 @@ export function ClgzPage() {
                 /* v1.3.2 修复答案泄露: 判错提示曾把目标字直接回显(「不是目标字「馏」」),
                    玩家据此可直接抄写通关; 图形题/古诗文题本就不展示答案, 提示里绝不能出现 target。
                    只回显 AI 实际识别到的字(玩家自己写的), 不给应写的字。 */
-                setAiFeedback(d.recognized
+                /* v1.4.6: 第一次写错给一点提示 —— 只告诉名称共几个字, 不泄露答案 */
+                const len = cur.word ? [...cur.word].length : 1;
+                const hint = triesRef.current === 1 && len > 1 ? `（提示:这个名称共 ${len} 个字）` : "";
+                setAiFeedback((d.recognized
                     ? `AI 识别你写的是「${d.recognized}」——不是本题要写的字,可擦除重写`
-                    : "书写难以辨认,请写规范一些(可擦除重写)");
+                    : "书写难以辨认,请写规范一些(可擦除重写)") + hint);
             }
         })();
     };
@@ -269,6 +280,7 @@ export function ClgzPage() {
                     mode: "all",
                     name: nm,
                     score: finalScore,
+                    perfect,
                     time,
                     version: CLGZ_VERSION,
                     platform: detectPlatform(),
@@ -456,7 +468,11 @@ export function ClgzPage() {
                 <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
                     <p className="text-lg font-bold">本局完成</p>
                     <p className="mt-2 text-3xl font-extrabold text-primary">{result.score} / {queue.length} 题</p>
-                    <p className="mt-1 text-sm text-muted-foreground">用时 {result.time}s · 手写正确 {result.score} 字</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        用时 {result.time}s · 手写正确 {result.score} 字
+                        <span className="ml-1 font-semibold text-primary">· 一次写对 {perfect} 题</span>
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">榜单先比「一次写对」, 再比总数, 最后比用时</p>
                     {wrong.length > 0 && (
                         <div className="mx-auto mt-3 max-w-sm rounded-lg bg-muted/40 p-3 text-left">
                             <p className="text-xs font-semibold text-muted-foreground">写错/未写出的字:</p>
