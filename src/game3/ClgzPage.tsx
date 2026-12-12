@@ -213,17 +213,20 @@ export function ClgzPage() {
                 setAiFeedback("AI 识别暂不可用,请重新书写后再试,或点「下一题」");
                 return;
             }
+            /* v1.4.5: 图形题同义读法 —— 图中长方体, 写「正/长/立(方体)」同样正确 */
+            const altNames = (cur.word && CLGZ_ARTIFACTS[cur.word]?.alt) || [];
+            const hitAlt = !!d.recognized && altNames.some((nm) => nm[0] === d.recognized![0]);
             /* v1.4.0 采集本条笔迹样本(判错样本最有价值: 其中混着 OCR 误判, 正是要修的目标) */
             const sample = buildSample({
                 char: target,
                 kind,
                 recognized: d.recognized ?? "",
-                sysJudge: d.isTarget ? "correct" : "wrong",
+                sysJudge: d.isTarget || hitAlt ? "correct" : "wrong",
                 size: PAD_SIZE,
                 strokes: strokeSnapshot,
             });
             if (sample) samplesRef.current = [...samplesRef.current, sample].slice(-CONTRIB_MAX_SAMPLES);
-            if (d.isTarget) {
+            if (d.isTarget || hitAlt) {
                 HLGX_Audio.correct();
                 setAiFeedback(`AI 识别为「${d.recognized || target}」——正确!`);
                 setTimeout(() => next(true), 600);
@@ -433,7 +436,8 @@ export function ClgzPage() {
                         hintText={cur.from ? "手写原文中缺失的字" : CLGZ_ARTIFACTS[cur.word] ? "看图,凭记忆书写对应的字" : undefined}
                         onStrokesChange={(s) => { padStrokesRef.current = s; }}
                         onPointerType={(t) => { pointerTypeRef.current = t; }}
-                        onImage={(b64) => void judgeWithAi(b64, cur.ch, sampleKindOf(cur))} />
+                        onImage={(b64) => void judgeWithAi(b64, cur.ch, sampleKindOf(cur))}
+                            onSkip={() => { setAiFeedback(null); next(false); }} />
                     {aiChecking && (
                         <p className="text-center text-xs font-semibold text-muted-foreground" role="status">AI 识别中…</p>
                     )}

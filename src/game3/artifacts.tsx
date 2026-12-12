@@ -22,6 +22,8 @@ export interface ClgzArtifact {
     node: ReactNode;
     /** 题面类别: 提示语为「看图,写出图中{tip}的第 N 个字」 */
     tip: string;
+    /** v1.4.5: 同义读法(图形可能有多个规范名称, 首字命中任一即算对) */
+    alt?: string[];
 }
 
 export const CLGZ_ARTIFACTS: Record<string, ClgzArtifact> = {
@@ -87,6 +89,9 @@ export const CLGZ_ARTIFACTS: Record<string, ClgzArtifact> = {
     },
     棱柱: {
         tip: "图形名称",
+        /* v1.4.5: 图中是长方体透视稿, 玩家写「正方体/长方体/立方体」都算对
+           (此前只认「棱」, 玩家三种正确答案全被判错) */
+        alt: ["正方体", "长方体", "立方体", "四棱柱"],
         node: (
             <svg viewBox="0 0 200 200" {...S}>
                 <rect x="48" y="86" width="88" height="66" />

@@ -30,9 +30,13 @@ interface HandwritingPadProps {
     hintText?: string;
     /** 隐藏画框自带的「清除重写/提交判定」按钮(采集页用自己的保存按钮) */
     hideActions?: boolean;
+    /** v1.4.5: 额外给出「跳过本题」入口 —— 写不出/不认识时不能卡死在本道题 */
+    onSkip?: () => void;
+    /** 跳过按钮文案 */
+    skipLabel?: string;
 }
 
-export function HandwritingPad({ target, size = 280, onImage, onStrokesChange, onPointerType, hideActions, hintText }: HandwritingPadProps) {
+export function HandwritingPad({ target, size = 280, onImage, onStrokesChange, onPointerType, hideActions, hintText, onSkip, skipLabel = "跳过本题" }: HandwritingPadProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [strokes, setStrokes] = useState<Stroke[]>([]);
     const [writing, setWriting] = useState(false);
@@ -165,6 +169,11 @@ export function HandwritingPad({ target, size = 280, onImage, onStrokesChange, o
                     <Button size="sm" onClick={submit} disabled={strokes.length === 0}>
                         提交判定
                     </Button>
+                    {onSkip && (
+                        <Button variant="ghost" size="sm" onClick={onSkip} className="ml-auto text-muted-foreground">
+                            {skipLabel}
+                        </Button>
+                    )}
                 </div>
             )}
         </div>
