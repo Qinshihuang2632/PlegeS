@@ -1,0 +1,10333 @@
+{
+ "words": [
+  {
+   "word": "able",
+   "zh": "能够的;有能力的",
+   "misspell": [
+    "ablle",
+    "ible"
+   ]
+  },
+  {
+   "word": "about",
+   "zh": "关于;大约;到处；大约;附近",
+   "misspell": [
+    "abbout",
+    "abaut"
+   ]
+  },
+  {
+   "word": "above",
+   "zh": "在…上方;超过;高于；在上面;以上",
+   "misspell": [
+    "abovve",
+    "abave"
+   ]
+  },
+  {
+   "word": "acid",
+   "zh": "酸；酸的",
+   "misspell": [
+    "accid",
+    "asid"
+   ]
+  },
+  {
+   "word": "actor",
+   "zh": "演员;男演员",
+   "misspell": [
+    "acttor",
+    "astor"
+   ]
+  },
+  {
+   "word": "adapt",
+   "zh": "适应;改编;使适合",
+   "misspell": [
+    "addapt"
+   ]
+  },
+  {
+   "word": "admit",
+   "zh": "承认;准许进入;容纳",
+   "misspell": [
+    "admmit",
+    "admet"
+   ]
+  },
+  {
+   "word": "adopt",
+   "zh": "收养;采用;采纳",
+   "misspell": [
+    "addopt",
+    "adupt"
+   ]
+  },
+  {
+   "word": "adult",
+   "zh": "成年人;成人；成年的;成熟的",
+   "misspell": [
+    "addult",
+    "adelt"
+   ]
+  },
+  {
+   "word": "after",
+   "zh": "在…之后;依照；在…以后；后来;以后",
+   "misspell": [
+    "aftter",
+    "aftir"
+   ]
+  },
+  {
+   "word": "again",
+   "zh": "再一次;又;再",
+   "misspell": [
+    "aggain",
+    "agaon"
+   ]
+  },
+  {
+   "word": "agent",
+   "zh": "代理人;代理商;特工;经纪人",
+   "misspell": [
+    "aggent",
+    "agant"
+   ]
+  },
+  {
+   "word": "agree",
+   "zh": "同意;赞成;一致;适合",
+   "misspell": [
+    "agrree",
+    "agrae"
+   ]
+  },
+  {
+   "word": "ahead",
+   "zh": "在前面;向前;提前",
+   "misspell": [
+    "ahhead",
+    "ahiad"
+   ]
+  },
+  {
+   "word": "allow",
+   "zh": "允许;准许;同意;给予",
+   "misspell": [
+    "alow",
+    "allaw"
+   ]
+  },
+  {
+   "word": "alone",
+   "zh": "单独的;孤独的；独自;仅仅",
+   "misspell": [
+    "allone",
+    "alona"
+   ]
+  },
+  {
+   "word": "along",
+   "zh": "沿着;顺着；向前;一起",
+   "misspell": [
+    "allong",
+    "aleng"
+   ]
+  },
+  {
+   "word": "aloud",
+   "zh": "大声地;出声地",
+   "misspell": [
+    "alloud",
+    "aleud"
+   ]
+  },
+  {
+   "word": "alter",
+   "zh": "改变;更改;修改",
+   "misspell": [
+    "altter",
+    "altar"
+   ]
+  },
+  {
+   "word": "among",
+   "zh": "在…之中;在…中间",
+   "misspell": [
+    "ammong",
+    "ameng"
+   ]
+  },
+  {
+   "word": "anger",
+   "zh": "愤怒;生气；激怒;使生气",
+   "misspell": [
+    "angger",
+    "angir"
+   ]
+  },
+  {
+   "word": "angle",
+   "zh": "角;角度;观点",
+   "misspell": [
+    "anglle",
+    "angli"
+   ]
+  },
+  {
+   "word": "angry",
+   "zh": "生气的;愤怒的",
+   "misspell": []
+  },
+  {
+   "word": "apart",
+   "zh": "分开;相距;分离",
+   "misspell": [
+    "appart",
+    "apert"
+   ]
+  },
+  {
+   "word": "apple",
+   "zh": "苹果",
+   "misspell": [
+    "aple",
+    "appla"
+   ]
+  },
+  {
+   "word": "apply",
+   "zh": "申请;应用;适用;涂敷",
+   "misspell": [
+    "aply"
+   ]
+  },
+  {
+   "word": "area",
+   "zh": "地区;面积;领域",
+   "misspell": [
+    "arrea"
+   ]
+  },
+  {
+   "word": "argue",
+   "zh": "争论;辩论;主张",
+   "misspell": [
+    "arggue",
+    "argee"
+   ]
+  },
+  {
+   "word": "arise",
+   "zh": "出现;产生;上升",
+   "misspell": [
+    "arisse",
+    "arice"
+   ]
+  },
+  {
+   "word": "army",
+   "zh": "军队;陆军",
+   "misspell": []
+  },
+  {
+   "word": "aside",
+   "zh": "在旁边;到一边",
+   "misspell": [
+    "asside",
+    "acide"
+   ]
+  },
+  {
+   "word": "avoid",
+   "zh": "避免;避开;预防",
+   "misspell": [
+    "avvoid",
+    "avuid"
+   ]
+  },
+  {
+   "word": "awake",
+   "zh": "醒着的;清醒的；唤醒;醒来",
+   "misspell": [
+    "awakke",
+    "awaki"
+   ]
+  },
+  {
+   "word": "award",
+   "zh": "奖;奖品;奖金；授予;颁发",
+   "misspell": [
+    "awward",
+    "awerd"
+   ]
+  },
+  {
+   "word": "aware",
+   "zh": "意识到的;知道的",
+   "misspell": [
+    "awarre",
+    "awara"
+   ]
+  },
+  {
+   "word": "awful",
+   "zh": "糟糕的;可怕的;极度的",
+   "misspell": [
+    "awfful",
+    "awfel"
+   ]
+  },
+  {
+   "word": "baby",
+   "zh": "婴儿;幼崽",
+   "misspell": []
+  },
+  {
+   "word": "back",
+   "zh": "背部;后面；向后;回原处；支持;后退",
+   "misspell": [
+    "bask"
+   ]
+  },
+  {
+   "word": "bake",
+   "zh": "烘烤;焙",
+   "misspell": [
+    "bakke"
+   ]
+  },
+  {
+   "word": "baker",
+   "zh": "面包师;烘烤师傅",
+   "misspell": [
+    "bakker",
+    "bakar"
+   ]
+  },
+  {
+   "word": "ball",
+   "zh": "球;舞会",
+   "misspell": [
+    "bal"
+   ]
+  },
+  {
+   "word": "band",
+   "zh": "乐队;带子;波段",
+   "misspell": []
+  },
+  {
+   "word": "bank",
+   "zh": "银行;河岸",
+   "misspell": []
+  },
+  {
+   "word": "bare",
+   "zh": "赤裸的;空的",
+   "misspell": [
+    "barre"
+   ]
+  },
+  {
+   "word": "base",
+   "zh": "基础;基地;底部；以…为基础",
+   "misspell": [
+    "basse",
+    "bace"
+   ]
+  },
+  {
+   "word": "basic",
+   "zh": "基本的;基础的",
+   "misspell": [
+    "bassic",
+    "bacic"
+   ]
+  },
+  {
+   "word": "basis",
+   "zh": "基础;根据;基准",
+   "misspell": [
+    "bassis",
+    "bacis"
+   ]
+  },
+  {
+   "word": "bath",
+   "zh": "洗澡;浴缸",
+   "misspell": []
+  },
+  {
+   "word": "beach",
+   "zh": "海滩;海滨",
+   "misspell": [
+    "beash",
+    "beech"
+   ]
+  },
+  {
+   "word": "bear",
+   "zh": "熊；忍受;承受;生育",
+   "misspell": []
+  },
+  {
+   "word": "beard",
+   "zh": "胡须;胡子",
+   "misspell": [
+    "beerd"
+   ]
+  },
+  {
+   "word": "beast",
+   "zh": "野兽;牲畜;凶残的人",
+   "misspell": [
+    "beact",
+    "beest"
+   ]
+  },
+  {
+   "word": "beat",
+   "zh": "打败;敲打;跳动；节拍;敲击",
+   "misspell": []
+  },
+  {
+   "word": "begin",
+   "zh": "开始;着手",
+   "misspell": [
+    "beggin",
+    "begen"
+   ]
+  },
+  {
+   "word": "being",
+   "zh": "存在;生物;人",
+   "misspell": [
+    "beeng"
+   ]
+  },
+  {
+   "word": "bell",
+   "zh": "铃;钟",
+   "misspell": [
+    "bel"
+   ]
+  },
+  {
+   "word": "below",
+   "zh": "在…下面;低于；在下面",
+   "misspell": [
+    "bellow",
+    "belew"
+   ]
+  },
+  {
+   "word": "belt",
+   "zh": "腰带;皮带;地带",
+   "misspell": []
+  },
+  {
+   "word": "bench",
+   "zh": "长凳;工作台;替补席",
+   "misspell": [
+    "bensh"
+   ]
+  },
+  {
+   "word": "bend",
+   "zh": "弯曲;弯腰；弯曲处",
+   "misspell": []
+  },
+  {
+   "word": "best",
+   "zh": "最好的；最好地",
+   "misspell": [
+    "bect"
+   ]
+  },
+  {
+   "word": "bill",
+   "zh": "账单;法案;钞票",
+   "misspell": [
+    "bil"
+   ]
+  },
+  {
+   "word": "bind",
+   "zh": "捆绑;约束;装订",
+   "misspell": []
+  },
+  {
+   "word": "bird",
+   "zh": "鸟",
+   "misspell": []
+  },
+  {
+   "word": "birth",
+   "zh": "出生;诞生;起源",
+   "misspell": []
+  },
+  {
+   "word": "bite",
+   "zh": "咬;叮；咬;一口",
+   "misspell": [
+    "bitte"
+   ]
+  },
+  {
+   "word": "black",
+   "zh": "黑色的;黑暗的；黑色",
+   "misspell": [
+    "bllack",
+    "blask"
+   ]
+  },
+  {
+   "word": "blame",
+   "zh": "责备;归咎于；责备;责任",
+   "misspell": [
+    "bllame",
+    "blama"
+   ]
+  },
+  {
+   "word": "blank",
+   "zh": "空白的;茫然的；空白;空格",
+   "misspell": [
+    "bllank",
+    "blenk"
+   ]
+  },
+  {
+   "word": "blast",
+   "zh": "爆炸;一阵强风；炸毁;猛攻",
+   "misspell": [
+    "bllast",
+    "blact"
+   ]
+  },
+  {
+   "word": "bleed",
+   "zh": "流血;出血;放血",
+   "misspell": [
+    "blleed",
+    "bleid"
+   ]
+  },
+  {
+   "word": "bless",
+   "zh": "祝福;保佑;赞美",
+   "misspell": [
+    "bles",
+    "blesc"
+   ]
+  },
+  {
+   "word": "blind",
+   "zh": "瞎的;失明的;盲目的；使失明;蒙蔽",
+   "misspell": [
+    "bllind",
+    "blond"
+   ]
+  },
+  {
+   "word": "block",
+   "zh": "街区;块;障碍物;积木；阻塞;阻挡;封锁",
+   "misspell": [
+    "bllock",
+    "blosk"
+   ]
+  },
+  {
+   "word": "blood",
+   "zh": "血;血液;血统",
+   "misspell": [
+    "bllood",
+    "blaod"
+   ]
+  },
+  {
+   "word": "blue",
+   "zh": "蓝色的;忧郁的；蓝色",
+   "misspell": [
+    "bllue"
+   ]
+  },
+  {
+   "word": "board",
+   "zh": "木板;板;委员会;董事会;膳食；上船/车/飞机;登机",
+   "misspell": [
+    "boerd"
+   ]
+  },
+  {
+   "word": "boat",
+   "zh": "小船;艇",
+   "misspell": []
+  },
+  {
+   "word": "body",
+   "zh": "身体;主体;尸体",
+   "misspell": []
+  },
+  {
+   "word": "boil",
+   "zh": "煮沸;沸腾",
+   "misspell": []
+  },
+  {
+   "word": "bold",
+   "zh": "大胆的;粗体的",
+   "misspell": []
+  },
+  {
+   "word": "bomb",
+   "zh": "炸弹；轰炸",
+   "misspell": []
+  },
+  {
+   "word": "bone",
+   "zh": "骨头;骨骼",
+   "misspell": [
+    "bonne"
+   ]
+  },
+  {
+   "word": "book",
+   "zh": "书;书籍；预订",
+   "misspell": []
+  },
+  {
+   "word": "boot",
+   "zh": "靴子;(车)后备箱",
+   "misspell": []
+  },
+  {
+   "word": "bore",
+   "zh": "使厌烦;钻孔；令人厌烦的人或事",
+   "misspell": [
+    "borre"
+   ]
+  },
+  {
+   "word": "born",
+   "zh": "出生的;天生的",
+   "misspell": []
+  },
+  {
+   "word": "boss",
+   "zh": "老板;上司",
+   "misspell": [
+    "bos",
+    "bosc"
+   ]
+  },
+  {
+   "word": "both",
+   "zh": "两者都；两个…都",
+   "misspell": []
+  },
+  {
+   "word": "bowl",
+   "zh": "碗;碗状物",
+   "misspell": []
+  },
+  {
+   "word": "brave",
+   "zh": "勇敢的;无畏的；勇敢面对",
+   "misspell": [
+    "brrave",
+    "breve"
+   ]
+  },
+  {
+   "word": "bread",
+   "zh": "面包;食物",
+   "misspell": [
+    "brread",
+    "briad"
+   ]
+  },
+  {
+   "word": "break",
+   "zh": "打破;折断;违反;休息；休息;破裂;间歇",
+   "misspell": [
+    "brreak",
+    "braak"
+   ]
+  },
+  {
+   "word": "brick",
+   "zh": "砖;砖块",
+   "misspell": [
+    "brrick",
+    "brisk"
+   ]
+  },
+  {
+   "word": "bride",
+   "zh": "新娘",
+   "misspell": [
+    "bridde",
+    "brida"
+   ]
+  },
+  {
+   "word": "brief",
+   "zh": "简短的;短暂的；摘要;简报；简要介绍",
+   "misspell": [
+    "brrief",
+    "briif"
+   ]
+  },
+  {
+   "word": "bring",
+   "zh": "带来;拿来;引起;导致",
+   "misspell": [
+    "brring",
+    "breng"
+   ]
+  },
+  {
+   "word": "broad",
+   "zh": "宽阔的;广泛的;粗略的",
+   "misspell": [
+    "brroad",
+    "bruad"
+   ]
+  },
+  {
+   "word": "brown",
+   "zh": "棕色的;褐色的；棕色",
+   "misspell": [
+    "brrown",
+    "brewn"
+   ]
+  },
+  {
+   "word": "brush",
+   "zh": "刷子;画笔;刷；刷;擦;轻触",
+   "misspell": [
+    "brrush",
+    "bruch"
+   ]
+  },
+  {
+   "word": "build",
+   "zh": "建造;建立;发展；体格;身材",
+   "misspell": [
+    "buold"
+   ]
+  },
+  {
+   "word": "burn",
+   "zh": "燃烧;烧伤；烧伤",
+   "misspell": []
+  },
+  {
+   "word": "burst",
+   "zh": "爆裂;突然发生;冲；爆发;破裂",
+   "misspell": [
+    "burct"
+   ]
+  },
+  {
+   "word": "bury",
+   "zh": "埋葬;掩埋",
+   "misspell": []
+  },
+  {
+   "word": "busy",
+   "zh": "忙碌的;繁忙的",
+   "misspell": [
+    "bucy"
+   ]
+  },
+  {
+   "word": "cabin",
+   "zh": "小屋;船舱;机舱",
+   "misspell": [
+    "cabbin",
+    "sabin"
+   ]
+  },
+  {
+   "word": "cake",
+   "zh": "蛋糕;饼",
+   "misspell": [
+    "cakke",
+    "sake"
+   ]
+  },
+  {
+   "word": "call",
+   "zh": "打电话;称呼;叫喊；电话;呼叫",
+   "misspell": [
+    "cal",
+    "sall"
+   ]
+  },
+  {
+   "word": "calm",
+   "zh": "平静的;镇定的；使平静",
+   "misspell": [
+    "salm"
+   ]
+  },
+  {
+   "word": "camp",
+   "zh": "营地;帐篷；露营",
+   "misspell": [
+    "samp"
+   ]
+  },
+  {
+   "word": "candy",
+   "zh": "糖果",
+   "misspell": [
+    "sandy"
+   ]
+  },
+  {
+   "word": "card",
+   "zh": "卡片;纸牌;明信片",
+   "misspell": [
+    "sard"
+   ]
+  },
+  {
+   "word": "care",
+   "zh": "照顾;小心;关心；在意;照顾",
+   "misspell": [
+    "carre",
+    "sare"
+   ]
+  },
+  {
+   "word": "carry",
+   "zh": "携带;搬运;运送;支持",
+   "misspell": [
+    "cary",
+    "sarry"
+   ]
+  },
+  {
+   "word": "case",
+   "zh": "情况;案例;箱子;病例",
+   "misspell": [
+    "casse",
+    "sase"
+   ]
+  },
+  {
+   "word": "cash",
+   "zh": "现金;现款",
+   "misspell": [
+    "cach"
+   ]
+  },
+  {
+   "word": "cast",
+   "zh": "投掷;铸造;选派角色；演员阵容",
+   "misspell": [
+    "sast"
+   ]
+  },
+  {
+   "word": "catch",
+   "zh": "抓住;赶上;感染;理解；捕获;接球",
+   "misspell": [
+    "catsh"
+   ]
+  },
+  {
+   "word": "cause",
+   "zh": "原因;理由;事业；引起;导致",
+   "misspell": [
+    "causse",
+    "cauce"
+   ]
+  },
+  {
+   "word": "cave",
+   "zh": "洞穴;山洞",
+   "misspell": [
+    "cavve"
+   ]
+  },
+  {
+   "word": "cease",
+   "zh": "停止;终止;结束",
+   "misspell": [
+    "ceasse",
+    "ceace"
+   ]
+  },
+  {
+   "word": "cell",
+   "zh": "细胞;电池;牢房;单元",
+   "misspell": [
+    "cel"
+   ]
+  },
+  {
+   "word": "chain",
+   "zh": "链;链条;连锁店;一连串",
+   "misspell": [
+    "chhain",
+    "shain"
+   ]
+  },
+  {
+   "word": "chair",
+   "zh": "椅子;主席;教授职位；主持",
+   "misspell": [
+    "chhair",
+    "shair"
+   ]
+  },
+  {
+   "word": "chalk",
+   "zh": "粉笔;白垩",
+   "misspell": [
+    "chhalk",
+    "shalk"
+   ]
+  },
+  {
+   "word": "charm",
+   "zh": "魅力;吸引力;符咒；迷住;吸引",
+   "misspell": [
+    "chharm",
+    "sharm"
+   ]
+  },
+  {
+   "word": "chart",
+   "zh": "图表;海图;排行榜；绘制图表;记录",
+   "misspell": [
+    "chhart",
+    "shart"
+   ]
+  },
+  {
+   "word": "chase",
+   "zh": "追逐;追赶;追求；追逐;追赶",
+   "misspell": [
+    "chhase",
+    "shase"
+   ]
+  },
+  {
+   "word": "chat",
+   "zh": "聊天;闲谈；聊天",
+   "misspell": [
+    "chhat",
+    "shat"
+   ]
+  },
+  {
+   "word": "cheap",
+   "zh": "便宜的;廉价的;低劣的",
+   "misspell": [
+    "chheap",
+    "sheap"
+   ]
+  },
+  {
+   "word": "cheat",
+   "zh": "欺骗;作弊;骗取；骗子;欺骗",
+   "misspell": [
+    "chheat",
+    "sheat"
+   ]
+  },
+  {
+   "word": "check",
+   "zh": "检查;核对;阻止;开支票；检查;支票;账单",
+   "misspell": [
+    "chheck",
+    "chesk"
+   ]
+  },
+  {
+   "word": "cheek",
+   "zh": "脸颊;面颊;厚脸皮",
+   "misspell": [
+    "chheek",
+    "sheek"
+   ]
+  },
+  {
+   "word": "cheer",
+   "zh": "欢呼;加油;使高兴；欢呼;愉快",
+   "misspell": [
+    "chheer",
+    "sheer"
+   ]
+  },
+  {
+   "word": "chess",
+   "zh": "国际象棋",
+   "misspell": [
+    "ches",
+    "checs"
+   ]
+  },
+  {
+   "word": "chest",
+   "zh": "胸膛;胸部;箱子;柜子",
+   "misspell": [
+    "chhest",
+    "shest"
+   ]
+  },
+  {
+   "word": "chief",
+   "zh": "首领;酋长;主任；主要的;首要的",
+   "misspell": [
+    "chhief",
+    "shief"
+   ]
+  },
+  {
+   "word": "child",
+   "zh": "孩子;儿童;子女",
+   "misspell": [
+    "chhild",
+    "shild"
+   ]
+  },
+  {
+   "word": "china",
+   "zh": "瓷器;瓷(China=中国)",
+   "misspell": [
+    "chinna",
+    "shina"
+   ]
+  },
+  {
+   "word": "city",
+   "zh": "城市;都市",
+   "misspell": [
+    "sity"
+   ]
+  },
+  {
+   "word": "claim",
+   "zh": "声称;要求;索取;认领；声明;索赔;要求",
+   "misspell": [
+    "cllaim",
+    "slaim"
+   ]
+  },
+  {
+   "word": "clash",
+   "zh": "冲突;抵触;碰撞；冲突;碰撞声",
+   "misspell": [
+    "cllash",
+    "slash"
+   ]
+  },
+  {
+   "word": "class",
+   "zh": "班级;课;阶级;等级;种类",
+   "misspell": [
+    "clas",
+    "clacs"
+   ]
+  },
+  {
+   "word": "clean",
+   "zh": "干净的;清洁的;纯洁的；打扫;清洁",
+   "misspell": [
+    "cllean",
+    "slean"
+   ]
+  },
+  {
+   "word": "clear",
+   "zh": "清楚的;清晰的;晴朗的;透明的；清除;清理;变晴",
+   "misspell": [
+    "cllear",
+    "slear"
+   ]
+  },
+  {
+   "word": "clerk",
+   "zh": "职员;店员;办事员",
+   "misspell": [
+    "cllerk",
+    "slerk"
+   ]
+  },
+  {
+   "word": "climb",
+   "zh": "爬;攀登;上升；攀登;爬升",
+   "misspell": [
+    "cllimb",
+    "slimb"
+   ]
+  },
+  {
+   "word": "clock",
+   "zh": "时钟;钟表",
+   "misspell": [
+    "cllock",
+    "closk"
+   ]
+  },
+  {
+   "word": "close",
+   "zh": "关闭;结束;接近；近的;亲密的;关闭的；接近地",
+   "misspell": [
+    "closse",
+    "slose"
+   ]
+  },
+  {
+   "word": "cloth",
+   "zh": "布;布料;织物",
+   "misspell": [
+    "clloth",
+    "sloth"
+   ]
+  },
+  {
+   "word": "cloud",
+   "zh": "云;云朵;阴影",
+   "misspell": [
+    "clloud",
+    "sloud"
+   ]
+  },
+  {
+   "word": "coach",
+   "zh": "教练;长途客车;四轮马车；训练;指导",
+   "misspell": [
+    "soach",
+    "coech"
+   ]
+  },
+  {
+   "word": "coal",
+   "zh": "煤;煤炭",
+   "misspell": [
+    "soal"
+   ]
+  },
+  {
+   "word": "coast",
+   "zh": "海岸;海滨",
+   "misspell": [
+    "coact",
+    "coest"
+   ]
+  },
+  {
+   "word": "coat",
+   "zh": "外套;涂层；给…涂上",
+   "misspell": [
+    "soat"
+   ]
+  },
+  {
+   "word": "code",
+   "zh": "代码;密码;法典",
+   "misspell": [
+    "codde",
+    "sode"
+   ]
+  },
+  {
+   "word": "coin",
+   "zh": "硬币;钱币",
+   "misspell": [
+    "soin"
+   ]
+  },
+  {
+   "word": "cold",
+   "zh": "寒冷的;冷淡的；感冒;寒冷",
+   "misspell": [
+    "sold"
+   ]
+  },
+  {
+   "word": "color",
+   "zh": "颜色;色彩;颜料；着色;染色",
+   "misspell": [
+    "collor",
+    "solor"
+   ]
+  },
+  {
+   "word": "come",
+   "zh": "来;到来;出现",
+   "misspell": [
+    "comme"
+   ]
+  },
+  {
+   "word": "cook",
+   "zh": "烹饪;做饭；厨师",
+   "misspell": [
+    "sook"
+   ]
+  },
+  {
+   "word": "cool",
+   "zh": "凉爽的;酷的;冷静的；使冷却",
+   "misspell": [
+    "sool"
+   ]
+  },
+  {
+   "word": "copy",
+   "zh": "副本;复制品;一份；复制;抄袭",
+   "misspell": [
+    "sopy"
+   ]
+  },
+  {
+   "word": "corn",
+   "zh": "玉米;谷物",
+   "misspell": [
+    "sorn"
+   ]
+  },
+  {
+   "word": "cost",
+   "zh": "成本;费用；花费",
+   "misspell": [
+    "sost"
+   ]
+  },
+  {
+   "word": "count",
+   "zh": "数;计数;计算;认为;重要；计数;总数",
+   "misspell": [
+    "sount",
+    "coant"
+   ]
+  },
+  {
+   "word": "court",
+   "zh": "法院;法庭;球场;宫廷;庭院",
+   "misspell": [
+    "sourt",
+    "coart"
+   ]
+  },
+  {
+   "word": "cover",
+   "zh": "覆盖;遮盖;包括;报道;支付；封面;盖子;掩护;保险",
+   "misspell": [
+    "covver",
+    "sover"
+   ]
+  },
+  {
+   "word": "crack",
+   "zh": "裂缝;裂纹;破解；破裂;裂开;破解",
+   "misspell": [
+    "crrack",
+    "srack"
+   ]
+  },
+  {
+   "word": "craft",
+   "zh": "手艺;工艺;船;飞机",
+   "misspell": [
+    "crraft",
+    "sraft"
+   ]
+  },
+  {
+   "word": "crash",
+   "zh": "碰撞;坠毁;崩溃；碰撞;坠毁;崩溃",
+   "misspell": [
+    "crrash",
+    "crach"
+   ]
+  },
+  {
+   "word": "crazy",
+   "zh": "疯狂的;狂热的;荒唐的",
+   "misspell": [
+    "crrazy",
+    "srazy"
+   ]
+  },
+  {
+   "word": "cream",
+   "zh": "奶油;乳脂;护肤霜;精华",
+   "misspell": [
+    "crream",
+    "sream"
+   ]
+  },
+  {
+   "word": "crime",
+   "zh": "罪行;犯罪;罪恶",
+   "misspell": [
+    "crrime",
+    "srime"
+   ]
+  },
+  {
+   "word": "crop",
+   "zh": "庄稼;收成;一批",
+   "misspell": [
+    "crrop",
+    "srop"
+   ]
+  },
+  {
+   "word": "cross",
+   "zh": "穿过;横过;交叉;反对；十字;交叉;磨难；生气的;相反的",
+   "misspell": [
+    "cros",
+    "crocs"
+   ]
+  },
+  {
+   "word": "crowd",
+   "zh": "人群;群众;一群；聚集;挤满",
+   "misspell": [
+    "crrowd",
+    "srowd"
+   ]
+  },
+  {
+   "word": "crown",
+   "zh": "王冠;皇冠;顶部;牙冠",
+   "misspell": [
+    "crrown",
+    "srown"
+   ]
+  },
+  {
+   "word": "cruel",
+   "zh": "残忍的;残酷的;无情的",
+   "misspell": [
+    "crruel",
+    "sruel"
+   ]
+  },
+  {
+   "word": "cure",
+   "zh": "治愈;治疗；疗法;药物",
+   "misspell": [
+    "curre"
+   ]
+  },
+  {
+   "word": "cycle",
+   "zh": "循环;周期;自行车；骑自行车;循环",
+   "misspell": [
+    "cyclle",
+    "sycle"
+   ]
+  },
+  {
+   "word": "daily",
+   "zh": "每日的;日常的；每日;天天；日报",
+   "misspell": [
+    "daoly"
+   ]
+  },
+  {
+   "word": "dance",
+   "zh": "跳舞;舞蹈；舞蹈;舞会",
+   "misspell": [
+    "dancce",
+    "dence",
+    "danse"
+   ]
+  },
+  {
+   "word": "dark",
+   "zh": "黑暗的;深色的；黑暗",
+   "misspell": []
+  },
+  {
+   "word": "date",
+   "zh": "日期;约会;枣；注明日期;约会",
+   "misspell": [
+    "datte"
+   ]
+  },
+  {
+   "word": "dawn",
+   "zh": "黎明;拂晓",
+   "misspell": []
+  },
+  {
+   "word": "dead",
+   "zh": "死的;麻木的;完全的",
+   "misspell": []
+  },
+  {
+   "word": "deal",
+   "zh": "交易;协议；处理;应付;经营",
+   "misspell": []
+  },
+  {
+   "word": "dear",
+   "zh": "亲爱的;昂贵的；哎呀",
+   "misspell": []
+  },
+  {
+   "word": "death",
+   "zh": "死亡;去世;终止",
+   "misspell": [
+    "deeth"
+   ]
+  },
+  {
+   "word": "debt",
+   "zh": "债务;欠款",
+   "misspell": []
+  },
+  {
+   "word": "deep",
+   "zh": "深的;深刻的;深沉的；深深地",
+   "misspell": []
+  },
+  {
+   "word": "delay",
+   "zh": "推迟;延误;耽搁；延迟;延误",
+   "misspell": [
+    "dellay",
+    "deley"
+   ]
+  },
+  {
+   "word": "deny",
+   "zh": "否认;拒绝给予",
+   "misspell": []
+  },
+  {
+   "word": "depth",
+   "zh": "深度;深处;深刻",
+   "misspell": []
+  },
+  {
+   "word": "desk",
+   "zh": "书桌;办公桌",
+   "misspell": [
+    "deck"
+   ]
+  },
+  {
+   "word": "diary",
+   "zh": "日记;日记本",
+   "misspell": [
+    "diery"
+   ]
+  },
+  {
+   "word": "diet",
+   "zh": "日常饮食;节食；节食",
+   "misspell": []
+  },
+  {
+   "word": "dirt",
+   "zh": "泥土;污垢",
+   "misspell": []
+  },
+  {
+   "word": "dirty",
+   "zh": "脏的;肮脏的;下流的",
+   "misspell": []
+  },
+  {
+   "word": "dish",
+   "zh": "碟子;菜肴",
+   "misspell": [
+    "dich"
+   ]
+  },
+  {
+   "word": "door",
+   "zh": "门",
+   "misspell": []
+  },
+  {
+   "word": "doubt",
+   "zh": "怀疑;疑问;不确定；怀疑;不相信",
+   "misspell": [
+    "doebt"
+   ]
+  },
+  {
+   "word": "down",
+   "zh": "向下;下降；沿着…往下；沮丧的",
+   "misspell": []
+  },
+  {
+   "word": "dozen",
+   "zh": "一打;十二个",
+   "misspell": [
+    "dozzen",
+    "dozin"
+   ]
+  },
+  {
+   "word": "draft",
+   "zh": "草稿;草案;汇票;征兵；起草;拟稿",
+   "misspell": [
+    "drraft",
+    "dreft"
+   ]
+  },
+  {
+   "word": "drama",
+   "zh": "戏剧;剧本;戏剧性事件",
+   "misspell": [
+    "dramma",
+    "drema"
+   ]
+  },
+  {
+   "word": "draw",
+   "zh": "画;拉;吸引;得出",
+   "misspell": [
+    "drraw"
+   ]
+  },
+  {
+   "word": "dream",
+   "zh": "梦;梦想;愿望；做梦;梦想;向往",
+   "misspell": [
+    "drream",
+    "driam"
+   ]
+  },
+  {
+   "word": "dress",
+   "zh": "连衣裙;服装;礼服；穿衣;给…穿衣;打扮",
+   "misspell": [
+    "drress",
+    "drecs"
+   ]
+  },
+  {
+   "word": "drink",
+   "zh": "喝;饮酒；饮料;酒",
+   "misspell": [
+    "drrink",
+    "dronk"
+   ]
+  },
+  {
+   "word": "drive",
+   "zh": "驾驶;开车;驱动;迫使；驾车旅行;车道;干劲",
+   "misspell": [
+    "drrive",
+    "drove"
+   ]
+  },
+  {
+   "word": "drop",
+   "zh": "掉落;下降;放弃；滴;下降",
+   "misspell": [
+    "drrop"
+   ]
+  },
+  {
+   "word": "drug",
+   "zh": "药;药物;毒品",
+   "misspell": [
+    "drrug"
+   ]
+  },
+  {
+   "word": "drum",
+   "zh": "鼓;鼓状物",
+   "misspell": [
+    "drrum"
+   ]
+  },
+  {
+   "word": "duck",
+   "zh": "鸭子；躲避;低头",
+   "misspell": [
+    "dusk"
+   ]
+  },
+  {
+   "word": "dull",
+   "zh": "迟钝的;乏味的;暗淡的",
+   "misspell": [
+    "dul"
+   ]
+  },
+  {
+   "word": "dust",
+   "zh": "灰尘;尘土",
+   "misspell": [
+    "duct"
+   ]
+  },
+  {
+   "word": "duty",
+   "zh": "职责;义务;税",
+   "misspell": []
+  },
+  {
+   "word": "each",
+   "zh": "每个;各自；各自的",
+   "misspell": [
+    "eash"
+   ]
+  },
+  {
+   "word": "eager",
+   "zh": "渴望的;热切的;急切的",
+   "misspell": [
+    "eagger",
+    "eagar"
+   ]
+  },
+  {
+   "word": "eagle",
+   "zh": "鹰;雕",
+   "misspell": [
+    "eaglle",
+    "eagli"
+   ]
+  },
+  {
+   "word": "early",
+   "zh": "早的;早期的;提前的；早;提早;在初期",
+   "misspell": []
+  },
+  {
+   "word": "earn",
+   "zh": "赚得;赢得;获得",
+   "misspell": []
+  },
+  {
+   "word": "earth",
+   "zh": "地球;陆地;泥土;大地",
+   "misspell": []
+  },
+  {
+   "word": "ease",
+   "zh": "容易;舒适；减轻;缓和",
+   "misspell": [
+    "easse",
+    "eace"
+   ]
+  },
+  {
+   "word": "east",
+   "zh": "东方;东部；东方的；向东",
+   "misspell": [
+    "eact"
+   ]
+  },
+  {
+   "word": "easy",
+   "zh": "容易的;轻松的",
+   "misspell": [
+    "eacy"
+   ]
+  },
+  {
+   "word": "edge",
+   "zh": "边缘;刀刃;优势",
+   "misspell": [
+    "edgge"
+   ]
+  },
+  {
+   "word": "eight",
+   "zh": "八;八个",
+   "misspell": []
+  },
+  {
+   "word": "elder",
+   "zh": "年长的;资格老的；长者;前辈",
+   "misspell": [
+    "eldder",
+    "eldar"
+   ]
+  },
+  {
+   "word": "elect",
+   "zh": "选举;推选;选择",
+   "misspell": [
+    "ellect",
+    "elest"
+   ]
+  },
+  {
+   "word": "else",
+   "zh": "其他;另外",
+   "misspell": [
+    "elsse",
+    "elce"
+   ]
+  },
+  {
+   "word": "empty",
+   "zh": "空的;空虚的;空洞的；倒空;变空",
+   "misspell": []
+  },
+  {
+   "word": "enemy",
+   "zh": "敌人;仇人;敌国;敌军",
+   "misspell": [
+    "ennemy",
+    "enamy"
+   ]
+  },
+  {
+   "word": "enjoy",
+   "zh": "享受;欣赏;喜爱;过得愉快",
+   "misspell": [
+    "enjjoy",
+    "enjey"
+   ]
+  },
+  {
+   "word": "enter",
+   "zh": "进入;进来;参加;输入;登记",
+   "misspell": [
+    "entter",
+    "entir"
+   ]
+  },
+  {
+   "word": "equal",
+   "zh": "相等的;平等的;胜任的；相等的人或物；等于;比得上",
+   "misspell": [
+    "eqqual",
+    "eqeal"
+   ]
+  },
+  {
+   "word": "error",
+   "zh": "错误;误差;谬误",
+   "misspell": [
+    "eror",
+    "errer"
+   ]
+  },
+  {
+   "word": "essay",
+   "zh": "文章;短文;散文;论文",
+   "misspell": [
+    "esay",
+    "escay"
+   ]
+  },
+  {
+   "word": "even",
+   "zh": "甚至;即使；平的;均匀的;偶数的",
+   "misspell": [
+    "evven"
+   ]
+  },
+  {
+   "word": "event",
+   "zh": "事件;大事;活动;比赛项目",
+   "misspell": [
+    "evvent",
+    "evant"
+   ]
+  },
+  {
+   "word": "ever",
+   "zh": "曾经;在任何时候",
+   "misspell": [
+    "evver"
+   ]
+  },
+  {
+   "word": "every",
+   "zh": "每个;每一;所有的",
+   "misspell": [
+    "evvery",
+    "evary"
+   ]
+  },
+  {
+   "word": "exact",
+   "zh": "精确的;准确的;严谨的",
+   "misspell": [
+    "exxact",
+    "exast"
+   ]
+  },
+  {
+   "word": "exam",
+   "zh": "考试;检查",
+   "misspell": [
+    "exxam"
+   ]
+  },
+  {
+   "word": "exist",
+   "zh": "存在;生存;生活",
+   "misspell": [
+    "exxist",
+    "exict"
+   ]
+  },
+  {
+   "word": "exit",
+   "zh": "出口;退场；退出;离开",
+   "misspell": [
+    "exxit"
+   ]
+  },
+  {
+   "word": "extra",
+   "zh": "额外的;附加的；额外;特别；额外的事物",
+   "misspell": [
+    "extrra",
+    "extre"
+   ]
+  },
+  {
+   "word": "face",
+   "zh": "脸;表面;面临；面对;面向",
+   "misspell": [
+    "facce",
+    "fase"
+   ]
+  },
+  {
+   "word": "fact",
+   "zh": "事实;真相",
+   "misspell": []
+  },
+  {
+   "word": "fade",
+   "zh": "褪色;逐渐消失",
+   "misspell": [
+    "fadde"
+   ]
+  },
+  {
+   "word": "fail",
+   "zh": "失败;不及格;未能",
+   "misspell": []
+  },
+  {
+   "word": "faint",
+   "zh": "微弱的;模糊的;虚弱的；昏厥;晕倒",
+   "misspell": [
+    "faent"
+   ]
+  },
+  {
+   "word": "fair",
+   "zh": "公平的;晴朗的;相当好的；集市;展览会",
+   "misspell": []
+  },
+  {
+   "word": "faith",
+   "zh": "信念;信仰;信任;忠诚",
+   "misspell": [
+    "faath"
+   ]
+  },
+  {
+   "word": "fall",
+   "zh": "落下;跌倒;下降；秋天;落下",
+   "misspell": [
+    "fal"
+   ]
+  },
+  {
+   "word": "false",
+   "zh": "错误的;假的;伪造的;不忠实的",
+   "misspell": [
+    "falsse",
+    "falce"
+   ]
+  },
+  {
+   "word": "fancy",
+   "zh": "花哨的;昂贵的;高档的；想要;幻想;喜爱；幻想;爱好",
+   "misspell": [
+    "fansy"
+   ]
+  },
+  {
+   "word": "farm",
+   "zh": "农场;农田；耕作;养殖",
+   "misspell": []
+  },
+  {
+   "word": "fast",
+   "zh": "快的;迅速的；快速地;牢牢地",
+   "misspell": []
+  },
+  {
+   "word": "fatal",
+   "zh": "致命的;灾难性的;决定性的",
+   "misspell": [
+    "fattal",
+    "fatel"
+   ]
+  },
+  {
+   "word": "fate",
+   "zh": "命运;天命",
+   "misspell": [
+    "fatte"
+   ]
+  },
+  {
+   "word": "fault",
+   "zh": "过错;缺点;故障;断层",
+   "misspell": [
+    "faelt"
+   ]
+  },
+  {
+   "word": "favor",
+   "zh": "恩惠;帮助;赞同;偏爱；赞成;偏爱;有利于",
+   "misspell": [
+    "favvor",
+    "faver"
+   ]
+  },
+  {
+   "word": "fear",
+   "zh": "恐惧;害怕；害怕;担心",
+   "misspell": []
+  },
+  {
+   "word": "feed",
+   "zh": "喂养;饲养;供应；饲料",
+   "misspell": []
+  },
+  {
+   "word": "feel",
+   "zh": "感觉;触摸;认为",
+   "misspell": []
+  },
+  {
+   "word": "fence",
+   "zh": "栅栏;篱笆;围墙",
+   "misspell": [
+    "fencce",
+    "fance",
+    "fense"
+   ]
+  },
+  {
+   "word": "fetch",
+   "zh": "取来;拿来;接来;售得",
+   "misspell": [
+    "fetsh"
+   ]
+  },
+  {
+   "word": "fever",
+   "zh": "发烧;发热;狂热",
+   "misspell": [
+    "fevver",
+    "fevar"
+   ]
+  },
+  {
+   "word": "field",
+   "zh": "田地;田野;领域;场地;现场",
+   "misspell": [
+    "fiald"
+   ]
+  },
+  {
+   "word": "fight",
+   "zh": "打架;战斗;斗争;对抗；战斗;打架;争论",
+   "misspell": []
+  },
+  {
+   "word": "file",
+   "zh": "文件;档案;锉刀；归档;提交",
+   "misspell": [
+    "fille"
+   ]
+  },
+  {
+   "word": "fill",
+   "zh": "装满;填满;填充",
+   "misspell": [
+    "fil"
+   ]
+  },
+  {
+   "word": "film",
+   "zh": "电影;胶片;薄膜",
+   "misspell": []
+  },
+  {
+   "word": "final",
+   "zh": "最后的;最终的;决定性的；决赛;期终考试",
+   "misspell": [
+    "finnal",
+    "finel"
+   ]
+  },
+  {
+   "word": "find",
+   "zh": "找到;发现;认为",
+   "misspell": []
+  },
+  {
+   "word": "fine",
+   "zh": "好的;晴朗的;精细的;罚款的；罚款",
+   "misspell": [
+    "finne"
+   ]
+  },
+  {
+   "word": "fire",
+   "zh": "火;火灾;射击；开火;解雇;点燃",
+   "misspell": [
+    "firre"
+   ]
+  },
+  {
+   "word": "firm",
+   "zh": "坚定的;坚固的；公司;商行",
+   "misspell": []
+  },
+  {
+   "word": "first",
+   "zh": "第一；第一的;最初的;首要的；首先;最初",
+   "misspell": [
+    "firct"
+   ]
+  },
+  {
+   "word": "fish",
+   "zh": "鱼;鱼肉；钓鱼;捕鱼",
+   "misspell": [
+    "fich"
+   ]
+  },
+  {
+   "word": "five",
+   "zh": "五;五个",
+   "misspell": [
+    "fivve"
+   ]
+  },
+  {
+   "word": "fixed",
+   "zh": "固定的;不变的;坚定的",
+   "misspell": [
+    "fixxed",
+    "fixid"
+   ]
+  },
+  {
+   "word": "flag",
+   "zh": "旗帜;国旗",
+   "misspell": [
+    "fllag"
+   ]
+  },
+  {
+   "word": "flash",
+   "zh": "闪光;闪现;闪光灯;瞬间；闪光;闪现;飞速发送",
+   "misspell": [
+    "fllash",
+    "flach"
+   ]
+  },
+  {
+   "word": "flat",
+   "zh": "平的;扁平的;平淡的；公寓",
+   "misspell": [
+    "fllat"
+   ]
+  },
+  {
+   "word": "flesh",
+   "zh": "肉;果肉;肉体",
+   "misspell": [
+    "fllesh",
+    "flech"
+   ]
+  },
+  {
+   "word": "float",
+   "zh": "漂浮;浮动;飘动；浮标;漂浮物",
+   "misspell": [
+    "flloat",
+    "floet"
+   ]
+  },
+  {
+   "word": "flood",
+   "zh": "洪水;水灾;大量；淹没;泛滥;涌入",
+   "misspell": [
+    "fllood",
+    "floud"
+   ]
+  },
+  {
+   "word": "floor",
+   "zh": "地板;地面;楼层;底部",
+   "misspell": [
+    "flloor",
+    "floer"
+   ]
+  },
+  {
+   "word": "flour",
+   "zh": "面粉;粉",
+   "misspell": [
+    "fllour",
+    "fluur"
+   ]
+  },
+  {
+   "word": "flow",
+   "zh": "流动;涌出；流动;流量",
+   "misspell": [
+    "fllow"
+   ]
+  },
+  {
+   "word": "focus",
+   "zh": "集中;聚焦;关注；焦点;中心;重点",
+   "misspell": [
+    "foccus",
+    "fosus"
+   ]
+  },
+  {
+   "word": "fold",
+   "zh": "折叠;合拢；折痕",
+   "misspell": []
+  },
+  {
+   "word": "food",
+   "zh": "食物;食品",
+   "misspell": []
+  },
+  {
+   "word": "fool",
+   "zh": "傻瓜;愚人；欺骗;愚弄",
+   "misspell": []
+  },
+  {
+   "word": "foot",
+   "zh": "脚;底部;英尺",
+   "misspell": []
+  },
+  {
+   "word": "force",
+   "zh": "力量;武力;军队;影响力；强迫;迫使;用力推动",
+   "misspell": [
+    "forcce",
+    "forse"
+   ]
+  },
+  {
+   "word": "form",
+   "zh": "形式;表格;形状；形成;组成",
+   "misspell": []
+  },
+  {
+   "word": "forth",
+   "zh": "向前;向外;以后",
+   "misspell": []
+  },
+  {
+   "word": "forty",
+   "zh": "四十",
+   "misspell": []
+  },
+  {
+   "word": "found",
+   "zh": "建立;创办;创立",
+   "misspell": [
+    "foend"
+   ]
+  },
+  {
+   "word": "frame",
+   "zh": "框架;边框;结构;体格；给…装框;制定;陷害",
+   "misspell": [
+    "frrame",
+    "frama"
+   ]
+  },
+  {
+   "word": "free",
+   "zh": "自由的;免费的;空闲的；释放;解放",
+   "misspell": [
+    "frree"
+   ]
+  },
+  {
+   "word": "fresh",
+   "zh": "新鲜的;清新的;新的;淡水的",
+   "misspell": [
+    "frresh",
+    "frech"
+   ]
+  },
+  {
+   "word": "from",
+   "zh": "从…;来自;由于",
+   "misspell": [
+    "frrom"
+   ]
+  },
+  {
+   "word": "front",
+   "zh": "前面;正面;前线；前面的;正面的",
+   "misspell": [
+    "frront",
+    "frent"
+   ]
+  },
+  {
+   "word": "fruit",
+   "zh": "水果;果实;成果",
+   "misspell": [
+    "frruit",
+    "fruot"
+   ]
+  },
+  {
+   "word": "fuel",
+   "zh": "燃料；加燃料;刺激",
+   "misspell": []
+  },
+  {
+   "word": "full",
+   "zh": "满的;完全的;吃饱的",
+   "misspell": [
+    "ful"
+   ]
+  },
+  {
+   "word": "fund",
+   "zh": "基金;资金；资助;提供资金",
+   "misspell": []
+  },
+  {
+   "word": "gain",
+   "zh": "获得;增加;赢得；收益;增加",
+   "misspell": []
+  },
+  {
+   "word": "game",
+   "zh": "游戏;比赛;猎物",
+   "misspell": [
+    "gamme"
+   ]
+  },
+  {
+   "word": "gate",
+   "zh": "大门;闸门;登机口",
+   "misspell": [
+    "gatte"
+   ]
+  },
+  {
+   "word": "ghost",
+   "zh": "鬼;幽灵;灵魂",
+   "misspell": [
+    "ghhost",
+    "ghoct"
+   ]
+  },
+  {
+   "word": "giant",
+   "zh": "巨人;巨物;巨头；巨大的",
+   "misspell": [
+    "gient"
+   ]
+  },
+  {
+   "word": "gift",
+   "zh": "礼物;天赋;赠品",
+   "misspell": []
+  },
+  {
+   "word": "give",
+   "zh": "给;提供;赠送",
+   "misspell": [
+    "givve"
+   ]
+  },
+  {
+   "word": "given",
+   "zh": "给定的;特定的;假设的",
+   "misspell": [
+    "givven",
+    "givin"
+   ]
+  },
+  {
+   "word": "glad",
+   "zh": "高兴的;乐意的",
+   "misspell": [
+    "gllad"
+   ]
+  },
+  {
+   "word": "glass",
+   "zh": "玻璃;玻璃杯;眼镜;玻璃器皿",
+   "misspell": [
+    "glas",
+    "glacs"
+   ]
+  },
+  {
+   "word": "globe",
+   "zh": "地球;地球仪;球体;全球",
+   "misspell": [
+    "gllobe",
+    "globa"
+   ]
+  },
+  {
+   "word": "glory",
+   "zh": "光荣;荣誉;辉煌;壮观",
+   "misspell": [
+    "gllory",
+    "glery"
+   ]
+  },
+  {
+   "word": "goal",
+   "zh": "目标;球门;进球",
+   "misspell": []
+  },
+  {
+   "word": "gold",
+   "zh": "黄金;金色;金牌；金的;金色的",
+   "misspell": []
+  },
+  {
+   "word": "good",
+   "zh": "好的;有益的;擅长的；好处;善",
+   "misspell": []
+  },
+  {
+   "word": "goods",
+   "zh": "商品;货物;物品",
+   "misspell": [
+    "goodc",
+    "goads"
+   ]
+  },
+  {
+   "word": "goose",
+   "zh": "鹅;鹅肉",
+   "misspell": [
+    "goosse",
+    "gooce"
+   ]
+  },
+  {
+   "word": "grab",
+   "zh": "抓住;夺取;匆忙地吃",
+   "misspell": [
+    "grrab"
+   ]
+  },
+  {
+   "word": "grace",
+   "zh": "优雅;恩惠;宽限;祷告",
+   "misspell": [
+    "grrace",
+    "grase"
+   ]
+  },
+  {
+   "word": "grade",
+   "zh": "年级;等级;成绩;评分；评分;分级",
+   "misspell": [
+    "gradde",
+    "grada"
+   ]
+  },
+  {
+   "word": "grain",
+   "zh": "谷物;粮食;颗粒;纹理",
+   "misspell": [
+    "grrain",
+    "graen"
+   ]
+  },
+  {
+   "word": "grand",
+   "zh": "宏伟的;壮丽的;重大的;豪华的",
+   "misspell": [
+    "grrand",
+    "grend"
+   ]
+  },
+  {
+   "word": "grant",
+   "zh": "授予;准予;承认；拨款;补助金;授予",
+   "misspell": [
+    "grrant",
+    "grent"
+   ]
+  },
+  {
+   "word": "grass",
+   "zh": "草;草地;草坪",
+   "misspell": [
+    "grrass",
+    "grasc"
+   ]
+  },
+  {
+   "word": "grave",
+   "zh": "坟墓;墓地；严重的;严肃的;重大的",
+   "misspell": [
+    "grrave",
+    "grava"
+   ]
+  },
+  {
+   "word": "gray",
+   "zh": "灰色的;阴沉的；灰色",
+   "misspell": [
+    "grray"
+   ]
+  },
+  {
+   "word": "great",
+   "zh": "伟大的;巨大的;极好的;重要的",
+   "misspell": [
+    "grreat",
+    "graat"
+   ]
+  },
+  {
+   "word": "green",
+   "zh": "绿色的;青的;环保的;幼稚的；绿色;草地",
+   "misspell": [
+    "grreen",
+    "grean"
+   ]
+  },
+  {
+   "word": "greet",
+   "zh": "问候;迎接;打招呼",
+   "misspell": [
+    "grreet",
+    "greit"
+   ]
+  },
+  {
+   "word": "grow",
+   "zh": "生长;成长;种植;增加",
+   "misspell": [
+    "grrow"
+   ]
+  },
+  {
+   "word": "guard",
+   "zh": "警卫;卫兵;守卫;防护；保卫;守卫;防范",
+   "misspell": [
+    "guerd"
+   ]
+  },
+  {
+   "word": "guess",
+   "zh": "猜测;猜想;推测；猜测;猜想",
+   "misspell": [
+    "gues",
+    "guesc"
+   ]
+  },
+  {
+   "word": "guest",
+   "zh": "客人;宾客;旅客",
+   "misspell": [
+    "guect",
+    "guast"
+   ]
+  },
+  {
+   "word": "guide",
+   "zh": "向导;导游;指南;指导；指导;引导;带领",
+   "misspell": [
+    "guidde",
+    "guade"
+   ]
+  },
+  {
+   "word": "guilt",
+   "zh": "内疚;罪行;罪责",
+   "misspell": [
+    "guelt"
+   ]
+  },
+  {
+   "word": "habit",
+   "zh": "习惯;习性;癖好",
+   "misspell": [
+    "habbit",
+    "habat"
+   ]
+  },
+  {
+   "word": "hair",
+   "zh": "头发;毛发",
+   "misspell": []
+  },
+  {
+   "word": "half",
+   "zh": "一半;半个；一半的；一半地",
+   "misspell": []
+  },
+  {
+   "word": "hall",
+   "zh": "大厅;礼堂;门厅",
+   "misspell": [
+    "hal"
+   ]
+  },
+  {
+   "word": "hand",
+   "zh": "手;指针;帮助；递交;交给",
+   "misspell": []
+  },
+  {
+   "word": "hang",
+   "zh": "悬挂;吊着;绞死",
+   "misspell": []
+  },
+  {
+   "word": "happy",
+   "zh": "快乐的;幸福的;高兴的",
+   "misspell": [
+    "hapy"
+   ]
+  },
+  {
+   "word": "hard",
+   "zh": "硬的;困难的;辛苦的；努力地;猛烈地",
+   "misspell": []
+  },
+  {
+   "word": "harm",
+   "zh": "伤害;损害；伤害;损害",
+   "misspell": []
+  },
+  {
+   "word": "harsh",
+   "zh": "严厉的;严酷的;刺耳的;粗糙的",
+   "misspell": [
+    "harch"
+   ]
+  },
+  {
+   "word": "haste",
+   "zh": "匆忙;急忙;仓促",
+   "misspell": [
+    "hastte",
+    "hacte"
+   ]
+  },
+  {
+   "word": "hate",
+   "zh": "憎恨;讨厌；憎恨",
+   "misspell": [
+    "hatte"
+   ]
+  },
+  {
+   "word": "have",
+   "zh": "有;拥有;吃;经历",
+   "misspell": [
+    "havve"
+   ]
+  },
+  {
+   "word": "head",
+   "zh": "头;头脑;领导;头部；朝…前进;主管",
+   "misspell": []
+  },
+  {
+   "word": "heal",
+   "zh": "治愈;愈合;康复",
+   "misspell": []
+  },
+  {
+   "word": "hear",
+   "zh": "听见;听说;倾听",
+   "misspell": []
+  },
+  {
+   "word": "heart",
+   "zh": "心脏;心;内心;中心;爱心",
+   "misspell": [
+    "heert"
+   ]
+  },
+  {
+   "word": "heat",
+   "zh": "热;热量;高温；加热",
+   "misspell": []
+  },
+  {
+   "word": "heavy",
+   "zh": "重的;沉重的;大量的;剧烈的",
+   "misspell": [
+    "heevy"
+   ]
+  },
+  {
+   "word": "help",
+   "zh": "帮助;有助于；帮助;援助",
+   "misspell": []
+  },
+  {
+   "word": "hide",
+   "zh": "隐藏;躲避;隐瞒",
+   "misspell": [
+    "hidde"
+   ]
+  },
+  {
+   "word": "high",
+   "zh": "高的;高级的;高度的；高高地",
+   "misspell": []
+  },
+  {
+   "word": "hill",
+   "zh": "小山;丘陵",
+   "misspell": [
+    "hil"
+   ]
+  },
+  {
+   "word": "hire",
+   "zh": "雇用;租用；租用;雇用",
+   "misspell": [
+    "hirre"
+   ]
+  },
+  {
+   "word": "hobby",
+   "zh": "业余爱好;嗜好",
+   "misspell": [
+    "hoby"
+   ]
+  },
+  {
+   "word": "hold",
+   "zh": "握住;举行;容纳;保持；握;控制",
+   "misspell": []
+  },
+  {
+   "word": "hole",
+   "zh": "洞;孔;漏洞",
+   "misspell": [
+    "holle"
+   ]
+  },
+  {
+   "word": "holy",
+   "zh": "神圣的;圣洁的",
+   "misspell": []
+  },
+  {
+   "word": "home",
+   "zh": "家;家乡;家庭；在家;回家",
+   "misspell": [
+    "homme"
+   ]
+  },
+  {
+   "word": "honey",
+   "zh": "蜂蜜;亲爱的(昵称)",
+   "misspell": [
+    "honney",
+    "honiy"
+   ]
+  },
+  {
+   "word": "honor",
+   "zh": "荣誉;光荣;尊敬;信誉；尊敬;给…荣誉;兑现",
+   "misspell": [
+    "honnor",
+    "honur"
+   ]
+  },
+  {
+   "word": "hope",
+   "zh": "希望;期望；希望;期望",
+   "misspell": [
+    "hoppe"
+   ]
+  },
+  {
+   "word": "horse",
+   "zh": "马",
+   "misspell": [
+    "horsse",
+    "horce"
+   ]
+  },
+  {
+   "word": "host",
+   "zh": "主人;主持人;宿主；主办;主持",
+   "misspell": [
+    "hoct"
+   ]
+  },
+  {
+   "word": "hotel",
+   "zh": "旅馆;酒店;宾馆",
+   "misspell": [
+    "hottel",
+    "hotil"
+   ]
+  },
+  {
+   "word": "hour",
+   "zh": "小时;时刻;时间",
+   "misspell": []
+  },
+  {
+   "word": "house",
+   "zh": "房子;房屋;住宅;家庭；给…提供住房;收藏",
+   "misspell": [
+    "housse",
+    "houce"
+   ]
+  },
+  {
+   "word": "huge",
+   "zh": "巨大的;庞大的",
+   "misspell": [
+    "hugge"
+   ]
+  },
+  {
+   "word": "human",
+   "zh": "人;人类；人的;人类的;有人情味的",
+   "misspell": [
+    "humman",
+    "humen"
+   ]
+  },
+  {
+   "word": "humor",
+   "zh": "幽默;幽默感;心情",
+   "misspell": [
+    "hummor",
+    "humer"
+   ]
+  },
+  {
+   "word": "hunt",
+   "zh": "打猎;追捕;搜寻；狩猎;搜寻",
+   "misspell": []
+  },
+  {
+   "word": "hurry",
+   "zh": "匆忙;赶快;催促；匆忙;急忙",
+   "misspell": [
+    "hury"
+   ]
+  },
+  {
+   "word": "hurt",
+   "zh": "使受伤;伤害;疼痛；伤害",
+   "misspell": []
+  },
+  {
+   "word": "idea",
+   "zh": "想法;主意;概念",
+   "misspell": [
+    "iddea"
+   ]
+  },
+  {
+   "word": "ideal",
+   "zh": "理想的;完美的;想象的；理想;典范;目标",
+   "misspell": [
+    "iddeal",
+    "ideel"
+   ]
+  },
+  {
+   "word": "image",
+   "zh": "图像;形象;印象;意象",
+   "misspell": [
+    "immage",
+    "imege"
+   ]
+  },
+  {
+   "word": "imply",
+   "zh": "暗示;意味着;含有…意思",
+   "misspell": []
+  },
+  {
+   "word": "inch",
+   "zh": "英寸",
+   "misspell": [
+    "insh"
+   ]
+  },
+  {
+   "word": "index",
+   "zh": "索引;指数;标志",
+   "misspell": [
+    "inddex",
+    "indix"
+   ]
+  },
+  {
+   "word": "inner",
+   "zh": "内部的;内心的;里面的",
+   "misspell": [
+    "iner",
+    "innir"
+   ]
+  },
+  {
+   "word": "into",
+   "zh": "进入;到…里面;变成",
+   "misspell": [
+    "intto"
+   ]
+  },
+  {
+   "word": "iron",
+   "zh": "铁;熨斗；熨烫",
+   "misspell": [
+    "irron"
+   ]
+  },
+  {
+   "word": "issue",
+   "zh": "问题;议题;发行;期号；发布;发行;发表",
+   "misspell": [
+    "isue",
+    "icsue"
+   ]
+  },
+  {
+   "word": "item",
+   "zh": "项目;物品;条款",
+   "misspell": [
+    "ittem"
+   ]
+  },
+  {
+   "word": "join",
+   "zh": "参加;加入;连接;结合",
+   "misspell": []
+  },
+  {
+   "word": "joke",
+   "zh": "笑话;玩笑；开玩笑",
+   "misspell": [
+    "jokke"
+   ]
+  },
+  {
+   "word": "judge",
+   "zh": "法官;裁判;鉴定人；判断;评判;审判",
+   "misspell": [
+    "judgge",
+    "judga"
+   ]
+  },
+  {
+   "word": "juice",
+   "zh": "果汁;汁液",
+   "misspell": [
+    "juicce",
+    "juise"
+   ]
+  },
+  {
+   "word": "jump",
+   "zh": "跳;跃;猛涨；跳跃",
+   "misspell": []
+  },
+  {
+   "word": "just",
+   "zh": "刚刚;仅仅;正好；公正的;正义的",
+   "misspell": [
+    "juct"
+   ]
+  },
+  {
+   "word": "keen",
+   "zh": "热心的;敏锐的;渴望的",
+   "misspell": []
+  },
+  {
+   "word": "keep",
+   "zh": "保持;保留;继续;饲养",
+   "misspell": []
+  },
+  {
+   "word": "kick",
+   "zh": "踢;踹；踢",
+   "misspell": [
+    "kisk"
+   ]
+  },
+  {
+   "word": "kill",
+   "zh": "杀死;扼杀;消磨(时间)",
+   "misspell": [
+    "kil"
+   ]
+  },
+  {
+   "word": "kind",
+   "zh": "种类;类型；仁慈的;友好的",
+   "misspell": []
+  },
+  {
+   "word": "king",
+   "zh": "国王;君主;王",
+   "misspell": []
+  },
+  {
+   "word": "kiss",
+   "zh": "亲吻；吻",
+   "misspell": [
+    "kis",
+    "kisc"
+   ]
+  },
+  {
+   "word": "knee",
+   "zh": "膝盖",
+   "misspell": [
+    "knnee"
+   ]
+  },
+  {
+   "word": "knife",
+   "zh": "刀;小刀;餐刀",
+   "misspell": [
+    "knnife",
+    "knifi"
+   ]
+  },
+  {
+   "word": "knock",
+   "zh": "敲;打;碰撞;批评；敲;敲门声;打击",
+   "misspell": [
+    "knnock",
+    "knosk"
+   ]
+  },
+  {
+   "word": "know",
+   "zh": "知道;认识;了解",
+   "misspell": [
+    "knnow"
+   ]
+  },
+  {
+   "word": "labor",
+   "zh": "劳动;工作;劳工;分娩",
+   "misspell": [
+    "labbor",
+    "labar"
+   ]
+  },
+  {
+   "word": "lack",
+   "zh": "缺乏;不足；缺乏;没有",
+   "misspell": [
+    "lask"
+   ]
+  },
+  {
+   "word": "lady",
+   "zh": "女士;夫人;小姐",
+   "misspell": []
+  },
+  {
+   "word": "lake",
+   "zh": "湖;湖泊",
+   "misspell": [
+    "lakke"
+   ]
+  },
+  {
+   "word": "land",
+   "zh": "土地;陆地;国家；着陆;登陆;降落",
+   "misspell": []
+  },
+  {
+   "word": "large",
+   "zh": "大的;巨大的;大量的",
+   "misspell": [
+    "largge",
+    "largi"
+   ]
+  },
+  {
+   "word": "laser",
+   "zh": "激光;激光器",
+   "misspell": [
+    "lasser",
+    "lacer"
+   ]
+  },
+  {
+   "word": "last",
+   "zh": "最后的;最近的；最后;上次；持续;维持",
+   "misspell": [
+    "lact"
+   ]
+  },
+  {
+   "word": "late",
+   "zh": "迟的;晚的;已故的；迟;晚",
+   "misspell": [
+    "latte"
+   ]
+  },
+  {
+   "word": "later",
+   "zh": "后来;以后;较晚地；较晚的;后来的",
+   "misspell": [
+    "latter",
+    "latir"
+   ]
+  },
+  {
+   "word": "laugh",
+   "zh": "笑;发笑;嘲笑；笑;笑声",
+   "misspell": [
+    "laagh"
+   ]
+  },
+  {
+   "word": "layer",
+   "zh": "层;层次;阶层",
+   "misspell": [
+    "layyer",
+    "layir"
+   ]
+  },
+  {
+   "word": "lead",
+   "zh": "带领;领导;导致;通向；领先;铅",
+   "misspell": []
+  },
+  {
+   "word": "leaf",
+   "zh": "叶子;页",
+   "misspell": []
+  },
+  {
+   "word": "lean",
+   "zh": "倾斜;倚靠;依赖；瘦的;精简的",
+   "misspell": []
+  },
+  {
+   "word": "leap",
+   "zh": "跳跃;猛冲；跳跃;飞跃",
+   "misspell": []
+  },
+  {
+   "word": "learn",
+   "zh": "学习;学会;得知;记住",
+   "misspell": [
+    "leern"
+   ]
+  },
+  {
+   "word": "least",
+   "zh": "最少的;最小的；最少;最小",
+   "misspell": [
+    "leact",
+    "leest"
+   ]
+  },
+  {
+   "word": "leave",
+   "zh": "离开;出发;留下;遗忘;请假；假期;许可",
+   "misspell": [
+    "leavve",
+    "leavi"
+   ]
+  },
+  {
+   "word": "left",
+   "zh": "左边的;剩下的；向左；左边",
+   "misspell": []
+  },
+  {
+   "word": "legal",
+   "zh": "合法的;法律的;法定的",
+   "misspell": [
+    "leggal",
+    "legel"
+   ]
+  },
+  {
+   "word": "lemon",
+   "zh": "柠檬;柠檬色",
+   "misspell": [
+    "lemmon",
+    "lemen"
+   ]
+  },
+  {
+   "word": "lend",
+   "zh": "借出;贷(款);提供",
+   "misspell": []
+  },
+  {
+   "word": "less",
+   "zh": "更少的;较少的；更少地",
+   "misspell": [
+    "les",
+    "lecs"
+   ]
+  },
+  {
+   "word": "level",
+   "zh": "水平;等级;层次;标准；平的;水平的;同等的",
+   "misspell": [
+    "levvel",
+    "leval"
+   ]
+  },
+  {
+   "word": "life",
+   "zh": "生命;生活;一生",
+   "misspell": [
+    "liffe"
+   ]
+  },
+  {
+   "word": "lift",
+   "zh": "举起;抬起;升起；电梯;举起",
+   "misspell": []
+  },
+  {
+   "word": "light",
+   "zh": "光;光线;灯;轻；轻的;明亮的;浅色的;清淡的；点燃;照亮;使变亮",
+   "misspell": []
+  },
+  {
+   "word": "like",
+   "zh": "喜欢;想要；像;如同；相似的",
+   "misspell": [
+    "likke"
+   ]
+  },
+  {
+   "word": "limit",
+   "zh": "限制;限度;极限;界限；限制;限定",
+   "misspell": [
+    "limmit",
+    "limet"
+   ]
+  },
+  {
+   "word": "line",
+   "zh": "线;行;线路;台词",
+   "misspell": [
+    "linne"
+   ]
+  },
+  {
+   "word": "link",
+   "zh": "联系;链接;环节；连接;联系",
+   "misspell": []
+  },
+  {
+   "word": "list",
+   "zh": "名单;清单;列表；列出;列入",
+   "misspell": [
+    "lict"
+   ]
+  },
+  {
+   "word": "live",
+   "zh": "居住;生活;活着；活的;现场的",
+   "misspell": [
+    "livve"
+   ]
+  },
+  {
+   "word": "liver",
+   "zh": "肝脏;肝",
+   "misspell": [
+    "livver",
+    "livar"
+   ]
+  },
+  {
+   "word": "load",
+   "zh": "负载;负担;装载量；装载;加载",
+   "misspell": []
+  },
+  {
+   "word": "loan",
+   "zh": "贷款;借款；借出",
+   "misspell": []
+  },
+  {
+   "word": "lobby",
+   "zh": "大厅;门厅;游说团体；游说",
+   "misspell": [
+    "loby"
+   ]
+  },
+  {
+   "word": "local",
+   "zh": "当地的;地方的;局部的；本地人;当地居民",
+   "misspell": [
+    "loccal",
+    "losal"
+   ]
+  },
+  {
+   "word": "lock",
+   "zh": "锁;水闸；锁上;固定",
+   "misspell": [
+    "losk"
+   ]
+  },
+  {
+   "word": "logic",
+   "zh": "逻辑;逻辑学;推理",
+   "misspell": [
+    "loggic",
+    "logis"
+   ]
+  },
+  {
+   "word": "long",
+   "zh": "长的;长久的；长久地；渴望",
+   "misspell": []
+  },
+  {
+   "word": "look",
+   "zh": "看;看起来;寻找；看;神情;外观",
+   "misspell": []
+  },
+  {
+   "word": "loose",
+   "zh": "松的;松散的;宽松的;不精确的",
+   "misspell": [
+    "loosse",
+    "looce"
+   ]
+  },
+  {
+   "word": "lose",
+   "zh": "失去;丢失;输掉;浪费",
+   "misspell": [
+    "losse",
+    "loce"
+   ]
+  },
+  {
+   "word": "loss",
+   "zh": "损失;丧失;亏损",
+   "misspell": [
+    "los",
+    "losc"
+   ]
+  },
+  {
+   "word": "loud",
+   "zh": "大声的;响亮的",
+   "misspell": []
+  },
+  {
+   "word": "love",
+   "zh": "爱;热爱;喜欢；爱;爱情",
+   "misspell": [
+    "lovve"
+   ]
+  },
+  {
+   "word": "lover",
+   "zh": "爱好者;情人;恋人",
+   "misspell": [
+    "lovver",
+    "lovar"
+   ]
+  },
+  {
+   "word": "lower",
+   "zh": "较低的;下部的;下级的；降低;放下;减弱",
+   "misspell": [
+    "lowwer",
+    "lowir"
+   ]
+  },
+  {
+   "word": "loyal",
+   "zh": "忠诚的;忠实的",
+   "misspell": [
+    "loyyal",
+    "loyel"
+   ]
+  },
+  {
+   "word": "luck",
+   "zh": "运气;幸运",
+   "misspell": [
+    "lusk"
+   ]
+  },
+  {
+   "word": "lucky",
+   "zh": "幸运的;侥幸的;吉祥的",
+   "misspell": [
+    "lusky"
+   ]
+  },
+  {
+   "word": "lunch",
+   "zh": "午餐;午饭",
+   "misspell": [
+    "lunsh"
+   ]
+  },
+  {
+   "word": "magic",
+   "zh": "魔法;魔术;魔力;魅力；有魔力的;魔术的",
+   "misspell": [
+    "maggic",
+    "magis"
+   ]
+  },
+  {
+   "word": "mail",
+   "zh": "邮件;邮政；邮寄",
+   "misspell": []
+  },
+  {
+   "word": "main",
+   "zh": "主要的;最重要的；主要部分",
+   "misspell": []
+  },
+  {
+   "word": "major",
+   "zh": "主要的;重要的;大的;主修的；专业;主修科目;少校",
+   "misspell": [
+    "majjor",
+    "majer"
+   ]
+  },
+  {
+   "word": "make",
+   "zh": "制造;做;使得;成为",
+   "misspell": [
+    "makke"
+   ]
+  },
+  {
+   "word": "male",
+   "zh": "男性的;雄性的；男性",
+   "misspell": [
+    "malle"
+   ]
+  },
+  {
+   "word": "march",
+   "zh": "行进;行军;游行;前进；三月;行进;游行",
+   "misspell": [
+    "marsh"
+   ]
+  },
+  {
+   "word": "mark",
+   "zh": "标记;分数;痕迹；标记;打分;纪念",
+   "misspell": []
+  },
+  {
+   "word": "mass",
+   "zh": "大量;质量;群众;弥撒",
+   "misspell": [
+    "mas",
+    "masc"
+   ]
+  },
+  {
+   "word": "match",
+   "zh": "比赛;火柴;匹配;对手；匹配;相配;比得上",
+   "misspell": [
+    "matsh"
+   ]
+  },
+  {
+   "word": "mate",
+   "zh": "伙伴;同事;配偶",
+   "misspell": [
+    "matte"
+   ]
+  },
+  {
+   "word": "mayor",
+   "zh": "市长;镇长",
+   "misspell": [
+    "mayyor",
+    "mayar"
+   ]
+  },
+  {
+   "word": "meal",
+   "zh": "一餐;膳食",
+   "misspell": []
+  },
+  {
+   "word": "mean",
+   "zh": "意思是;意味着;打算；吝啬的;刻薄的;平均的",
+   "misspell": []
+  },
+  {
+   "word": "meant",
+   "zh": "mean 的过去式(意思是;打算)",
+   "misspell": [
+    "meent"
+   ]
+  },
+  {
+   "word": "meat",
+   "zh": "肉;肉类",
+   "misspell": []
+  },
+  {
+   "word": "medal",
+   "zh": "奖章;勋章;奖牌",
+   "misspell": [
+    "meddal",
+    "medel"
+   ]
+  },
+  {
+   "word": "media",
+   "zh": "媒体;媒介;大众传播工具",
+   "misspell": [
+    "meddia",
+    "medea"
+   ]
+  },
+  {
+   "word": "meet",
+   "zh": "遇见;会面;满足;迎接",
+   "misspell": []
+  },
+  {
+   "word": "melt",
+   "zh": "融化;熔化;消失",
+   "misspell": []
+  },
+  {
+   "word": "mercy",
+   "zh": "仁慈;宽恕;怜悯",
+   "misspell": [
+    "mersy"
+   ]
+  },
+  {
+   "word": "merit",
+   "zh": "优点;价值;功绩；值得;应得",
+   "misspell": [
+    "merrit",
+    "merat"
+   ]
+  },
+  {
+   "word": "merry",
+   "zh": "快乐的;愉快的;兴高采烈的",
+   "misspell": [
+    "mery"
+   ]
+  },
+  {
+   "word": "metal",
+   "zh": "金属;金属制品",
+   "misspell": [
+    "mettal",
+    "metel"
+   ]
+  },
+  {
+   "word": "meter",
+   "zh": "米;公尺;仪表;计量器",
+   "misspell": [
+    "metter",
+    "metar"
+   ]
+  },
+  {
+   "word": "might",
+   "zh": "可能;也许;可以；力量;威力;权势",
+   "misspell": []
+  },
+  {
+   "word": "mind",
+   "zh": "头脑;思维;主意；介意;注意;照料",
+   "misspell": []
+  },
+  {
+   "word": "mine",
+   "zh": "我的；矿;矿山；开采",
+   "misspell": [
+    "minne"
+   ]
+  },
+  {
+   "word": "minor",
+   "zh": "较小的;次要的;未成年的；未成年人;辅修科目",
+   "misspell": [
+    "minnor",
+    "minur"
+   ]
+  },
+  {
+   "word": "minus",
+   "zh": "减去;零下;没有；负的;减号的",
+   "misspell": [
+    "minnus",
+    "minuc"
+   ]
+  },
+  {
+   "word": "miss",
+   "zh": "想念;错过;未击中；小姐",
+   "misspell": [
+    "mis",
+    "misc"
+   ]
+  },
+  {
+   "word": "mixed",
+   "zh": "混合的;混杂的;复杂的",
+   "misspell": [
+    "mixxed",
+    "mixid"
+   ]
+  },
+  {
+   "word": "mode",
+   "zh": "方式;模式;样式",
+   "misspell": [
+    "modde"
+   ]
+  },
+  {
+   "word": "model",
+   "zh": "模型;模特;模式;榜样;型号；建模;当模特",
+   "misspell": [
+    "moddel",
+    "modil"
+   ]
+  },
+  {
+   "word": "money",
+   "zh": "钱;货币;财富",
+   "misspell": [
+    "monney",
+    "monay"
+   ]
+  },
+  {
+   "word": "month",
+   "zh": "月;月份",
+   "misspell": []
+  },
+  {
+   "word": "moon",
+   "zh": "月亮;月球",
+   "misspell": []
+  },
+  {
+   "word": "moral",
+   "zh": "道德的;道义上的;品行端正的；寓意;道德;教训",
+   "misspell": [
+    "morral",
+    "morel"
+   ]
+  },
+  {
+   "word": "more",
+   "zh": "更多的；更;更多；更多",
+   "misspell": [
+    "morre"
+   ]
+  },
+  {
+   "word": "most",
+   "zh": "最多的;大多数的；最;非常",
+   "misspell": [
+    "moct"
+   ]
+  },
+  {
+   "word": "motor",
+   "zh": "发动机;马达;电动机",
+   "misspell": [
+    "mottor",
+    "moter"
+   ]
+  },
+  {
+   "word": "mount",
+   "zh": "登上;爬上;安装;增加；山;山峰(Mount=…山)",
+   "misspell": [
+    "moant"
+   ]
+  },
+  {
+   "word": "mouse",
+   "zh": "老鼠;鼠标",
+   "misspell": [
+    "mousse",
+    "mouce"
+   ]
+  },
+  {
+   "word": "mouth",
+   "zh": "嘴;口;入口",
+   "misspell": [
+    "moath"
+   ]
+  },
+  {
+   "word": "move",
+   "zh": "移动;搬家;感动;进展；移动;步骤",
+   "misspell": [
+    "movve"
+   ]
+  },
+  {
+   "word": "movie",
+   "zh": "电影;影片",
+   "misspell": [
+    "movvie",
+    "movii"
+   ]
+  },
+  {
+   "word": "much",
+   "zh": "许多的;大量的；非常;很",
+   "misspell": [
+    "mush"
+   ]
+  },
+  {
+   "word": "music",
+   "zh": "音乐;乐曲;乐谱",
+   "misspell": [
+    "mussic",
+    "musis"
+   ]
+  },
+  {
+   "word": "must",
+   "zh": "必须;一定;应当",
+   "misspell": [
+    "muct"
+   ]
+  },
+  {
+   "word": "naked",
+   "zh": "裸体的;赤裸的;无遮盖的",
+   "misspell": [
+    "nakked",
+    "nakad"
+   ]
+  },
+  {
+   "word": "name",
+   "zh": "名字;名称;名声；命名;说出…的名字",
+   "misspell": [
+    "namme"
+   ]
+  },
+  {
+   "word": "nasty",
+   "zh": "令人讨厌的;恶劣的;下流的",
+   "misspell": [
+    "nacty"
+   ]
+  },
+  {
+   "word": "near",
+   "zh": "在…附近;接近；近的;亲近的；近;接近",
+   "misspell": []
+  },
+  {
+   "word": "neat",
+   "zh": "整洁的;利落的;纯净的",
+   "misspell": []
+  },
+  {
+   "word": "need",
+   "zh": "需要;必须；需要;需求",
+   "misspell": []
+  },
+  {
+   "word": "nerve",
+   "zh": "神经;勇气;胆量;紧张",
+   "misspell": [
+    "nervve",
+    "nervi"
+   ]
+  },
+  {
+   "word": "never",
+   "zh": "从不;决不;从来没有",
+   "misspell": [
+    "nevver",
+    "nevar"
+   ]
+  },
+  {
+   "word": "newly",
+   "zh": "最近;新近;重新",
+   "misspell": []
+  },
+  {
+   "word": "news",
+   "zh": "新闻;消息",
+   "misspell": [
+    "newc"
+   ]
+  },
+  {
+   "word": "next",
+   "zh": "下一个的;紧接着的；接下来;其次",
+   "misspell": []
+  },
+  {
+   "word": "nice",
+   "zh": "好的;友好的;令人愉快的",
+   "misspell": [
+    "nicce",
+    "nise"
+   ]
+  },
+  {
+   "word": "night",
+   "zh": "夜晚;夜间;黑夜",
+   "misspell": []
+  },
+  {
+   "word": "nine",
+   "zh": "九;九个",
+   "misspell": [
+    "ninne"
+   ]
+  },
+  {
+   "word": "noble",
+   "zh": "高尚的;贵族的;宏伟的；贵族",
+   "misspell": [
+    "noblle",
+    "nobli"
+   ]
+  },
+  {
+   "word": "noise",
+   "zh": "噪音;喧闹声;响声",
+   "misspell": [
+    "noisse",
+    "noice"
+   ]
+  },
+  {
+   "word": "noisy",
+   "zh": "嘈杂的;喧闹的",
+   "misspell": [
+    "noicy",
+    "noasy"
+   ]
+  },
+  {
+   "word": "none",
+   "zh": "没有人;没有任何东西",
+   "misspell": [
+    "nonne"
+   ]
+  },
+  {
+   "word": "noon",
+   "zh": "中午;正午",
+   "misspell": []
+  },
+  {
+   "word": "north",
+   "zh": "北方;北部；北方的；向北方",
+   "misspell": []
+  },
+  {
+   "word": "nose",
+   "zh": "鼻子;嗅觉",
+   "misspell": [
+    "nosse",
+    "noce"
+   ]
+  },
+  {
+   "word": "note",
+   "zh": "笔记;便条;音符;纸币；注意;记录",
+   "misspell": [
+    "notte"
+   ]
+  },
+  {
+   "word": "noted",
+   "zh": "著名的;知名的;显著的",
+   "misspell": [
+    "notted",
+    "notad"
+   ]
+  },
+  {
+   "word": "novel",
+   "zh": "小说；新颖的;新奇的",
+   "misspell": [
+    "novvel",
+    "noval"
+   ]
+  },
+  {
+   "word": "nurse",
+   "zh": "护士;保姆;保育员；护理;看护;哺乳",
+   "misspell": [
+    "nursse",
+    "nurce"
+   ]
+  },
+  {
+   "word": "obey",
+   "zh": "服从;遵守;听从",
+   "misspell": [
+    "obbey"
+   ]
+  },
+  {
+   "word": "occur",
+   "zh": "发生;出现;被想到",
+   "misspell": [
+    "ocur",
+    "oscur"
+   ]
+  },
+  {
+   "word": "ocean",
+   "zh": "海洋;大海;大量",
+   "misspell": [
+    "occean",
+    "osean"
+   ]
+  },
+  {
+   "word": "offer",
+   "zh": "提供;提出;给予;出价；提议;报价;供应",
+   "misspell": [
+    "ofer",
+    "offir"
+   ]
+  },
+  {
+   "word": "often",
+   "zh": "经常;常常;通常",
+   "misspell": [
+    "oftten",
+    "oftan"
+   ]
+  },
+  {
+   "word": "once",
+   "zh": "一次;曾经;一旦；一旦;一…就",
+   "misspell": [
+    "oncce",
+    "onse"
+   ]
+  },
+  {
+   "word": "onion",
+   "zh": "洋葱;洋葱头",
+   "misspell": [
+    "onnion",
+    "onien"
+   ]
+  },
+  {
+   "word": "only",
+   "zh": "只;仅仅；唯一的;仅有的",
+   "misspell": []
+  },
+  {
+   "word": "open",
+   "zh": "开着的;开放的;坦率的；打开;开始;开业",
+   "misspell": [
+    "oppen"
+   ]
+  },
+  {
+   "word": "opera",
+   "zh": "歌剧;歌剧艺术",
+   "misspell": [
+    "operra",
+    "opara"
+   ]
+  },
+  {
+   "word": "oral",
+   "zh": "口头的;口部的",
+   "misspell": [
+    "orral"
+   ]
+  },
+  {
+   "word": "order",
+   "zh": "顺序;命令;订单;秩序;点菜；命令;订购;点菜;整理",
+   "misspell": [
+    "ordder",
+    "ordar"
+   ]
+  },
+  {
+   "word": "organ",
+   "zh": "器官;机构;风琴",
+   "misspell": [
+    "orggan",
+    "orgen"
+   ]
+  },
+  {
+   "word": "other",
+   "zh": "其他的;另外的;另一个；其他人或事物",
+   "misspell": [
+    "othher",
+    "othar"
+   ]
+  },
+  {
+   "word": "ought",
+   "zh": "应当;应该",
+   "misspell": []
+  },
+  {
+   "word": "outer",
+   "zh": "外部的;外面的;远离中心的",
+   "misspell": [
+    "outter",
+    "outir"
+   ]
+  },
+  {
+   "word": "over",
+   "zh": "在…上方;超过;关于；结束;翻过来;再一次",
+   "misspell": [
+    "ovver"
+   ]
+  },
+  {
+   "word": "owner",
+   "zh": "所有者;物主;业主",
+   "misspell": [
+    "ownner",
+    "ownar"
+   ]
+  },
+  {
+   "word": "pack",
+   "zh": "包;背包;一包；打包;包装;挤满",
+   "misspell": [
+    "pask"
+   ]
+  },
+  {
+   "word": "page",
+   "zh": "页;页面;侍从",
+   "misspell": [
+    "pagge"
+   ]
+  },
+  {
+   "word": "pain",
+   "zh": "疼痛;痛苦",
+   "misspell": []
+  },
+  {
+   "word": "paint",
+   "zh": "油漆;涂料;颜料；油漆;绘画;涂",
+   "misspell": [
+    "paont"
+   ]
+  },
+  {
+   "word": "pair",
+   "zh": "一对;一双;一副；配对",
+   "misspell": []
+  },
+  {
+   "word": "pale",
+   "zh": "苍白的;浅色的",
+   "misspell": [
+    "palle"
+   ]
+  },
+  {
+   "word": "panel",
+   "zh": "面板;镶板;专门小组;控制板",
+   "misspell": [
+    "pannel",
+    "panil"
+   ]
+  },
+  {
+   "word": "panic",
+   "zh": "恐慌;惊慌；使恐慌;惊慌失措",
+   "misspell": [
+    "pannic",
+    "panis"
+   ]
+  },
+  {
+   "word": "paper",
+   "zh": "纸;报纸;论文;试卷;文件",
+   "misspell": [
+    "papper",
+    "papir"
+   ]
+  },
+  {
+   "word": "park",
+   "zh": "公园;停车场；停放(车辆)",
+   "misspell": []
+  },
+  {
+   "word": "part",
+   "zh": "部分;角色;零件；分开;分离",
+   "misspell": []
+  },
+  {
+   "word": "party",
+   "zh": "聚会;政党;一方;当事人",
+   "misspell": []
+  },
+  {
+   "word": "pass",
+   "zh": "经过;通过;传递;度过；通行证;及格",
+   "misspell": [
+    "pas",
+    "pacs"
+   ]
+  },
+  {
+   "word": "past",
+   "zh": "过去;昔日；过去的；经过;超过",
+   "misspell": [
+    "pact"
+   ]
+  },
+  {
+   "word": "paste",
+   "zh": "糊;浆糊;面团;膏；粘贴;糊",
+   "misspell": [
+    "pastte",
+    "pacte"
+   ]
+  },
+  {
+   "word": "patch",
+   "zh": "补丁;小块;斑点;眼罩；修补;打补丁",
+   "misspell": [
+    "patsh"
+   ]
+  },
+  {
+   "word": "path",
+   "zh": "小路;道路;途径",
+   "misspell": []
+  },
+  {
+   "word": "pause",
+   "zh": "暂停;停顿;犹豫；暂停;停顿",
+   "misspell": [
+    "pausse",
+    "pauce"
+   ]
+  },
+  {
+   "word": "peace",
+   "zh": "和平;安宁;平静",
+   "misspell": [
+    "peacce",
+    "pease"
+   ]
+  },
+  {
+   "word": "peak",
+   "zh": "山峰;顶点;高峰；最高的;巅峰的",
+   "misspell": []
+  },
+  {
+   "word": "pearl",
+   "zh": "珍珠;珠状物",
+   "misspell": [
+    "peerl"
+   ]
+  },
+  {
+   "word": "penny",
+   "zh": "便士;分(硬币)",
+   "misspell": [
+    "peny"
+   ]
+  },
+  {
+   "word": "phase",
+   "zh": "阶段;时期;相位",
+   "misspell": [
+    "phhase",
+    "phace"
+   ]
+  },
+  {
+   "word": "phone",
+   "zh": "电话;电话机；打电话",
+   "misspell": [
+    "phonne",
+    "phane"
+   ]
+  },
+  {
+   "word": "photo",
+   "zh": "照片;相片",
+   "misspell": [
+    "photto",
+    "phote"
+   ]
+  },
+  {
+   "word": "piano",
+   "zh": "钢琴",
+   "misspell": [
+    "pianno",
+    "piana"
+   ]
+  },
+  {
+   "word": "pick",
+   "zh": "挑选;采摘;拾起；挑选;镐",
+   "misspell": [
+    "pisk"
+   ]
+  },
+  {
+   "word": "piece",
+   "zh": "片;块;件;篇;作品;硬币",
+   "misspell": [
+    "piecce",
+    "piese"
+   ]
+  },
+  {
+   "word": "pile",
+   "zh": "堆;桩；堆放;堆积",
+   "misspell": [
+    "pille"
+   ]
+  },
+  {
+   "word": "pilot",
+   "zh": "飞行员;领航员;试验性的；驾驶;领航;试验",
+   "misspell": [
+    "pillot",
+    "pilet"
+   ]
+  },
+  {
+   "word": "pink",
+   "zh": "粉红色的；粉红色",
+   "misspell": []
+  },
+  {
+   "word": "pipe",
+   "zh": "管子;管道;烟斗",
+   "misspell": [
+    "pippe"
+   ]
+  },
+  {
+   "word": "pitch",
+   "zh": "音高;程度;球场;沥青;投球；投掷;搭(帐篷);定音高;推销",
+   "misspell": [
+    "pitsh"
+   ]
+  },
+  {
+   "word": "place",
+   "zh": "地方;地点;位置;职位；放置;安放;安排;下单",
+   "misspell": [
+    "placce",
+    "plase"
+   ]
+  },
+  {
+   "word": "plain",
+   "zh": "平的;朴素的;清楚的;普通的；平原",
+   "misspell": [
+    "pllain",
+    "plaon"
+   ]
+  },
+  {
+   "word": "plan",
+   "zh": "计划;方案;平面图；计划;打算",
+   "misspell": [
+    "pllan"
+   ]
+  },
+  {
+   "word": "plane",
+   "zh": "飞机;平面;刨子；平的;平面的",
+   "misspell": [
+    "planne",
+    "plana"
+   ]
+  },
+  {
+   "word": "plant",
+   "zh": "植物;工厂;设备；种植;栽种;安放",
+   "misspell": [
+    "pllant",
+    "plent"
+   ]
+  },
+  {
+   "word": "plate",
+   "zh": "盘子;碟子;板;车牌",
+   "misspell": [
+    "platte",
+    "plata"
+   ]
+  },
+  {
+   "word": "play",
+   "zh": "玩;演奏;扮演;进行(比赛)；戏剧;游戏;比赛",
+   "misspell": [
+    "pllay"
+   ]
+  },
+  {
+   "word": "plead",
+   "zh": "恳求;辩护;申诉",
+   "misspell": [
+    "pllead",
+    "pliad"
+   ]
+  },
+  {
+   "word": "plenty",
+   "zh": "大量;充足;丰富；充裕;大量",
+   "misspell": [
+    "pllenty",
+    "plinty"
+   ]
+  },
+  {
+   "word": "plot",
+   "zh": "情节;阴谋;小块土地；密谋;绘制",
+   "misspell": [
+    "pllot"
+   ]
+  },
+  {
+   "word": "plus",
+   "zh": "加;加上；加号;好处；正的;有利的",
+   "misspell": [
+    "pllus",
+    "pluc"
+   ]
+  },
+  {
+   "word": "poem",
+   "zh": "诗;诗歌",
+   "misspell": []
+  },
+  {
+   "word": "poet",
+   "zh": "诗人",
+   "misspell": []
+  },
+  {
+   "word": "point",
+   "zh": "点;要点;观点;分数;尖端;时刻；指向;指出;瞄准",
+   "misspell": [
+    "poent"
+   ]
+  },
+  {
+   "word": "poison",
+   "zh": "毒药;毒物;毒素；毒害;下毒;污染",
+   "misspell": [
+    "poisson",
+    "poicon"
+   ]
+  },
+  {
+   "word": "polar",
+   "zh": "极地的;极的;两极的;截然相反的",
+   "misspell": [
+    "pollar",
+    "poler"
+   ]
+  },
+  {
+   "word": "pole",
+   "zh": "杆;柱;极;极点",
+   "misspell": [
+    "polle"
+   ]
+  },
+  {
+   "word": "polite",
+   "zh": "有礼貌的;客气的;文雅的",
+   "misspell": [
+    "politte",
+    "polate"
+   ]
+  },
+  {
+   "word": "pool",
+   "zh": "水池;游泳池;共用资源；合伙;共用",
+   "misspell": []
+  },
+  {
+   "word": "poor",
+   "zh": "贫穷的;可怜的;差的",
+   "misspell": []
+  },
+  {
+   "word": "port",
+   "zh": "港口;口岸;(计算机)端口",
+   "misspell": []
+  },
+  {
+   "word": "pose",
+   "zh": "摆姿势;造成;提出；姿势;姿态",
+   "misspell": [
+    "posse",
+    "poce"
+   ]
+  },
+  {
+   "word": "post",
+   "zh": "邮政;邮件;职位;柱子；邮寄;张贴;发布",
+   "misspell": [
+    "poct"
+   ]
+  },
+  {
+   "word": "pound",
+   "zh": "磅;英镑;重击；猛击;重敲;捣碎",
+   "misspell": [
+    "poend"
+   ]
+  },
+  {
+   "word": "pour",
+   "zh": "倒;灌;倾泻;涌出",
+   "misspell": []
+  },
+  {
+   "word": "power",
+   "zh": "力量;权力;电力;能力;强国",
+   "misspell": [
+    "powwer",
+    "powir"
+   ]
+  },
+  {
+   "word": "pray",
+   "zh": "祈祷;恳求;请求",
+   "misspell": [
+    "prray"
+   ]
+  },
+  {
+   "word": "press",
+   "zh": "按;压;挤;催促;印刷；新闻界;出版社;按压",
+   "misspell": [
+    "pres",
+    "presc"
+   ]
+  },
+  {
+   "word": "price",
+   "zh": "价格;价钱;代价",
+   "misspell": [
+    "pricce",
+    "prise"
+   ]
+  },
+  {
+   "word": "pride",
+   "zh": "骄傲;自豪;自尊",
+   "misspell": [
+    "prride",
+    "prida"
+   ]
+  },
+  {
+   "word": "prime",
+   "zh": "首要的;主要的;最好的;素数的；全盛时期;质数",
+   "misspell": [
+    "prrime",
+    "prame"
+   ]
+  },
+  {
+   "word": "print",
+   "zh": "印刷;打印;出版;刊登；印刷品;打印;字体;指纹",
+   "misspell": [
+    "prrint",
+    "prent"
+   ]
+  },
+  {
+   "word": "prior",
+   "zh": "先前的;优先的;在前的",
+   "misspell": [
+    "prrior",
+    "proor"
+   ]
+  },
+  {
+   "word": "prize",
+   "zh": "奖品;奖金;奖赏；获奖的;一流的",
+   "misspell": [
+    "prizze",
+    "priza"
+   ]
+  },
+  {
+   "word": "proof",
+   "zh": "证据;证明;校样",
+   "misspell": [
+    "prroof",
+    "pruof"
+   ]
+  },
+  {
+   "word": "proud",
+   "zh": "自豪的;骄傲的;自尊的",
+   "misspell": [
+    "prroud",
+    "proed"
+   ]
+  },
+  {
+   "word": "prove",
+   "zh": "证明;证实;结果是",
+   "misspell": [
+    "provve",
+    "prave"
+   ]
+  },
+  {
+   "word": "pull",
+   "zh": "拉;拖;拔；拉力;吸引力",
+   "misspell": [
+    "pul"
+   ]
+  },
+  {
+   "word": "pulse",
+   "zh": "脉搏;脉冲;搏动",
+   "misspell": [
+    "pulsse",
+    "pulce"
+   ]
+  },
+  {
+   "word": "pupil",
+   "zh": "学生;小学生;瞳孔",
+   "misspell": [
+    "puppil",
+    "pupal"
+   ]
+  },
+  {
+   "word": "pure",
+   "zh": "纯的;纯净的;完全的",
+   "misspell": [
+    "purre"
+   ]
+  },
+  {
+   "word": "purse",
+   "zh": "钱包;手提包",
+   "misspell": [
+    "pursse",
+    "purce"
+   ]
+  },
+  {
+   "word": "push",
+   "zh": "推;推动;促使；推;推力",
+   "misspell": [
+    "puch"
+   ]
+  },
+  {
+   "word": "queen",
+   "zh": "女王;王后;(纸牌)王后;(棋)后",
+   "misspell": [
+    "quein"
+   ]
+  },
+  {
+   "word": "quick",
+   "zh": "快的;迅速的;敏捷的；快速地",
+   "misspell": [
+    "quisk",
+    "queck"
+   ]
+  },
+  {
+   "word": "quiet",
+   "zh": "安静的;平静的;宁静的；安静;宁静",
+   "misspell": [
+    "quiit"
+   ]
+  },
+  {
+   "word": "quit",
+   "zh": "停止;放弃;辞职;离开",
+   "misspell": []
+  },
+  {
+   "word": "quite",
+   "zh": "相当;十分;完全;的确",
+   "misspell": [
+    "quitte",
+    "quete"
+   ]
+  },
+  {
+   "word": "quote",
+   "zh": "引用;引述;报价；引文;报价",
+   "misspell": [
+    "quotte",
+    "quota"
+   ]
+  },
+  {
+   "word": "race",
+   "zh": "比赛;竞赛;种族；参加比赛;赛跑",
+   "misspell": [
+    "racce",
+    "rase"
+   ]
+  },
+  {
+   "word": "radio",
+   "zh": "收音机;无线电;广播",
+   "misspell": [
+    "raddio",
+    "radoo"
+   ]
+  },
+  {
+   "word": "rail",
+   "zh": "铁路;栏杆;轨道",
+   "misspell": []
+  },
+  {
+   "word": "rain",
+   "zh": "雨;雨水；下雨",
+   "misspell": []
+  },
+  {
+   "word": "raise",
+   "zh": "举起;提高;筹集;抚养;种植；加薪;提高",
+   "misspell": [
+    "raisse",
+    "raice"
+   ]
+  },
+  {
+   "word": "range",
+   "zh": "范围;幅度;山脉;射程;一系列；变化;排列;漫游",
+   "misspell": [
+    "rangge",
+    "ranga"
+   ]
+  },
+  {
+   "word": "rank",
+   "zh": "等级;军衔;排名；排列;评级",
+   "misspell": []
+  },
+  {
+   "word": "rapid",
+   "zh": "迅速的;快速的;急促的",
+   "misspell": [
+    "rappid",
+    "raped"
+   ]
+  },
+  {
+   "word": "rare",
+   "zh": "稀有的;罕见的;半熟的",
+   "misspell": [
+    "rarre"
+   ]
+  },
+  {
+   "word": "rate",
+   "zh": "比率;速度;费用;等级；评估;估价",
+   "misspell": [
+    "ratte"
+   ]
+  },
+  {
+   "word": "reach",
+   "zh": "到达;抵达;达到;伸手够到;联系；范围;到达",
+   "misspell": [
+    "reash",
+    "reech"
+   ]
+  },
+  {
+   "word": "react",
+   "zh": "反应;作出反应;起作用;反抗",
+   "misspell": [
+    "reast",
+    "reect"
+   ]
+  },
+  {
+   "word": "read",
+   "zh": "阅读;朗读;读懂",
+   "misspell": []
+  },
+  {
+   "word": "ready",
+   "zh": "准备好的;乐意的;迅速的",
+   "misspell": [
+    "reedy"
+   ]
+  },
+  {
+   "word": "real",
+   "zh": "真实的;真正的;实际的",
+   "misspell": []
+  },
+  {
+   "word": "refer",
+   "zh": "提到;参考;涉及;提交",
+   "misspell": [
+    "reffer",
+    "refir"
+   ]
+  },
+  {
+   "word": "reign",
+   "zh": "统治;在位期;支配；统治;盛行;占主导",
+   "misspell": [
+    "reagn"
+   ]
+  },
+  {
+   "word": "relax",
+   "zh": "放松;休息;缓和;放宽",
+   "misspell": [
+    "rellax",
+    "relex"
+   ]
+  },
+  {
+   "word": "rent",
+   "zh": "租金;房租；租用;出租",
+   "misspell": [
+    "rant"
+   ]
+  },
+  {
+   "word": "reply",
+   "zh": "回答;答复;回应；回答;答复",
+   "misspell": []
+  },
+  {
+   "word": "rest",
+   "zh": "休息;剩余部分；休息;放松;依靠",
+   "misspell": [
+    "rect"
+   ]
+  },
+  {
+   "word": "rice",
+   "zh": "米饭;稻米",
+   "misspell": [
+    "ricce"
+   ]
+  },
+  {
+   "word": "rich",
+   "zh": "富有的;丰富的;肥沃的",
+   "misspell": [
+    "rish"
+   ]
+  },
+  {
+   "word": "ride",
+   "zh": "骑;乘;驾驶；乘坐;骑乘",
+   "misspell": [
+    "ridde"
+   ]
+  },
+  {
+   "word": "right",
+   "zh": "正确的;右边的;恰当的;健康的；权利;右边;正确；向右;正确地;立即",
+   "misspell": []
+  },
+  {
+   "word": "rigid",
+   "zh": "僵硬的;严格的;死板的",
+   "misspell": [
+    "riggid",
+    "rigod"
+   ]
+  },
+  {
+   "word": "ring",
+   "zh": "戒指;环;铃声;电话；鸣响;打电话;环绕",
+   "misspell": []
+  },
+  {
+   "word": "rise",
+   "zh": "升起;上升;增加;起床；上升;增长;兴起",
+   "misspell": [
+    "risse"
+   ]
+  },
+  {
+   "word": "risk",
+   "zh": "风险;危险；冒险;使遭受危险",
+   "misspell": [
+    "rick"
+   ]
+  },
+  {
+   "word": "rival",
+   "zh": "竞争对手;敌手；竞争的；与…竞争;匹敌",
+   "misspell": [
+    "rivval",
+    "rivel"
+   ]
+  },
+  {
+   "word": "river",
+   "zh": "河;江;河流",
+   "misspell": [
+    "rivver",
+    "rivar"
+   ]
+  },
+  {
+   "word": "road",
+   "zh": "路;道路;途径",
+   "misspell": []
+  },
+  {
+   "word": "roast",
+   "zh": "烤;烘;焙；烤肉；烤过的",
+   "misspell": [
+    "roact",
+    "roest"
+   ]
+  },
+  {
+   "word": "robot",
+   "zh": "机器人",
+   "misspell": [
+    "robbot",
+    "robut"
+   ]
+  },
+  {
+   "word": "rock",
+   "zh": "岩石;石头;摇滚乐；摇摆;摇动",
+   "misspell": [
+    "rosk"
+   ]
+  },
+  {
+   "word": "role",
+   "zh": "角色;作用;职能",
+   "misspell": [
+    "rolle"
+   ]
+  },
+  {
+   "word": "roll",
+   "zh": "滚动;卷;翻滚；卷;名单;滚动",
+   "misspell": [
+    "rol"
+   ]
+  },
+  {
+   "word": "roof",
+   "zh": "屋顶;顶部",
+   "misspell": []
+  },
+  {
+   "word": "room",
+   "zh": "房间;空间;余地",
+   "misspell": []
+  },
+  {
+   "word": "root",
+   "zh": "根;根源;根本；扎根;生根",
+   "misspell": []
+  },
+  {
+   "word": "rope",
+   "zh": "绳;绳索",
+   "misspell": [
+    "roppe"
+   ]
+  },
+  {
+   "word": "rose",
+   "zh": "玫瑰;蔷薇;玫瑰花；rise 的过去式",
+   "misspell": [
+    "rosse",
+    "roce"
+   ]
+  },
+  {
+   "word": "rough",
+   "zh": "粗糙的;粗鲁的;粗略的;艰难的",
+   "misspell": [
+    "roegh"
+   ]
+  },
+  {
+   "word": "round",
+   "zh": "圆的;球形的;整数的；一轮;一回合;圆；围绕;在…周围",
+   "misspell": [
+    "roend"
+   ]
+  },
+  {
+   "word": "route",
+   "zh": "路线;路途;途径",
+   "misspell": [
+    "routte",
+    "roete"
+   ]
+  },
+  {
+   "word": "royal",
+   "zh": "王室的;皇家的;盛大的",
+   "misspell": [
+    "royyal",
+    "royel"
+   ]
+  },
+  {
+   "word": "rude",
+   "zh": "粗鲁的;无礼的;简陋的",
+   "misspell": [
+    "rudde"
+   ]
+  },
+  {
+   "word": "ruin",
+   "zh": "毁灭;毁坏;使破产；废墟;毁灭",
+   "misspell": []
+  },
+  {
+   "word": "rule",
+   "zh": "规则;规定;统治;尺子；统治;支配;裁决",
+   "misspell": [
+    "rulle"
+   ]
+  },
+  {
+   "word": "ruler",
+   "zh": "统治者;尺子",
+   "misspell": [
+    "ruller",
+    "rular"
+   ]
+  },
+  {
+   "word": "rural",
+   "zh": "农村的;乡村的;田园的",
+   "misspell": [
+    "rurral",
+    "rurel"
+   ]
+  },
+  {
+   "word": "rush",
+   "zh": "冲;奔;匆忙;催促；匆忙;冲刺;热潮",
+   "misspell": [
+    "ruch"
+   ]
+  },
+  {
+   "word": "safe",
+   "zh": "安全的;平安的;稳妥的；保险箱",
+   "misspell": [
+    "saffe",
+    "cafe"
+   ]
+  },
+  {
+   "word": "sail",
+   "zh": "帆;航行；航行;启航;驾船",
+   "misspell": [
+    "cail"
+   ]
+  },
+  {
+   "word": "salad",
+   "zh": "色拉;沙拉",
+   "misspell": [
+    "sallad",
+    "calad"
+   ]
+  },
+  {
+   "word": "sale",
+   "zh": "出售;销售;大减价",
+   "misspell": [
+    "salle",
+    "cale"
+   ]
+  },
+  {
+   "word": "salt",
+   "zh": "盐;食盐；加盐;腌",
+   "misspell": [
+    "calt"
+   ]
+  },
+  {
+   "word": "salty",
+   "zh": "咸的;含盐的;海水的",
+   "misspell": [
+    "calty"
+   ]
+  },
+  {
+   "word": "same",
+   "zh": "相同的;同样的；同样的人或事物",
+   "misspell": [
+    "samme",
+    "came"
+   ]
+  },
+  {
+   "word": "sand",
+   "zh": "沙;沙子;沙滩",
+   "misspell": [
+    "cand"
+   ]
+  },
+  {
+   "word": "save",
+   "zh": "拯救;节省;储蓄;保存",
+   "misspell": [
+    "savve"
+   ]
+  },
+  {
+   "word": "scale",
+   "zh": "规模;刻度;天平;鳞片;音阶；攀登;按比例缩放",
+   "misspell": [
+    "sccale",
+    "ssale"
+   ]
+  },
+  {
+   "word": "scan",
+   "zh": "扫描;细看;浏览；扫描",
+   "misspell": [
+    "sccan",
+    "ssan"
+   ]
+  },
+  {
+   "word": "scene",
+   "zh": "场景;场面;现场;景色;一幕",
+   "misspell": [
+    "sccene",
+    "ccene"
+   ]
+  },
+  {
+   "word": "scent",
+   "zh": "气味;香味;线索;嗅觉",
+   "misspell": [
+    "sccent",
+    "ssent"
+   ]
+  },
+  {
+   "word": "scope",
+   "zh": "范围;领域;余地;眼界",
+   "misspell": [
+    "scoppe",
+    "ssope"
+   ]
+  },
+  {
+   "word": "score",
+   "zh": "分数;得分;乐谱;二十；得分;评分;获得",
+   "misspell": [
+    "sccore",
+    "ssore"
+   ]
+  },
+  {
+   "word": "seat",
+   "zh": "座位;席位；使就座;容纳",
+   "misspell": [
+    "ceat"
+   ]
+  },
+  {
+   "word": "seed",
+   "zh": "种子;籽;起源",
+   "misspell": [
+    "ceed"
+   ]
+  },
+  {
+   "word": "seek",
+   "zh": "寻找;寻求;试图",
+   "misspell": [
+    "ceek"
+   ]
+  },
+  {
+   "word": "seem",
+   "zh": "似乎;好像",
+   "misspell": [
+    "ceem"
+   ]
+  },
+  {
+   "word": "seize",
+   "zh": "抓住;夺取;逮捕;把握",
+   "misspell": [
+    "seizze",
+    "ceize"
+   ]
+  },
+  {
+   "word": "sell",
+   "zh": "卖;出售;推销",
+   "misspell": [
+    "sel"
+   ]
+  },
+  {
+   "word": "send",
+   "zh": "发送;寄;派遣",
+   "misspell": [
+    "cend"
+   ]
+  },
+  {
+   "word": "sense",
+   "zh": "感觉;意义;理智;感官；感觉到;意识到",
+   "misspell": [
+    "sensse",
+    "sence"
+   ]
+  },
+  {
+   "word": "serve",
+   "zh": "服务;招待;供应;任职;发球",
+   "misspell": [
+    "servve",
+    "cerve"
+   ]
+  },
+  {
+   "word": "seven",
+   "zh": "七;七个",
+   "misspell": [
+    "sevven",
+    "ceven"
+   ]
+  },
+  {
+   "word": "shade",
+   "zh": "阴影;阴凉处;色调;遮阳物",
+   "misspell": [
+    "shhade",
+    "chade"
+   ]
+  },
+  {
+   "word": "shake",
+   "zh": "摇动;震动;发抖;握手；摇动;震动;奶昔",
+   "misspell": [
+    "shakke",
+    "chake"
+   ]
+  },
+  {
+   "word": "shall",
+   "zh": "将要;会;应该;可以",
+   "misspell": [
+    "shhall",
+    "chall"
+   ]
+  },
+  {
+   "word": "shame",
+   "zh": "羞耻;羞愧;遗憾",
+   "misspell": [
+    "shhame",
+    "chame"
+   ]
+  },
+  {
+   "word": "shape",
+   "zh": "形状;外形;状态；塑造;成形;影响",
+   "misspell": [
+    "shhape",
+    "chape"
+   ]
+  },
+  {
+   "word": "share",
+   "zh": "分享;共享;分担;分配；份额;股份;分享",
+   "misspell": [
+    "sharre",
+    "chare"
+   ]
+  },
+  {
+   "word": "sharp",
+   "zh": "锋利的;尖锐的;敏锐的;急剧的;刺耳的",
+   "misspell": [
+    "shharp",
+    "charp"
+   ]
+  },
+  {
+   "word": "sheep",
+   "zh": "羊;绵羊",
+   "misspell": [
+    "shheep",
+    "cheep"
+   ]
+  },
+  {
+   "word": "sheet",
+   "zh": "床单;一张(纸);薄片;表格",
+   "misspell": [
+    "shheet",
+    "cheet"
+   ]
+  },
+  {
+   "word": "shelf",
+   "zh": "架子;搁板;大陆架",
+   "misspell": [
+    "shhelf",
+    "chelf"
+   ]
+  },
+  {
+   "word": "shell",
+   "zh": "壳;贝壳;外壳;炮弹",
+   "misspell": [
+    "shhell",
+    "chell"
+   ]
+  },
+  {
+   "word": "shift",
+   "zh": "转移;移动;改变;换班；转变;轮班;换挡",
+   "misspell": [
+    "shhift",
+    "chift"
+   ]
+  },
+  {
+   "word": "shine",
+   "zh": "发光;照耀;出色；光泽;擦亮",
+   "misspell": [
+    "shinne",
+    "chine"
+   ]
+  },
+  {
+   "word": "shirt",
+   "zh": "衬衫;衬衣",
+   "misspell": [
+    "shhirt",
+    "chirt"
+   ]
+  },
+  {
+   "word": "shock",
+   "zh": "震惊;打击;休克;电击；使震惊;使震动",
+   "misspell": [
+    "shhock",
+    "chock"
+   ]
+  },
+  {
+   "word": "shoot",
+   "zh": "射击;发射;射门;拍摄;发芽；嫩芽;射击",
+   "misspell": [
+    "shhoot",
+    "choot"
+   ]
+  },
+  {
+   "word": "shop",
+   "zh": "商店;店铺;车间；购物",
+   "misspell": [
+    "shhop",
+    "chop"
+   ]
+  },
+  {
+   "word": "shore",
+   "zh": "岸;海岸;滨",
+   "misspell": [
+    "shorre",
+    "chore"
+   ]
+  },
+  {
+   "word": "short",
+   "zh": "短的;矮的;短缺的;简短的",
+   "misspell": [
+    "shhort",
+    "chort"
+   ]
+  },
+  {
+   "word": "shout",
+   "zh": "呼喊;叫喊;大声说；呼喊;叫喊",
+   "misspell": [
+    "shhout",
+    "chout"
+   ]
+  },
+  {
+   "word": "show",
+   "zh": "显示;表明;展示;表演；表演;展览;节目",
+   "misspell": [
+    "shhow",
+    "chow"
+   ]
+  },
+  {
+   "word": "shut",
+   "zh": "关闭;合上;停止",
+   "misspell": [
+    "shhut",
+    "chut"
+   ]
+  },
+  {
+   "word": "sick",
+   "zh": "生病的;恶心的;厌倦的",
+   "misspell": [
+    "sisk"
+   ]
+  },
+  {
+   "word": "side",
+   "zh": "边;侧面;方面;一方",
+   "misspell": [
+    "sidde",
+    "cide"
+   ]
+  },
+  {
+   "word": "sight",
+   "zh": "视力;景象;视野;名胜;看见",
+   "misspell": [
+    "cight"
+   ]
+  },
+  {
+   "word": "sign",
+   "zh": "标志;招牌;符号;手势；签名;示意;签署",
+   "misspell": [
+    "cign"
+   ]
+  },
+  {
+   "word": "silk",
+   "zh": "丝绸;丝;丝织物",
+   "misspell": [
+    "cilk"
+   ]
+  },
+  {
+   "word": "silly",
+   "zh": "愚蠢的;傻的;可笑的",
+   "misspell": [
+    "sily",
+    "cilly"
+   ]
+  },
+  {
+   "word": "since",
+   "zh": "自从;从…以来；自从;因为;既然；此后;后来",
+   "misspell": [
+    "sincce",
+    "sinse"
+   ]
+  },
+  {
+   "word": "sing",
+   "zh": "唱;唱歌;鸣叫",
+   "misspell": [
+    "cing"
+   ]
+  },
+  {
+   "word": "sink",
+   "zh": "下沉;沉没;下降；水槽;洗涤槽",
+   "misspell": [
+    "cink"
+   ]
+  },
+  {
+   "word": "site",
+   "zh": "地点;位置;网站;现场",
+   "misspell": [
+    "sitte",
+    "cite"
+   ]
+  },
+  {
+   "word": "sixty",
+   "zh": "六十",
+   "misspell": [
+    "cixty"
+   ]
+  },
+  {
+   "word": "size",
+   "zh": "尺寸;大小;规模;号码",
+   "misspell": [
+    "sizze",
+    "cize"
+   ]
+  },
+  {
+   "word": "skill",
+   "zh": "技能;技巧;本领",
+   "misspell": [
+    "skil",
+    "ckill"
+   ]
+  },
+  {
+   "word": "skin",
+   "zh": "皮肤;皮;外皮",
+   "misspell": [
+    "skkin",
+    "ckin"
+   ]
+  },
+  {
+   "word": "slave",
+   "zh": "奴隶;受控制的人",
+   "misspell": [
+    "sllave",
+    "clave"
+   ]
+  },
+  {
+   "word": "sleep",
+   "zh": "睡觉;入睡；睡眠;睡觉",
+   "misspell": [
+    "slleep",
+    "cleep"
+   ]
+  },
+  {
+   "word": "slice",
+   "zh": "薄片;切片;部分；切成薄片;切开",
+   "misspell": [
+    "slicce",
+    "clice"
+   ]
+  },
+  {
+   "word": "slide",
+   "zh": "滑动;滑行;下滑；幻灯片;滑梯;滑动",
+   "misspell": [
+    "slidde",
+    "clide"
+   ]
+  },
+  {
+   "word": "slow",
+   "zh": "慢的;缓慢的;迟钝的；缓慢地；放慢",
+   "misspell": [
+    "sllow",
+    "clow"
+   ]
+  },
+  {
+   "word": "smart",
+   "zh": "聪明的;智能的;时髦的;机敏的",
+   "misspell": [
+    "smmart",
+    "cmart"
+   ]
+  },
+  {
+   "word": "smell",
+   "zh": "闻;嗅;有…气味；气味;嗅觉",
+   "misspell": [
+    "smel",
+    "cmell"
+   ]
+  },
+  {
+   "word": "smile",
+   "zh": "微笑;露出笑容；微笑;笑容",
+   "misspell": [
+    "smmile",
+    "cmile"
+   ]
+  },
+  {
+   "word": "smoke",
+   "zh": "烟;烟雾;吸烟；冒烟;吸烟;熏制",
+   "misspell": [
+    "smmoke",
+    "cmoke"
+   ]
+  },
+  {
+   "word": "snake",
+   "zh": "蛇",
+   "misspell": [
+    "snnake",
+    "cnake"
+   ]
+  },
+  {
+   "word": "snow",
+   "zh": "雪;下雪；下雪",
+   "misspell": [
+    "snnow",
+    "cnow"
+   ]
+  },
+  {
+   "word": "soap",
+   "zh": "肥皂",
+   "misspell": [
+    "coap"
+   ]
+  },
+  {
+   "word": "soft",
+   "zh": "软的;柔软的;温柔的;轻的",
+   "misspell": [
+    "coft"
+   ]
+  },
+  {
+   "word": "soil",
+   "zh": "土壤;泥土;国土；弄脏",
+   "misspell": [
+    "coil"
+   ]
+  },
+  {
+   "word": "solar",
+   "zh": "太阳的;太阳能的",
+   "misspell": [
+    "sollar",
+    "colar"
+   ]
+  },
+  {
+   "word": "solid",
+   "zh": "固体的;实心的;坚固的;可靠的；固体",
+   "misspell": [
+    "sollid",
+    "colid"
+   ]
+  },
+  {
+   "word": "solve",
+   "zh": "解决;解答;求解",
+   "misspell": [
+    "solvve",
+    "colve"
+   ]
+  },
+  {
+   "word": "some",
+   "zh": "一些;若干;某个；一些;某些",
+   "misspell": [
+    "somme"
+   ]
+  },
+  {
+   "word": "song",
+   "zh": "歌曲;歌;歌唱",
+   "misspell": [
+    "cong"
+   ]
+  },
+  {
+   "word": "soon",
+   "zh": "很快;不久;马上",
+   "misspell": [
+    "coon"
+   ]
+  },
+  {
+   "word": "sorry",
+   "zh": "抱歉的;遗憾的;难过的",
+   "misspell": [
+    "sory",
+    "corry"
+   ]
+  },
+  {
+   "word": "sort",
+   "zh": "种类;类别;排序；分类;整理",
+   "misspell": [
+    "cort"
+   ]
+  },
+  {
+   "word": "soul",
+   "zh": "灵魂;心灵;精神",
+   "misspell": [
+    "coul"
+   ]
+  },
+  {
+   "word": "sound",
+   "zh": "声音;响声；听起来;发声；合理的;健全的;完好的",
+   "misspell": [
+    "cound",
+    "soand"
+   ]
+  },
+  {
+   "word": "sour",
+   "zh": "酸的;酸味的;发酵的",
+   "misspell": [
+    "cour"
+   ]
+  },
+  {
+   "word": "south",
+   "zh": "南方;南部；南方的；向南方",
+   "misspell": [
+    "couth",
+    "soeth"
+   ]
+  },
+  {
+   "word": "space",
+   "zh": "空间;太空;空地;空白;间隔",
+   "misspell": [
+    "spacce",
+    "cpace"
+   ]
+  },
+  {
+   "word": "spare",
+   "zh": "空闲的;备用的;多余的；节省;抽出(时间);饶恕",
+   "misspell": [
+    "sppare",
+    "cpare"
+   ]
+  },
+  {
+   "word": "speak",
+   "zh": "说话;讲话;发言;会说(语言)",
+   "misspell": [
+    "sppeak",
+    "cpeak"
+   ]
+  },
+  {
+   "word": "speed",
+   "zh": "速度;快速;速率；加速;疾行;超速",
+   "misspell": [
+    "sppeed",
+    "cpeed"
+   ]
+  },
+  {
+   "word": "spell",
+   "zh": "拼写;拼出;意味着;招致；咒语;一段时间",
+   "misspell": [
+    "sppell",
+    "cpell"
+   ]
+  },
+  {
+   "word": "spend",
+   "zh": "花费;度过;消耗",
+   "misspell": [
+    "sppend",
+    "cpend"
+   ]
+  },
+  {
+   "word": "spite",
+   "zh": "恶意;怨恨",
+   "misspell": [
+    "sppite",
+    "cpite"
+   ]
+  },
+  {
+   "word": "split",
+   "zh": "分裂;分开;劈开;分摊；分裂;分歧;份额",
+   "misspell": [
+    "spllit",
+    "cplit"
+   ]
+  },
+  {
+   "word": "spoil",
+   "zh": "破坏;宠坏;变质;溺爱",
+   "misspell": [
+    "sppoil",
+    "cpoil"
+   ]
+  },
+  {
+   "word": "sport",
+   "zh": "运动;体育;体育活动",
+   "misspell": [
+    "spport",
+    "cport"
+   ]
+  },
+  {
+   "word": "spot",
+   "zh": "地点;斑点;污点;职位；发现;认出;弄脏",
+   "misspell": [
+    "sppot",
+    "cpot"
+   ]
+  },
+  {
+   "word": "staff",
+   "zh": "全体职员;工作人员;棍棒;五线谱",
+   "misspell": [
+    "sttaff",
+    "ctaff"
+   ]
+  },
+  {
+   "word": "stage",
+   "zh": "舞台;阶段;时期;讲台；上演;举办;组织",
+   "misspell": [
+    "stagge",
+    "ctage"
+   ]
+  },
+  {
+   "word": "stain",
+   "zh": "污渍;污点;染色剂；弄脏;染色",
+   "misspell": [
+    "sttain",
+    "ctain"
+   ]
+  },
+  {
+   "word": "stair",
+   "zh": "楼梯;阶梯",
+   "misspell": [
+    "sttair",
+    "ctair"
+   ]
+  },
+  {
+   "word": "stamp",
+   "zh": "邮票;印章;印记；盖章;跺脚;贴邮票",
+   "misspell": [
+    "sttamp",
+    "ctamp"
+   ]
+  },
+  {
+   "word": "stand",
+   "zh": "站立;忍受;位于;保持;主张；立场;摊位;看台",
+   "misspell": [
+    "sttand",
+    "ctand"
+   ]
+  },
+  {
+   "word": "star",
+   "zh": "星星;恒星;明星;星级；主演;标星",
+   "misspell": [
+    "sttar",
+    "ctar"
+   ]
+  },
+  {
+   "word": "stare",
+   "zh": "凝视;盯着看；凝视",
+   "misspell": [
+    "sttare",
+    "ctare"
+   ]
+  },
+  {
+   "word": "start",
+   "zh": "开始;出发;启动;开办；开始;起点;开端",
+   "misspell": [
+    "sttart",
+    "ctart"
+   ]
+  },
+  {
+   "word": "state",
+   "zh": "状态;国家;州;政府；陈述;声明;说明",
+   "misspell": [
+    "sttate",
+    "ctate"
+   ]
+  },
+  {
+   "word": "stay",
+   "zh": "停留;保持;暂住；停留;逗留",
+   "misspell": [
+    "sttay",
+    "ctay"
+   ]
+  },
+  {
+   "word": "steal",
+   "zh": "偷;窃取;偷偷地移动",
+   "misspell": [
+    "stteal",
+    "cteal"
+   ]
+  },
+  {
+   "word": "steam",
+   "zh": "蒸汽;水汽；蒸;冒热气",
+   "misspell": [
+    "stteam",
+    "cteam"
+   ]
+  },
+  {
+   "word": "steel",
+   "zh": "钢;钢铁",
+   "misspell": [
+    "stteel",
+    "cteel"
+   ]
+  },
+  {
+   "word": "steep",
+   "zh": "陡峭的;急剧的;过高的",
+   "misspell": [
+    "stteep",
+    "cteep"
+   ]
+  },
+  {
+   "word": "step",
+   "zh": "步骤;脚步;台阶;措施；踩;迈步;走",
+   "misspell": [
+    "sttep",
+    "ctep"
+   ]
+  },
+  {
+   "word": "stick",
+   "zh": "棍;棒;枝条；粘贴;刺;卡住;坚持",
+   "misspell": [
+    "sttick",
+    "stisk"
+   ]
+  },
+  {
+   "word": "stiff",
+   "zh": "僵硬的;生硬的;费劲的",
+   "misspell": [
+    "stif",
+    "ctiff"
+   ]
+  },
+  {
+   "word": "still",
+   "zh": "仍然;还;依旧;更加；静止的;平静的",
+   "misspell": [
+    "stil",
+    "ctill"
+   ]
+  },
+  {
+   "word": "stock",
+   "zh": "股票;库存;存货;牲畜；储备;存货",
+   "misspell": [
+    "sttock",
+    "stosk"
+   ]
+  },
+  {
+   "word": "stone",
+   "zh": "石头;石块;宝石;果核",
+   "misspell": [
+    "stonne",
+    "ctone"
+   ]
+  },
+  {
+   "word": "stop",
+   "zh": "停止;阻止;停下;结束；停止;车站;逗留",
+   "misspell": [
+    "sttop",
+    "ctop"
+   ]
+  },
+  {
+   "word": "store",
+   "zh": "商店;店铺;储存;仓库；储存;存储;储备",
+   "misspell": [
+    "storre",
+    "ctore"
+   ]
+  },
+  {
+   "word": "storm",
+   "zh": "暴风雨;风暴;爆发；猛攻;怒吼;暴怒",
+   "misspell": [
+    "sttorm",
+    "ctorm"
+   ]
+  },
+  {
+   "word": "story",
+   "zh": "故事;小说;报道;楼层",
+   "misspell": [
+    "sttory",
+    "ctory"
+   ]
+  },
+  {
+   "word": "stove",
+   "zh": "炉子;火炉;灶",
+   "misspell": [
+    "stovve",
+    "ctove"
+   ]
+  },
+  {
+   "word": "straw",
+   "zh": "稻草;麦秆;吸管",
+   "misspell": [
+    "strraw",
+    "ctraw"
+   ]
+  },
+  {
+   "word": "stress",
+   "zh": "压力;紧张;强调;重音；强调;使紧张;重读",
+   "misspell": [
+    "strress",
+    "ctress"
+   ]
+  },
+  {
+   "word": "strike",
+   "zh": "打击;罢工;袭击;打动;敲；罢工;打击;袭击",
+   "misspell": [
+    "strikke",
+    "ctrike"
+   ]
+  },
+  {
+   "word": "strip",
+   "zh": "剥去;脱去;剥夺；条;带;长条",
+   "misspell": [
+    "strrip",
+    "ctrip"
+   ]
+  },
+  {
+   "word": "stroke",
+   "zh": "中风;笔画;一击;抚摸;泳姿；抚摸;轻触",
+   "misspell": [
+    "strokke",
+    "ctroke"
+   ]
+  },
+  {
+   "word": "strong",
+   "zh": "强壮的;坚固的;强烈的;擅长的",
+   "misspell": [
+    "strrong",
+    "ctrong"
+   ]
+  },
+  {
+   "word": "study",
+   "zh": "学习;研究;细察；学习;研究;书房",
+   "misspell": [
+    "sttudy",
+    "ctudy"
+   ]
+  },
+  {
+   "word": "stuff",
+   "zh": "东西;物品;材料;填充物；填塞;装满",
+   "misspell": [
+    "sttuff",
+    "ctuff"
+   ]
+  },
+  {
+   "word": "style",
+   "zh": "风格;样式;方式;时尚",
+   "misspell": [
+    "stylle",
+    "ctyle"
+   ]
+  },
+  {
+   "word": "such",
+   "zh": "这样的;如此的；这样的人或事物",
+   "misspell": [
+    "cuch"
+   ]
+  },
+  {
+   "word": "sugar",
+   "zh": "糖;食糖",
+   "misspell": [
+    "suggar",
+    "cugar"
+   ]
+  },
+  {
+   "word": "suit",
+   "zh": "套装;西装;诉讼;花色；适合;合身;相配",
+   "misspell": [
+    "cuit"
+   ]
+  },
+  {
+   "word": "sunny",
+   "zh": "阳光充足的;晴朗的;快活的",
+   "misspell": [
+    "suny",
+    "cunny"
+   ]
+  },
+  {
+   "word": "super",
+   "zh": "极好的;超级的;特级的",
+   "misspell": [
+    "supper",
+    "cuper"
+   ]
+  },
+  {
+   "word": "sure",
+   "zh": "确信的;肯定的;可靠的；当然;确实",
+   "misspell": [
+    "surre"
+   ]
+  },
+  {
+   "word": "sweep",
+   "zh": "扫;清扫;掠过;席卷",
+   "misspell": [
+    "swweep",
+    "cweep"
+   ]
+  },
+  {
+   "word": "sweet",
+   "zh": "甜的;芳香的;可爱的;悦耳的；糖果;甜点",
+   "misspell": [
+    "swweet",
+    "cweet"
+   ]
+  },
+  {
+   "word": "swing",
+   "zh": "摇摆;摆动;旋转;荡秋千；摆动;秋千;转变",
+   "misspell": [
+    "swwing",
+    "cwing"
+   ]
+  },
+  {
+   "word": "sword",
+   "zh": "剑;刀",
+   "misspell": [
+    "swword",
+    "cword"
+   ]
+  },
+  {
+   "word": "table",
+   "zh": "桌子;表格;一览表",
+   "misspell": [
+    "tablle",
+    "tible"
+   ]
+  },
+  {
+   "word": "tail",
+   "zh": "尾巴;尾部;末端",
+   "misspell": []
+  },
+  {
+   "word": "take",
+   "zh": "拿;带;花费;采取;乘坐;接受",
+   "misspell": [
+    "takke"
+   ]
+  },
+  {
+   "word": "tale",
+   "zh": "故事;传说;叙述",
+   "misspell": [
+    "talle"
+   ]
+  },
+  {
+   "word": "talk",
+   "zh": "说话;交谈;讨论；谈话;演讲;会谈",
+   "misspell": []
+  },
+  {
+   "word": "tall",
+   "zh": "高的;高大的",
+   "misspell": [
+    "tal"
+   ]
+  },
+  {
+   "word": "tape",
+   "zh": "胶带;磁带;卷尺",
+   "misspell": [
+    "tappe"
+   ]
+  },
+  {
+   "word": "task",
+   "zh": "任务;工作;作业",
+   "misspell": [
+    "tack"
+   ]
+  },
+  {
+   "word": "taste",
+   "zh": "味道;品味;爱好;品尝；品尝;尝起来;体验",
+   "misspell": [
+    "tastte",
+    "tacte"
+   ]
+  },
+  {
+   "word": "teach",
+   "zh": "教;教导;讲授;教训",
+   "misspell": [
+    "teash",
+    "teech"
+   ]
+  },
+  {
+   "word": "team",
+   "zh": "队;组;团队",
+   "misspell": []
+  },
+  {
+   "word": "tear",
+   "zh": "眼泪;泪珠；撕;撕裂;扯破",
+   "misspell": []
+  },
+  {
+   "word": "teeth",
+   "zh": "tooth 的复数(牙齿)",
+   "misspell": [
+    "teath"
+   ]
+  },
+  {
+   "word": "tell",
+   "zh": "告诉;讲述;辨别;吩咐",
+   "misspell": [
+    "tel"
+   ]
+  },
+  {
+   "word": "tend",
+   "zh": "倾向;趋向;照料",
+   "misspell": []
+  },
+  {
+   "word": "term",
+   "zh": "学期;术语;期限;条款",
+   "misspell": []
+  },
+  {
+   "word": "test",
+   "zh": "测试;试验;测验；测试;检验",
+   "misspell": [
+    "tect"
+   ]
+  },
+  {
+   "word": "text",
+   "zh": "文本;正文;短信",
+   "misspell": []
+  },
+  {
+   "word": "than",
+   "zh": "比;比起",
+   "misspell": [
+    "thhan"
+   ]
+  },
+  {
+   "word": "thank",
+   "zh": "感谢;谢谢",
+   "misspell": [
+    "thhank",
+    "thenk"
+   ]
+  },
+  {
+   "word": "that",
+   "zh": "那;那个；引导从句",
+   "misspell": [
+    "thhat"
+   ]
+  },
+  {
+   "word": "them",
+   "zh": "他们;她们;它们",
+   "misspell": [
+    "thhem"
+   ]
+  },
+  {
+   "word": "theme",
+   "zh": "主题;题目;主旋律",
+   "misspell": [
+    "themme",
+    "thema"
+   ]
+  },
+  {
+   "word": "then",
+   "zh": "然后;那时;那么",
+   "misspell": [
+    "thhen"
+   ]
+  },
+  {
+   "word": "there",
+   "zh": "在那里;往那里;存在",
+   "misspell": [
+    "thhere",
+    "thera"
+   ]
+  },
+  {
+   "word": "these",
+   "zh": "这些；这些的",
+   "misspell": [
+    "thhese",
+    "thece"
+   ]
+  },
+  {
+   "word": "they",
+   "zh": "他们;她们;它们",
+   "misspell": [
+    "thhey"
+   ]
+  },
+  {
+   "word": "thick",
+   "zh": "厚的;粗的;浓的;密集的",
+   "misspell": [
+    "thhick",
+    "thisk"
+   ]
+  },
+  {
+   "word": "thief",
+   "zh": "小偷;贼",
+   "misspell": [
+    "thhief",
+    "thiaf"
+   ]
+  },
+  {
+   "word": "thin",
+   "zh": "薄的;瘦的;稀疏的",
+   "misspell": [
+    "thhin"
+   ]
+  },
+  {
+   "word": "thing",
+   "zh": "东西;事情;事物;局面",
+   "misspell": [
+    "thhing",
+    "theng"
+   ]
+  },
+  {
+   "word": "think",
+   "zh": "想;思考;认为;考虑",
+   "misspell": [
+    "thhink",
+    "thenk"
+   ]
+  },
+  {
+   "word": "third",
+   "zh": "第三；三分之一",
+   "misspell": [
+    "thhird",
+    "therd"
+   ]
+  },
+  {
+   "word": "this",
+   "zh": "这;这个；这;本",
+   "misspell": [
+    "thhis",
+    "thic"
+   ]
+  },
+  {
+   "word": "those",
+   "zh": "那些；那些的",
+   "misspell": [
+    "thhose",
+    "thoce"
+   ]
+  },
+  {
+   "word": "three",
+   "zh": "三;三个",
+   "misspell": [
+    "thrree",
+    "thrae"
+   ]
+  },
+  {
+   "word": "throw",
+   "zh": "扔;投;抛;掷；投掷;抛",
+   "misspell": [
+    "thrrow",
+    "thruw"
+   ]
+  },
+  {
+   "word": "thumb",
+   "zh": "拇指",
+   "misspell": [
+    "thhumb",
+    "thamb"
+   ]
+  },
+  {
+   "word": "thus",
+   "zh": "因此;这样;如此",
+   "misspell": [
+    "thhus",
+    "thuc"
+   ]
+  },
+  {
+   "word": "tide",
+   "zh": "潮汐;潮流;趋势",
+   "misspell": [
+    "tidde"
+   ]
+  },
+  {
+   "word": "tiger",
+   "zh": "老虎",
+   "misspell": [
+    "tigger",
+    "tigir"
+   ]
+  },
+  {
+   "word": "tight",
+   "zh": "紧的;牢固的;紧身的;严密的",
+   "misspell": []
+  },
+  {
+   "word": "till",
+   "zh": "直到;到…为止；直到…时",
+   "misspell": [
+    "til"
+   ]
+  },
+  {
+   "word": "time",
+   "zh": "时间;时刻;次数;时代；计时;安排时间",
+   "misspell": [
+    "timme"
+   ]
+  },
+  {
+   "word": "tiny",
+   "zh": "极小的;微小的",
+   "misspell": []
+  },
+  {
+   "word": "tire",
+   "zh": "使疲劳;厌倦；轮胎",
+   "misspell": [
+    "tirre"
+   ]
+  },
+  {
+   "word": "tired",
+   "zh": "疲倦的;疲劳的;厌倦的",
+   "misspell": [
+    "tirred",
+    "tirad"
+   ]
+  },
+  {
+   "word": "title",
+   "zh": "标题;题目;称号;头衔;所有权",
+   "misspell": [
+    "titlle",
+    "titli"
+   ]
+  },
+  {
+   "word": "today",
+   "zh": "今天;现在;当今；今天;当今",
+   "misspell": [
+    "todday",
+    "todey"
+   ]
+  },
+  {
+   "word": "tone",
+   "zh": "语气;音调;色调;风格",
+   "misspell": [
+    "tonne"
+   ]
+  },
+  {
+   "word": "tool",
+   "zh": "工具;用具;手段",
+   "misspell": []
+  },
+  {
+   "word": "tooth",
+   "zh": "牙齿;齿",
+   "misspell": [
+    "touth"
+   ]
+  },
+  {
+   "word": "topic",
+   "zh": "话题;主题;题目",
+   "misspell": [
+    "toppic",
+    "topis"
+   ]
+  },
+  {
+   "word": "total",
+   "zh": "总的;全部的;完全的；总数;合计；总计;合计",
+   "misspell": [
+    "tottal",
+    "totel"
+   ]
+  },
+  {
+   "word": "touch",
+   "zh": "触摸;接触;感动;涉及；触摸;接触;联系",
+   "misspell": [
+    "toush",
+    "toech"
+   ]
+  },
+  {
+   "word": "tough",
+   "zh": "坚韧的;坚强的;艰难的;强硬的",
+   "misspell": [
+    "toagh"
+   ]
+  },
+  {
+   "word": "tour",
+   "zh": "旅行;旅游;巡回；旅游;巡回演出",
+   "misspell": []
+  },
+  {
+   "word": "tower",
+   "zh": "塔;高楼;塔楼",
+   "misspell": [
+    "towwer",
+    "towir"
+   ]
+  },
+  {
+   "word": "town",
+   "zh": "城镇;市镇;市中心",
+   "misspell": []
+  },
+  {
+   "word": "trace",
+   "zh": "追踪;追溯;描绘；痕迹;踪迹;微量",
+   "misspell": [
+    "tracce",
+    "trase"
+   ]
+  },
+  {
+   "word": "track",
+   "zh": "轨道;跑道;踪迹;路线;歌曲；追踪;跟踪;留下足迹",
+   "misspell": [
+    "trrack",
+    "trask"
+   ]
+  },
+  {
+   "word": "trade",
+   "zh": "贸易;交易;行业;职业；交易;贸易;交换",
+   "misspell": [
+    "trrade",
+    "tradi"
+   ]
+  },
+  {
+   "word": "trail",
+   "zh": "小径;痕迹;踪迹；拖;追踪;落后",
+   "misspell": [
+    "trrail",
+    "traol"
+   ]
+  },
+  {
+   "word": "train",
+   "zh": "火车;列车;行列；训练;培训;锻炼",
+   "misspell": [
+    "trrain",
+    "traon"
+   ]
+  },
+  {
+   "word": "trap",
+   "zh": "陷阱;圈套;困境；设陷阱;诱捕;困住",
+   "misspell": [
+    "trrap"
+   ]
+  },
+  {
+   "word": "treat",
+   "zh": "对待;处理;治疗;款待;请客；款待;乐事",
+   "misspell": [
+    "trreat",
+    "traat"
+   ]
+  },
+  {
+   "word": "tree",
+   "zh": "树;树木",
+   "misspell": [
+    "trree"
+   ]
+  },
+  {
+   "word": "trend",
+   "zh": "趋势;倾向;潮流",
+   "misspell": [
+    "trrend",
+    "trand"
+   ]
+  },
+  {
+   "word": "trial",
+   "zh": "审判;试验;试用;磨难",
+   "misspell": [
+    "trrial",
+    "traal"
+   ]
+  },
+  {
+   "word": "tribe",
+   "zh": "部落;宗族;群",
+   "misspell": [
+    "tribbe",
+    "tribi"
+   ]
+  },
+  {
+   "word": "trick",
+   "zh": "诡计;花招;戏法;诀窍；欺骗;戏弄",
+   "misspell": [
+    "trrick",
+    "trisk"
+   ]
+  },
+  {
+   "word": "trip",
+   "zh": "旅行;旅程;绊倒；绊倒;轻快地走",
+   "misspell": [
+    "trrip"
+   ]
+  },
+  {
+   "word": "troop",
+   "zh": "军队;部队;一群",
+   "misspell": [
+    "trroop",
+    "troup"
+   ]
+  },
+  {
+   "word": "truck",
+   "zh": "卡车;货车",
+   "misspell": [
+    "trruck",
+    "trusk"
+   ]
+  },
+  {
+   "word": "true",
+   "zh": "真实的;正确的;忠诚的",
+   "misspell": [
+    "trrue"
+   ]
+  },
+  {
+   "word": "truly",
+   "zh": "真正地;真诚地;确实地",
+   "misspell": [
+    "trruly",
+    "trely"
+   ]
+  },
+  {
+   "word": "trust",
+   "zh": "信任;相信;信赖；信任;信赖;托拉斯",
+   "misspell": [
+    "trrust",
+    "truct"
+   ]
+  },
+  {
+   "word": "truth",
+   "zh": "真相;事实;真理;真实性",
+   "misspell": [
+    "trruth",
+    "trath"
+   ]
+  },
+  {
+   "word": "turn",
+   "zh": "转动;翻转;转变;轮流；转弯;轮流;转动",
+   "misspell": []
+  },
+  {
+   "word": "twice",
+   "zh": "两次;两倍",
+   "misspell": [
+    "twicce",
+    "twise"
+   ]
+  },
+  {
+   "word": "type",
+   "zh": "类型;种类;字体；打字;输入",
+   "misspell": [
+    "typpe"
+   ]
+  },
+  {
+   "word": "ugly",
+   "zh": "丑陋的;难看的;恶劣的",
+   "misspell": []
+  },
+  {
+   "word": "uncle",
+   "zh": "叔叔;伯父;舅舅;姑父;姨父",
+   "misspell": [
+    "unclle",
+    "unsle"
+   ]
+  },
+  {
+   "word": "under",
+   "zh": "在…下面;低于;在…情况下；在下面;在水下",
+   "misspell": [
+    "undder",
+    "undir"
+   ]
+  },
+  {
+   "word": "union",
+   "zh": "工会;联盟;联合;联合会",
+   "misspell": [
+    "unnion",
+    "uniun"
+   ]
+  },
+  {
+   "word": "unit",
+   "zh": "单元;单位;部件;一套",
+   "misspell": [
+    "unnit"
+   ]
+  },
+  {
+   "word": "unite",
+   "zh": "联合;团结;统一;结合",
+   "misspell": [
+    "unitte",
+    "unita"
+   ]
+  },
+  {
+   "word": "until",
+   "zh": "直到;到…为止；直到…才",
+   "misspell": [
+    "unttil",
+    "untol"
+   ]
+  },
+  {
+   "word": "upon",
+   "zh": "在…之上;一…就;依靠",
+   "misspell": [
+    "uppon"
+   ]
+  },
+  {
+   "word": "upper",
+   "zh": "上面的;较高的;上层的",
+   "misspell": [
+    "uper",
+    "uppir"
+   ]
+  },
+  {
+   "word": "upset",
+   "zh": "使心烦;打乱;打翻；心烦的;难过的;不适的",
+   "misspell": [
+    "upsset",
+    "upcet"
+   ]
+  },
+  {
+   "word": "urban",
+   "zh": "城市的;都市的",
+   "misspell": [
+    "urbban",
+    "urben"
+   ]
+  },
+  {
+   "word": "used",
+   "zh": "用过的;旧的;习惯于",
+   "misspell": [
+    "ussed",
+    "uced"
+   ]
+  },
+  {
+   "word": "user",
+   "zh": "用户;使用者",
+   "misspell": [
+    "usser",
+    "ucer"
+   ]
+  },
+  {
+   "word": "usual",
+   "zh": "通常的;平常的;惯常的",
+   "misspell": [
+    "ussual",
+    "ucual"
+   ]
+  },
+  {
+   "word": "utter",
+   "zh": "说出;发出(声音)；完全的;彻底的",
+   "misspell": [
+    "uter",
+    "uttar"
+   ]
+  },
+  {
+   "word": "valid",
+   "zh": "有效的;正当的;合法的",
+   "misspell": [
+    "vallid",
+    "valad"
+   ]
+  },
+  {
+   "word": "value",
+   "zh": "价值;价格;重要性;价值观；重视;估价",
+   "misspell": [
+    "vallue",
+    "valae"
+   ]
+  },
+  {
+   "word": "vary",
+   "zh": "变化;改变;不同",
+   "misspell": []
+  },
+  {
+   "word": "vast",
+   "zh": "巨大的;广阔的;大量的",
+   "misspell": [
+    "vact"
+   ]
+  },
+  {
+   "word": "very",
+   "zh": "非常;很;极其；正是;恰好的",
+   "misspell": []
+  },
+  {
+   "word": "video",
+   "zh": "视频;录像;录像带；视频的;录像的",
+   "misspell": [
+    "viddeo",
+    "vidao"
+   ]
+  },
+  {
+   "word": "view",
+   "zh": "视野;观点;景色;看法；查看;看待",
+   "misspell": []
+  },
+  {
+   "word": "virus",
+   "zh": "病毒;计算机病毒",
+   "misspell": [
+    "virrus",
+    "viruc"
+   ]
+  },
+  {
+   "word": "visit",
+   "zh": "参观;访问;拜访;探望；参观;访问;拜访",
+   "misspell": [
+    "vissit",
+    "vicit"
+   ]
+  },
+  {
+   "word": "vital",
+   "zh": "至关重要的;生死攸关的;有活力的",
+   "misspell": [
+    "vittal",
+    "vitel"
+   ]
+  },
+  {
+   "word": "vivid",
+   "zh": "生动的;鲜明的;活泼的",
+   "misspell": [
+    "vivvid",
+    "vivod"
+   ]
+  },
+  {
+   "word": "voice",
+   "zh": "声音;嗓音;意见;语态",
+   "misspell": [
+    "voicce",
+    "voise"
+   ]
+  },
+  {
+   "word": "vote",
+   "zh": "投票;选票;表决；投票;选举",
+   "misspell": [
+    "votte"
+   ]
+  },
+  {
+   "word": "voter",
+   "zh": "投票人;选举人;选民",
+   "misspell": [
+    "votter",
+    "votar"
+   ]
+  },
+  {
+   "word": "wait",
+   "zh": "等待;等候;盼望；等待;等候",
+   "misspell": []
+  },
+  {
+   "word": "wake",
+   "zh": "醒来;唤醒;觉醒",
+   "misspell": [
+    "wakke"
+   ]
+  },
+  {
+   "word": "walk",
+   "zh": "走;步行;散步；步行;散步;人行道",
+   "misspell": []
+  },
+  {
+   "word": "wall",
+   "zh": "墙;墙壁;围墙",
+   "misspell": [
+    "wal"
+   ]
+  },
+  {
+   "word": "want",
+   "zh": "想要;需要;缺少",
+   "misspell": [
+    "went"
+   ]
+  },
+  {
+   "word": "warm",
+   "zh": "温暖的;热情的;暖色的；使暖和;变暖",
+   "misspell": []
+  },
+  {
+   "word": "warn",
+   "zh": "警告;告诫;提醒",
+   "misspell": []
+  },
+  {
+   "word": "wash",
+   "zh": "洗;洗涤;冲洗；洗涤;冲洗",
+   "misspell": [
+    "wach"
+   ]
+  },
+  {
+   "word": "waste",
+   "zh": "浪费;滥用;消耗；浪费;废物;垃圾；废弃的;无用的",
+   "misspell": [
+    "wastte",
+    "wacte"
+   ]
+  },
+  {
+   "word": "watch",
+   "zh": "观看;注视;监视;当心；手表;监视;看守",
+   "misspell": [
+    "watsh"
+   ]
+  },
+  {
+   "word": "water",
+   "zh": "水;雨水;水域；浇水;给…供水",
+   "misspell": [
+    "watter",
+    "watir"
+   ]
+  },
+  {
+   "word": "wave",
+   "zh": "波浪;波;挥手;浪潮；挥手;波动;飘动",
+   "misspell": [
+    "wavve"
+   ]
+  },
+  {
+   "word": "weak",
+   "zh": "弱的;虚弱的;薄弱的;淡的",
+   "misspell": []
+  },
+  {
+   "word": "wear",
+   "zh": "穿;戴;磨损;流露",
+   "misspell": []
+  },
+  {
+   "word": "weave",
+   "zh": "编织;织;编造",
+   "misspell": [
+    "weavve",
+    "weeve"
+   ]
+  },
+  {
+   "word": "week",
+   "zh": "星期;周;一周",
+   "misspell": []
+  },
+  {
+   "word": "weigh",
+   "zh": "称…重量;重达;权衡",
+   "misspell": [
+    "weagh"
+   ]
+  },
+  {
+   "word": "weird",
+   "zh": "奇怪的;怪异的;不可思议的",
+   "misspell": [
+    "weard"
+   ]
+  },
+  {
+   "word": "well",
+   "zh": "好;很好地;充分地；健康的;良好的；嗯;好吧；井",
+   "misspell": [
+    "wel"
+   ]
+  },
+  {
+   "word": "west",
+   "zh": "西方;西部；西方的；向西",
+   "misspell": [
+    "wect"
+   ]
+  },
+  {
+   "word": "what",
+   "zh": "什么;…的东西；什么;多么",
+   "misspell": [
+    "whhat"
+   ]
+  },
+  {
+   "word": "wheel",
+   "zh": "轮子;车轮;方向盘",
+   "misspell": [
+    "whheel",
+    "whael"
+   ]
+  },
+  {
+   "word": "when",
+   "zh": "什么时候;何时；当…时;既然",
+   "misspell": [
+    "whhen"
+   ]
+  },
+  {
+   "word": "where",
+   "zh": "在哪里;到哪里;…的地方；在…的地方",
+   "misspell": [
+    "wherre",
+    "whire"
+   ]
+  },
+  {
+   "word": "which",
+   "zh": "哪一个;哪些；哪一个;哪一些",
+   "misspell": [
+    "whhich",
+    "whish"
+   ]
+  },
+  {
+   "word": "while",
+   "zh": "当…的时候;虽然;而；一段时间",
+   "misspell": [
+    "whille",
+    "whele"
+   ]
+  },
+  {
+   "word": "white",
+   "zh": "白色的;白的;苍白的；白色",
+   "misspell": [
+    "whhite",
+    "whote"
+   ]
+  },
+  {
+   "word": "whole",
+   "zh": "整个的;全部的;完整的；整体;全部",
+   "misspell": [
+    "wholle",
+    "whule"
+   ]
+  },
+  {
+   "word": "whose",
+   "zh": "谁的;…的",
+   "misspell": [
+    "whosse",
+    "whoce"
+   ]
+  },
+  {
+   "word": "wide",
+   "zh": "宽的;广泛的;宽阔的；广泛地;充分地",
+   "misspell": [
+    "widde"
+   ]
+  },
+  {
+   "word": "width",
+   "zh": "宽度;广度;幅度",
+   "misspell": []
+  },
+  {
+   "word": "wife",
+   "zh": "妻子;夫人",
+   "misspell": [
+    "wiffe"
+   ]
+  },
+  {
+   "word": "wild",
+   "zh": "野生的;狂野的;疯狂的",
+   "misspell": []
+  },
+  {
+   "word": "will",
+   "zh": "将要;会;愿意；意志;遗嘱;决心",
+   "misspell": [
+    "wil"
+   ]
+  },
+  {
+   "word": "wind",
+   "zh": "风;气流;气息；缠绕;蜿蜒;上发条",
+   "misspell": []
+  },
+  {
+   "word": "wine",
+   "zh": "葡萄酒;酒",
+   "misspell": [
+    "winne"
+   ]
+  },
+  {
+   "word": "wing",
+   "zh": "翅膀;机翼;翼",
+   "misspell": []
+  },
+  {
+   "word": "winter",
+   "zh": "冬天;冬季",
+   "misspell": [
+    "wintter",
+    "wintir"
+   ]
+  },
+  {
+   "word": "wipe",
+   "zh": "擦;抹;擦去",
+   "misspell": [
+    "wippe"
+   ]
+  },
+  {
+   "word": "wire",
+   "zh": "金属丝;电线;电报",
+   "misspell": [
+    "wirre"
+   ]
+  },
+  {
+   "word": "wisdom",
+   "zh": "智慧;才智;明智",
+   "misspell": [
+    "wisddom",
+    "wicdom"
+   ]
+  },
+  {
+   "word": "wise",
+   "zh": "明智的;聪明的;博学的",
+   "misspell": [
+    "wisse",
+    "wice"
+   ]
+  },
+  {
+   "word": "wish",
+   "zh": "希望;祝愿;想要；愿望;希望;祝愿",
+   "misspell": [
+    "wich"
+   ]
+  },
+  {
+   "word": "witch",
+   "zh": "女巫;巫婆",
+   "misspell": [
+    "witsh"
+   ]
+  },
+  {
+   "word": "with",
+   "zh": "和…一起;具有;用;随着",
+   "misspell": []
+  },
+  {
+   "word": "wolf",
+   "zh": "狼",
+   "misspell": []
+  },
+  {
+   "word": "woman",
+   "zh": "妇女;女人;女性",
+   "misspell": [
+    "womman",
+    "women"
+   ]
+  },
+  {
+   "word": "wonder",
+   "zh": "想知道;惊奇;疑惑；惊奇;奇迹;奇观",
+   "misspell": [
+    "wondder",
+    "wondir"
+   ]
+  },
+  {
+   "word": "wood",
+   "zh": "木头;木材;树林",
+   "misspell": []
+  },
+  {
+   "word": "wooden",
+   "zh": "木制的;呆板的",
+   "misspell": [
+    "woodden",
+    "woodan"
+   ]
+  },
+  {
+   "word": "word",
+   "zh": "单词;词;话语;诺言",
+   "misspell": []
+  },
+  {
+   "word": "work",
+   "zh": "工作;劳动;起作用;运转；工作;作品;职业",
+   "misspell": []
+  },
+  {
+   "word": "worm",
+   "zh": "虫;蠕虫;蚯蚓",
+   "misspell": []
+  },
+  {
+   "word": "worse",
+   "zh": "更坏的;更糟的；更坏;更糟",
+   "misspell": [
+    "worsse",
+    "worce"
+   ]
+  },
+  {
+   "word": "worst",
+   "zh": "最坏的;最差的；最坏;最差",
+   "misspell": [
+    "worct"
+   ]
+  },
+  {
+   "word": "worth",
+   "zh": "值得的;值…钱的；价值;意义",
+   "misspell": []
+  },
+  {
+   "word": "wound",
+   "zh": "伤口;创伤;伤害；使受伤;伤害",
+   "misspell": [
+    "woend"
+   ]
+  },
+  {
+   "word": "write",
+   "zh": "写;书写;写作;写信",
+   "misspell": [
+    "writte",
+    "wrete"
+   ]
+  },
+  {
+   "word": "wrong",
+   "zh": "错误的;不对的;不道德的；错误地；错误;坏事",
+   "misspell": [
+    "wrrong",
+    "wrung"
+   ]
+  },
+  {
+   "word": "year",
+   "zh": "年;年份;年度",
+   "misspell": []
+  },
+  {
+   "word": "yield",
+   "zh": "产生;产出;屈服;让步;让行；产量;收益",
+   "misspell": [
+    "yiild"
+   ]
+  },
+  {
+   "word": "young",
+   "zh": "年轻的;幼小的；年轻人",
+   "misspell": [
+    "yoeng"
+   ]
+  },
+  {
+   "word": "youth",
+   "zh": "青年;青春;年轻人;青年时期",
+   "misspell": [
+    "yoeth"
+   ]
+  },
+  {
+   "word": "zero",
+   "zh": "零;零点;零度",
+   "misspell": [
+    "zerro"
+   ]
+  },
+  {
+   "word": "zone",
+   "zh": "地带;区域;地区",
+   "misspell": [
+    "zonne"
+   ]
+  }
+ ],
+ "confusable": {
+  "able": [
+   "table"
+  ],
+  "table": [
+   "able",
+   "tale"
+  ],
+  "back": [
+   "bank",
+   "black",
+   "lack"
+  ],
+  "bank": [
+   "back",
+   "band",
+   "blank"
+  ],
+  "lack": [
+   "back",
+   "black",
+   "lock"
+  ],
+  "pack": [
+   "back",
+   "lack",
+   "park"
+  ],
+  "black": [
+   "back",
+   "blank",
+   "block"
+  ],
+  "bake": [
+   "baker",
+   "bare",
+   "base"
+  ],
+  "bare": [
+   "bake",
+   "base",
+   "bore"
+  ],
+  "base": [
+   "bake",
+   "bare",
+   "case"
+  ],
+  "cake": [
+   "bake",
+   "care",
+   "case"
+  ],
+  "lake": [
+   "bake",
+   "cake",
+   "late"
+  ],
+  "make": [
+   "bake",
+   "cake",
+   "lake"
+  ],
+  "take": [
+   "bake",
+   "cake",
+   "lake"
+  ],
+  "wake": [
+   "bake",
+   "cake",
+   "lake"
+  ],
+  "baker": [
+   "bake"
+  ],
+  "ball": [
+   "bell",
+   "bill",
+   "call"
+  ],
+  "bell": [
+   "ball",
+   "belt",
+   "bill"
+  ],
+  "bill": [
+   "ball",
+   "bell",
+   "fill"
+  ],
+  "call": [
+   "ball",
+   "calm",
+   "cell"
+  ],
+  "fall": [
+   "ball",
+   "call",
+   "fail"
+  ],
+  "hall": [
+   "ball",
+   "call",
+   "fall"
+  ],
+  "tall": [
+   "ball",
+   "call",
+   "fall"
+  ],
+  "wall": [
+   "ball",
+   "call",
+   "fall"
+  ],
+  "band": [
+   "bank",
+   "bend",
+   "bind"
+  ],
+  "bend": [
+   "band",
+   "bind",
+   "lend"
+  ],
+  "bind": [
+   "band",
+   "bend",
+   "bird"
+  ],
+  "hand": [
+   "band",
+   "hang",
+   "hard"
+  ],
+  "land": [
+   "band",
+   "hand",
+   "lend"
+  ],
+  "sand": [
+   "band",
+   "hand",
+   "land"
+  ],
+  "rank": [
+   "bank"
+  ],
+  "blank": [
+   "bank",
+   "black"
+  ],
+  "bore": [
+   "bare",
+   "bone",
+   "born"
+  ],
+  "care": [
+   "bare",
+   "cake",
+   "card"
+  ],
+  "rare": [
+   "bare",
+   "care",
+   "race"
+  ],
+  "case": [
+   "base",
+   "cake",
+   "care"
+  ],
+  "ease": [
+   "base",
+   "case",
+   "cease"
+  ],
+  "bath": [
+   "both",
+   "path"
+  ],
+  "both": [
+   "bath"
+  ],
+  "path": [
+   "bath",
+   "patch"
+  ],
+  "bear": [
+   "beard",
+   "beat",
+   "dear"
+  ],
+  "beat": [
+   "bear",
+   "beast",
+   "belt"
+  ],
+  "dear": [
+   "bear",
+   "dead",
+   "deal"
+  ],
+  "fear": [
+   "bear",
+   "dear",
+   "hear"
+  ],
+  "hear": [
+   "bear",
+   "dear",
+   "fear"
+  ],
+  "near": [
+   "bear",
+   "dear",
+   "fear"
+  ],
+  "tear": [
+   "bear",
+   "dear",
+   "fear"
+  ],
+  "wear": [
+   "bear",
+   "dear",
+   "fear"
+  ],
+  "year": [
+   "bear",
+   "dear",
+   "fear"
+  ],
+  "beard": [
+   "bear",
+   "board"
+  ],
+  "belt": [
+   "beat",
+   "bell",
+   "best"
+  ],
+  "best": [
+   "beast",
+   "beat",
+   "belt"
+  ],
+  "boat": [
+   "beat",
+   "boot",
+   "coat"
+  ],
+  "heat": [
+   "beat",
+   "cheat",
+   "head"
+  ],
+  "meat": [
+   "beat",
+   "heat",
+   "meal"
+  ],
+  "neat": [
+   "beat",
+   "heat",
+   "meat"
+  ],
+  "seat": [
+   "beat",
+   "heat",
+   "meat"
+  ],
+  "beast": [
+   "beat",
+   "best",
+   "blast"
+  ],
+  "cell": [
+   "bell",
+   "call",
+   "sell"
+  ],
+  "sell": [
+   "bell",
+   "cell",
+   "shell"
+  ],
+  "tell": [
+   "bell",
+   "cell",
+   "sell"
+  ],
+  "well": [
+   "bell",
+   "cell",
+   "sell"
+  ],
+  "melt": [
+   "belt",
+   "meat",
+   "meet"
+  ],
+  "lend": [
+   "bend",
+   "land",
+   "lead"
+  ],
+  "send": [
+   "bend",
+   "lend",
+   "sand"
+  ],
+  "tend": [
+   "bend",
+   "lend",
+   "send"
+  ],
+  "rest": [
+   "best",
+   "rent",
+   "test"
+  ],
+  "test": [
+   "best",
+   "rest",
+   "text"
+  ],
+  "west": [
+   "best",
+   "rest",
+   "test"
+  ],
+  "fill": [
+   "bill",
+   "fall",
+   "file"
+  ],
+  "hill": [
+   "bill",
+   "fill",
+   "hall"
+  ],
+  "kill": [
+   "bill",
+   "fill",
+   "hill"
+  ],
+  "till": [
+   "bill",
+   "fill",
+   "hill"
+  ],
+  "will": [
+   "bill",
+   "fill",
+   "hill"
+  ],
+  "bird": [
+   "bind"
+  ],
+  "find": [
+   "bind",
+   "fine",
+   "fund"
+  ],
+  "kind": [
+   "bind",
+   "find",
+   "king"
+  ],
+  "mind": [
+   "bind",
+   "find",
+   "kind"
+  ],
+  "wind": [
+   "bind",
+   "find",
+   "kind"
+  ],
+  "blind": [
+   "bind"
+  ],
+  "bite": [
+   "site"
+  ],
+  "site": [
+   "bite",
+   "side",
+   "size"
+  ],
+  "boot": [
+   "boat",
+   "book",
+   "foot"
+  ],
+  "coat": [
+   "boat",
+   "chat",
+   "coal"
+  ],
+  "boil": [
+   "bowl",
+   "soil"
+  ],
+  "bowl": [
+   "boil"
+  ],
+  "soil": [
+   "boil",
+   "sail",
+   "soul"
+  ],
+  "bold": [
+   "cold",
+   "fold",
+   "gold"
+  ],
+  "cold": [
+   "bold",
+   "fold",
+   "gold"
+  ],
+  "fold": [
+   "bold",
+   "cold",
+   "food"
+  ],
+  "gold": [
+   "bold",
+   "cold",
+   "fold"
+  ],
+  "hold": [
+   "bold",
+   "cold",
+   "fold"
+  ],
+  "bone": [
+   "bore",
+   "none",
+   "tone"
+  ],
+  "none": [
+   "bone",
+   "nine",
+   "nose"
+  ],
+  "tone": [
+   "bone",
+   "none",
+   "stone"
+  ],
+  "zone": [
+   "bone",
+   "none",
+   "tone"
+  ],
+  "book": [
+   "boot",
+   "cook",
+   "look"
+  ],
+  "cook": [
+   "book",
+   "cool",
+   "look"
+  ],
+  "look": [
+   "book",
+   "cook",
+   "lock"
+  ],
+  "foot": [
+   "boot",
+   "food",
+   "fool"
+  ],
+  "root": [
+   "boot",
+   "foot",
+   "robot"
+  ],
+  "born": [
+   "bore",
+   "burn",
+   "corn"
+  ],
+  "more": [
+   "bore",
+   "mode",
+   "move"
+  ],
+  "burn": [
+   "born",
+   "bury",
+   "turn"
+  ],
+  "corn": [
+   "born",
+   "coin"
+  ],
+  "boss": [
+   "loss"
+  ],
+  "loss": [
+   "boss",
+   "less",
+   "lose"
+  ],
+  "bury": [
+   "burn",
+   "busy"
+  ],
+  "turn": [
+   "burn"
+  ],
+  "busy": [
+   "bury"
+  ],
+  "cave": [
+   "cake",
+   "care",
+   "case"
+  ],
+  "calm": [
+   "call"
+  ],
+  "card": [
+   "care",
+   "hard"
+  ],
+  "hard": [
+   "card",
+   "hand",
+   "harm"
+  ],
+  "cure": [
+   "care",
+   "pure",
+   "sure"
+  ],
+  "cash": [
+   "case",
+   "cast",
+   "clash"
+  ],
+  "cast": [
+   "case",
+   "cash",
+   "coast"
+  ],
+  "cause": [
+   "case",
+   "pause"
+  ],
+  "cease": [
+   "case",
+   "chase",
+   "ease"
+  ],
+  "chase": [
+   "case",
+   "cease",
+   "phase"
+  ],
+  "wash": [
+   "cash",
+   "wish"
+  ],
+  "clash": [
+   "cash",
+   "class",
+   "crash"
+  ],
+  "crash": [
+   "cash",
+   "clash"
+  ],
+  "cost": [
+   "cast",
+   "coast",
+   "coat"
+  ],
+  "east": [
+   "beast",
+   "cast",
+   "ease"
+  ],
+  "fast": [
+   "cast",
+   "east",
+   "fact"
+  ],
+  "last": [
+   "blast",
+   "cast",
+   "east"
+  ],
+  "past": [
+   "cast",
+   "east",
+   "fast"
+  ],
+  "vast": [
+   "cast",
+   "east",
+   "fast"
+  ],
+  "coast": [
+   "cast",
+   "coat",
+   "cost"
+  ],
+  "have": [
+   "cave",
+   "hate",
+   "save"
+  ],
+  "save": [
+   "cave",
+   "have",
+   "safe"
+  ],
+  "wave": [
+   "cave",
+   "have",
+   "save"
+  ],
+  "chat": [
+   "chart",
+   "cheat",
+   "coat"
+  ],
+  "that": [
+   "chat",
+   "than",
+   "what"
+  ],
+  "what": [
+   "chat",
+   "that"
+  ],
+  "chart": [
+   "charm",
+   "chat"
+  ],
+  "cheat": [
+   "chat",
+   "cheap",
+   "chest"
+  ],
+  "coal": [
+   "coat",
+   "cool",
+   "goal"
+  ],
+  "cool": [
+   "coal",
+   "cook",
+   "fool"
+  ],
+  "goal": [
+   "coal"
+  ],
+  "code": [
+   "come",
+   "mode"
+  ],
+  "come": [
+   "code",
+   "home",
+   "some"
+  ],
+  "mode": [
+   "code",
+   "model",
+   "more"
+  ],
+  "coin": [
+   "corn",
+   "join"
+  ],
+  "join": [
+   "coin"
+  ],
+  "home": [
+   "come",
+   "hole",
+   "hope"
+  ],
+  "some": [
+   "come",
+   "home",
+   "same"
+  ],
+  "fool": [
+   "cool",
+   "food",
+   "foot"
+  ],
+  "pool": [
+   "cool",
+   "fool",
+   "poor"
+  ],
+  "tool": [
+   "cool",
+   "fool",
+   "pool"
+  ],
+  "host": [
+   "cost",
+   "ghost",
+   "most"
+  ],
+  "most": [
+   "cost",
+   "host",
+   "must"
+  ],
+  "post": [
+   "cost",
+   "host",
+   "most"
+  ],
+  "crop": [
+   "drop"
+  ],
+  "drop": [
+   "crop"
+  ],
+  "pure": [
+   "cure",
+   "purse",
+   "sure"
+  ],
+  "sure": [
+   "cure",
+   "pure"
+  ],
+  "dark": [
+   "mark",
+   "park"
+  ],
+  "mark": [
+   "dark",
+   "park"
+  ],
+  "park": [
+   "dark",
+   "mark",
+   "pack"
+  ],
+  "date": [
+   "fate",
+   "gate",
+   "hate"
+  ],
+  "fate": [
+   "date",
+   "face",
+   "fade"
+  ],
+  "gate": [
+   "date",
+   "fate",
+   "game"
+  ],
+  "hate": [
+   "date",
+   "fate",
+   "gate"
+  ],
+  "late": [
+   "date",
+   "fate",
+   "gate"
+  ],
+  "mate": [
+   "date",
+   "fate",
+   "gate"
+  ],
+  "rate": [
+   "date",
+   "fate",
+   "gate"
+  ],
+  "dawn": [
+   "down"
+  ],
+  "down": [
+   "dawn",
+   "town"
+  ],
+  "dead": [
+   "deal",
+   "dear",
+   "head"
+  ],
+  "deal": [
+   "dead",
+   "dear",
+   "heal"
+  ],
+  "head": [
+   "ahead",
+   "dead",
+   "heal"
+  ],
+  "lead": [
+   "dead",
+   "head",
+   "leaf"
+  ],
+  "read": [
+   "bread",
+   "dead",
+   "head"
+  ],
+  "heal": [
+   "deal",
+   "head",
+   "hear"
+  ],
+  "meal": [
+   "deal",
+   "heal",
+   "mean"
+  ],
+  "real": [
+   "deal",
+   "heal",
+   "meal"
+  ],
+  "ideal": [
+   "deal",
+   "idea"
+  ],
+  "deep": [
+   "keep"
+  ],
+  "keep": [
+   "deep",
+   "keen"
+  ],
+  "diet": [
+   "dirt"
+  ],
+  "dirt": [
+   "diet",
+   "dirty"
+  ],
+  "dirty": [
+   "dirt"
+  ],
+  "dish": [
+   "fish",
+   "wish"
+  ],
+  "fish": [
+   "dish",
+   "wish"
+  ],
+  "wish": [
+   "dish",
+   "fish",
+   "wash"
+  ],
+  "door": [
+   "poor"
+  ],
+  "poor": [
+   "door",
+   "pool",
+   "pour"
+  ],
+  "town": [
+   "down"
+  ],
+  "drug": [
+   "drum"
+  ],
+  "drum": [
+   "drug"
+  ],
+  "duck": [
+   "luck"
+  ],
+  "luck": [
+   "duck",
+   "lack",
+   "lock"
+  ],
+  "dull": [
+   "full",
+   "pull"
+  ],
+  "full": [
+   "dull",
+   "fall",
+   "fill"
+  ],
+  "pull": [
+   "dull",
+   "full"
+  ],
+  "dust": [
+   "just",
+   "must"
+  ],
+  "just": [
+   "dust",
+   "must"
+  ],
+  "must": [
+   "dust",
+   "just",
+   "most"
+  ],
+  "each": [
+   "beach",
+   "reach",
+   "teach"
+  ],
+  "beach": [
+   "bench",
+   "each",
+   "reach"
+  ],
+  "reach": [
+   "beach",
+   "each",
+   "react"
+  ],
+  "teach": [
+   "beach",
+   "each",
+   "reach"
+  ],
+  "earn": [
+   "learn",
+   "warn"
+  ],
+  "warn": [
+   "earn",
+   "warm"
+  ],
+  "learn": [
+   "earn",
+   "lean"
+  ],
+  "easy": [
+   "ease",
+   "east"
+  ],
+  "else": [
+   "ease"
+  ],
+  "least": [
+   "beast",
+   "east",
+   "last"
+  ],
+  "even": [
+   "event",
+   "ever",
+   "seven"
+  ],
+  "ever": [
+   "even",
+   "every",
+   "fever"
+  ],
+  "event": [
+   "even"
+  ],
+  "seven": [
+   "even"
+  ],
+  "over": [
+   "cover",
+   "ever",
+   "lover"
+  ],
+  "every": [
+   "ever",
+   "very"
+  ],
+  "fever": [
+   "ever",
+   "never"
+  ],
+  "never": [
+   "ever",
+   "fever"
+  ],
+  "exit": [
+   "exist"
+  ],
+  "exist": [
+   "exit"
+  ],
+  "face": [
+   "fact",
+   "fade",
+   "fate"
+  ],
+  "fact": [
+   "face",
+   "fast"
+  ],
+  "fade": [
+   "face",
+   "fate"
+  ],
+  "race": [
+   "face",
+   "grace",
+   "rare"
+  ],
+  "fail": [
+   "fair",
+   "fall",
+   "mail"
+  ],
+  "fair": [
+   "fail",
+   "hair",
+   "pair"
+  ],
+  "mail": [
+   "fail",
+   "main",
+   "rail"
+  ],
+  "rail": [
+   "fail",
+   "mail",
+   "rain"
+  ],
+  "sail": [
+   "fail",
+   "mail",
+   "rail"
+  ],
+  "tail": [
+   "fail",
+   "mail",
+   "rail"
+  ],
+  "hair": [
+   "chair",
+   "fair",
+   "pair"
+  ],
+  "pair": [
+   "fair",
+   "hair",
+   "pain"
+  ],
+  "farm": [
+   "firm",
+   "form",
+   "harm"
+  ],
+  "firm": [
+   "farm",
+   "film",
+   "fire"
+  ],
+  "form": [
+   "farm",
+   "firm",
+   "worm"
+  ],
+  "harm": [
+   "charm",
+   "farm",
+   "hard"
+  ],
+  "warm": [
+   "farm",
+   "harm",
+   "warn"
+  ],
+  "feed": [
+   "feel",
+   "need",
+   "seed"
+  ],
+  "feel": [
+   "feed",
+   "fuel"
+  ],
+  "need": [
+   "feed",
+   "seed"
+  ],
+  "seed": [
+   "feed",
+   "need",
+   "seek"
+  ],
+  "fuel": [
+   "feel",
+   "full"
+  ],
+  "file": [
+   "fill",
+   "film",
+   "fine"
+  ],
+  "film": [
+   "file",
+   "fill",
+   "firm"
+  ],
+  "fine": [
+   "file",
+   "find",
+   "fire"
+  ],
+  "fire": [
+   "file",
+   "fine",
+   "firm"
+  ],
+  "five": [
+   "file",
+   "fine",
+   "fire"
+  ],
+  "pile": [
+   "file",
+   "pale",
+   "pipe"
+  ],
+  "fund": [
+   "find",
+   "found"
+  ],
+  "line": [
+   "fine",
+   "life",
+   "like"
+  ],
+  "mine": [
+   "fine",
+   "line",
+   "mind"
+  ],
+  "nine": [
+   "fine",
+   "line",
+   "mine"
+  ],
+  "wine": [
+   "fine",
+   "line",
+   "mine"
+  ],
+  "hire": [
+   "fire",
+   "hide",
+   "tire"
+  ],
+  "tire": [
+   "fire",
+   "hire",
+   "tide"
+  ],
+  "wire": [
+   "fire",
+   "hire",
+   "tire"
+  ],
+  "give": [
+   "five",
+   "given",
+   "live"
+  ],
+  "live": [
+   "five",
+   "give",
+   "life"
+  ],
+  "flag": [
+   "flat"
+  ],
+  "flat": [
+   "flag",
+   "float"
+  ],
+  "float": [
+   "flat"
+  ],
+  "flow": [
+   "slow"
+  ],
+  "slow": [
+   "flow",
+   "show",
+   "snow"
+  ],
+  "food": [
+   "flood",
+   "fold",
+   "fool"
+  ],
+  "good": [
+   "food",
+   "gold",
+   "goods"
+  ],
+  "wood": [
+   "food",
+   "good",
+   "word"
+  ],
+  "flood": [
+   "blood",
+   "floor",
+   "food"
+  ],
+  "worm": [
+   "form",
+   "warm",
+   "word"
+  ],
+  "free": [
+   "tree"
+  ],
+  "tree": [
+   "free",
+   "three",
+   "true"
+  ],
+  "found": [
+   "fund",
+   "pound",
+   "round"
+  ],
+  "gain": [
+   "again",
+   "grain",
+   "main"
+  ],
+  "main": [
+   "gain",
+   "mail",
+   "pain"
+  ],
+  "pain": [
+   "gain",
+   "main",
+   "paint"
+  ],
+  "rain": [
+   "gain",
+   "grain",
+   "main"
+  ],
+  "again": [
+   "gain"
+  ],
+  "grain": [
+   "gain",
+   "rain",
+   "train"
+  ],
+  "game": [
+   "gate",
+   "name",
+   "same"
+  ],
+  "name": [
+   "game",
+   "same"
+  ],
+  "same": [
+   "game",
+   "name",
+   "safe"
+  ],
+  "gift": [
+   "lift"
+  ],
+  "lift": [
+   "gift",
+   "left",
+   "life"
+  ],
+  "given": [
+   "give"
+  ],
+  "goods": [
+   "good"
+  ],
+  "grab": [
+   "gray"
+  ],
+  "gray": [
+   "grab",
+   "pray"
+  ],
+  "pray": [
+   "gray",
+   "play"
+  ],
+  "chair": [
+   "chain",
+   "hair"
+  ],
+  "half": [
+   "hall"
+  ],
+  "shall": [
+   "hall",
+   "shell"
+  ],
+  "hang": [
+   "hand"
+  ],
+  "charm": [
+   "chart",
+   "harm"
+  ],
+  "haste": [
+   "hate",
+   "paste",
+   "taste"
+  ],
+  "ahead": [
+   "head"
+  ],
+  "heart": [
+   "hear",
+   "heat"
+  ],
+  "hide": [
+   "hire",
+   "ride",
+   "side"
+  ],
+  "ride": [
+   "bride",
+   "hide",
+   "pride"
+  ],
+  "side": [
+   "aside",
+   "hide",
+   "ride"
+  ],
+  "tide": [
+   "hide",
+   "ride",
+   "side"
+  ],
+  "wide": [
+   "hide",
+   "ride",
+   "side"
+  ],
+  "hole": [
+   "hold",
+   "holy",
+   "home"
+  ],
+  "holy": [
+   "hold",
+   "hole"
+  ],
+  "hope": [
+   "hole",
+   "home",
+   "rope"
+  ],
+  "pole": [
+   "hole",
+   "pale",
+   "pile"
+  ],
+  "role": [
+   "hole",
+   "pole",
+   "roll"
+  ],
+  "whole": [
+   "hole",
+   "while",
+   "whose"
+  ],
+  "rope": [
+   "hope",
+   "role",
+   "rose"
+  ],
+  "ghost": [
+   "host"
+  ],
+  "hour": [
+   "pour",
+   "sour",
+   "tour"
+  ],
+  "pour": [
+   "hour",
+   "poor",
+   "sour"
+  ],
+  "sour": [
+   "hour",
+   "pour",
+   "soul"
+  ],
+  "tour": [
+   "hour",
+   "pour",
+   "sour"
+  ],
+  "hunt": [
+   "hurt"
+  ],
+  "hurt": [
+   "hunt"
+  ],
+  "idea": [
+   "ideal"
+  ],
+  "keen": [
+   "keep"
+  ],
+  "kick": [
+   "pick",
+   "sick"
+  ],
+  "pick": [
+   "kick",
+   "pack",
+   "pink"
+  ],
+  "sick": [
+   "kick",
+   "pick",
+   "silk"
+  ],
+  "skill": [
+   "kill",
+   "still"
+  ],
+  "king": [
+   "kind",
+   "ring",
+   "sing"
+  ],
+  "ring": [
+   "bring",
+   "king",
+   "sing"
+  ],
+  "sing": [
+   "king",
+   "ring",
+   "sink"
+  ],
+  "wing": [
+   "king",
+   "ring",
+   "sing"
+  ],
+  "kiss": [
+   "miss"
+  ],
+  "miss": [
+   "kiss",
+   "mass"
+  ],
+  "know": [
+   "snow"
+  ],
+  "snow": [
+   "know",
+   "show",
+   "slow"
+  ],
+  "lock": [
+   "block",
+   "clock",
+   "lack"
+  ],
+  "like": [
+   "lake",
+   "life",
+   "line"
+  ],
+  "list": [
+   "last",
+   "lift"
+  ],
+  "blast": [
+   "beast",
+   "last"
+  ],
+  "later": [
+   "laser",
+   "late",
+   "layer"
+  ],
+  "plate": [
+   "late",
+   "place",
+   "plane"
+  ],
+  "leaf": [
+   "lead",
+   "lean",
+   "leap"
+  ],
+  "lean": [
+   "clean",
+   "lead",
+   "leaf"
+  ],
+  "leap": [
+   "lead",
+   "leaf",
+   "lean"
+  ],
+  "load": [
+   "lead",
+   "loan",
+   "loud"
+  ],
+  "plead": [
+   "lead"
+  ],
+  "loan": [
+   "lean",
+   "load"
+  ],
+  "mean": [
+   "lean",
+   "meal",
+   "meat"
+  ],
+  "clean": [
+   "clear",
+   "lean"
+  ],
+  "left": [
+   "lift"
+  ],
+  "less": [
+   "bless",
+   "loss"
+  ],
+  "bless": [
+   "less"
+  ],
+  "life": [
+   "lift",
+   "like",
+   "line"
+  ],
+  "wife": [
+   "life",
+   "wide",
+   "wine"
+  ],
+  "link": [
+   "line",
+   "pink",
+   "sink"
+  ],
+  "pink": [
+   "link",
+   "pick",
+   "sink"
+  ],
+  "sink": [
+   "link",
+   "pink",
+   "sick"
+  ],
+  "love": [
+   "live",
+   "lose",
+   "lover"
+  ],
+  "liver": [
+   "live",
+   "lover",
+   "river"
+  ],
+  "loud": [
+   "aloud",
+   "cloud",
+   "load"
+  ],
+  "road": [
+   "broad",
+   "load",
+   "read"
+  ],
+  "rock": [
+   "lock"
+  ],
+  "block": [
+   "black",
+   "clock",
+   "lock"
+  ],
+  "clock": [
+   "block",
+   "lock"
+  ],
+  "long": [
+   "along",
+   "song"
+  ],
+  "song": [
+   "long"
+  ],
+  "along": [
+   "alone",
+   "among",
+   "long"
+  ],
+  "lose": [
+   "close",
+   "loose",
+   "loss"
+  ],
+  "nose": [
+   "lose",
+   "noise",
+   "none"
+  ],
+  "pose": [
+   "lose",
+   "nose",
+   "pole"
+  ],
+  "rose": [
+   "lose",
+   "nose",
+   "pose"
+  ],
+  "close": [
+   "lose"
+  ],
+  "loose": [
+   "goose",
+   "lose"
+  ],
+  "aloud": [
+   "cloud",
+   "loud"
+  ],
+  "cloud": [
+   "aloud",
+   "loud"
+  ],
+  "move": [
+   "love",
+   "mode",
+   "more"
+  ],
+  "lover": [
+   "cover",
+   "liver",
+   "love"
+  ],
+  "lucky": [
+   "luck"
+  ],
+  "male": [
+   "make",
+   "mate",
+   "pale"
+  ],
+  "pale": [
+   "male",
+   "page",
+   "pile"
+  ],
+  "sale": [
+   "male",
+   "pale",
+   "safe"
+  ],
+  "tale": [
+   "male",
+   "pale",
+   "sale"
+  ],
+  "mass": [
+   "miss",
+   "pass"
+  ],
+  "pass": [
+   "mass",
+   "past"
+  ],
+  "medal": [
+   "meal",
+   "metal"
+  ],
+  "metal": [
+   "meal",
+   "medal"
+  ],
+  "meet": [
+   "meat",
+   "melt"
+  ],
+  "meant": [
+   "meat"
+  ],
+  "model": [
+   "mode"
+  ],
+  "moon": [
+   "noon",
+   "soon"
+  ],
+  "noon": [
+   "moon",
+   "soon"
+  ],
+  "soon": [
+   "moon",
+   "noon"
+  ],
+  "movie": [
+   "move"
+  ],
+  "much": [
+   "such"
+  ],
+  "such": [
+   "much"
+  ],
+  "next": [
+   "neat",
+   "text"
+  ],
+  "text": [
+   "next",
+   "test"
+  ],
+  "nice": [
+   "nine",
+   "rice"
+  ],
+  "rice": [
+   "nice",
+   "price",
+   "race"
+  ],
+  "note": [
+   "none",
+   "nose",
+   "noted"
+  ],
+  "noise": [
+   "noisy",
+   "nose"
+  ],
+  "vote": [
+   "note"
+  ],
+  "noted": [
+   "note"
+  ],
+  "oral": [
+   "moral"
+  ],
+  "moral": [
+   "oral"
+  ],
+  "cover": [
+   "lover",
+   "over"
+  ],
+  "page": [
+   "pale"
+  ],
+  "paint": [
+   "faint",
+   "pain",
+   "point"
+  ],
+  "plain": [
+   "pain",
+   "plan"
+  ],
+  "part": [
+   "apart",
+   "park",
+   "party"
+  ],
+  "port": [
+   "part",
+   "poet",
+   "post"
+  ],
+  "apart": [
+   "part"
+  ],
+  "party": [
+   "part"
+  ],
+  "paste": [
+   "haste",
+   "past",
+   "taste"
+  ],
+  "patch": [
+   "catch",
+   "match",
+   "path"
+  ],
+  "peak": [
+   "speak",
+   "weak"
+  ],
+  "weak": [
+   "peak",
+   "wear",
+   "week"
+  ],
+  "speak": [
+   "peak"
+  ],
+  "pipe": [
+   "pile",
+   "wipe"
+  ],
+  "wipe": [
+   "pipe",
+   "wide",
+   "wife"
+  ],
+  "plan": [
+   "plain",
+   "plane",
+   "plant"
+  ],
+  "play": [
+   "plan",
+   "pray"
+  ],
+  "plane": [
+   "place",
+   "plan",
+   "plant"
+  ],
+  "plant": [
+   "plan",
+   "plane"
+  ],
+  "plot": [
+   "pilot"
+  ],
+  "pilot": [
+   "plot"
+  ],
+  "poem": [
+   "poet"
+  ],
+  "poet": [
+   "poem",
+   "port",
+   "post"
+  ],
+  "sort": [
+   "port",
+   "short",
+   "soft"
+  ],
+  "sport": [
+   "port",
+   "short",
+   "sort"
+  ],
+  "purse": [
+   "nurse",
+   "pulse",
+   "pure"
+  ],
+  "push": [
+   "rush"
+  ],
+  "rush": [
+   "brush",
+   "push"
+  ],
+  "quit": [
+   "quiet",
+   "quite",
+   "suit"
+  ],
+  "suit": [
+   "quit"
+  ],
+  "quiet": [
+   "quit"
+  ],
+  "quite": [
+   "quit",
+   "quote"
+  ],
+  "grace": [
+   "grade",
+   "grave",
+   "race"
+  ],
+  "trace": [
+   "grace",
+   "race",
+   "track"
+  ],
+  "trail": [
+   "rail",
+   "tail",
+   "train"
+  ],
+  "ruin": [
+   "rain"
+  ],
+  "train": [
+   "grain",
+   "rain",
+   "trail"
+  ],
+  "bread": [
+   "break",
+   "broad",
+   "read"
+  ],
+  "ready": [
+   "read"
+  ],
+  "rent": [
+   "rest"
+  ],
+  "rich": [
+   "rice"
+  ],
+  "rise": [
+   "arise",
+   "raise",
+   "rice"
+  ],
+  "price": [
+   "pride",
+   "prime",
+   "prize"
+  ],
+  "rude": [
+   "ride",
+   "rule"
+  ],
+  "bride": [
+   "pride",
+   "ride"
+  ],
+  "pride": [
+   "bride",
+   "price",
+   "prime"
+  ],
+  "bring": [
+   "being",
+   "ring"
+  ],
+  "risk": [
+   "rise"
+  ],
+  "wise": [
+   "rise",
+   "wide",
+   "wife"
+  ],
+  "arise": [
+   "rise"
+  ],
+  "raise": [
+   "rise"
+  ],
+  "broad": [
+   "bread",
+   "road"
+  ],
+  "roll": [
+   "role"
+  ],
+  "rule": [
+   "role",
+   "rude",
+   "ruler"
+  ],
+  "roof": [
+   "proof",
+   "room",
+   "root"
+  ],
+  "room": [
+   "roof",
+   "root"
+  ],
+  "proof": [
+   "roof"
+  ],
+  "robot": [
+   "root"
+  ],
+  "ruler": [
+   "rule"
+  ],
+  "brush": [
+   "rush"
+  ],
+  "safe": [
+   "sale",
+   "same",
+   "save"
+  ],
+  "salt": [
+   "sale",
+   "salty"
+  ],
+  "scale": [
+   "sale"
+  ],
+  "salty": [
+   "salt"
+  ],
+  "shame": [
+   "same",
+   "shade",
+   "shake"
+  ],
+  "stand": [
+   "sand"
+  ],
+  "slave": [
+   "save"
+  ],
+  "seek": [
+   "seed",
+   "seem",
+   "week"
+  ],
+  "seem": [
+   "seed",
+   "seek"
+  ],
+  "speed": [
+   "seed",
+   "spend"
+  ],
+  "week": [
+   "seek",
+   "weak"
+  ],
+  "shell": [
+   "sell",
+   "shall",
+   "shelf"
+  ],
+  "smell": [
+   "sell",
+   "shell",
+   "spell"
+  ],
+  "spell": [
+   "sell",
+   "shell",
+   "smell"
+  ],
+  "spend": [
+   "send",
+   "speed"
+  ],
+  "shop": [
+   "show",
+   "stop"
+  ],
+  "show": [
+   "shop",
+   "slow",
+   "snow"
+  ],
+  "stop": [
+   "shop",
+   "step"
+  ],
+  "shut": [
+   "shout"
+  ],
+  "shout": [
+   "shoot",
+   "short",
+   "shut"
+  ],
+  "silk": [
+   "sick",
+   "sink"
+  ],
+  "stick": [
+   "sick",
+   "stock"
+  ],
+  "size": [
+   "seize",
+   "side",
+   "site"
+  ],
+  "aside": [
+   "side"
+  ],
+  "slide": [
+   "side",
+   "slice"
+  ],
+  "swing": [
+   "sing",
+   "wing"
+  ],
+  "spite": [
+   "site"
+  ],
+  "seize": [
+   "size"
+  ],
+  "soft": [
+   "sort"
+  ],
+  "soul": [
+   "soil",
+   "sour"
+  ],
+  "spoil": [
+   "soil"
+  ],
+  "short": [
+   "shirt",
+   "shoot",
+   "shore"
+  ],
+  "spot": [
+   "sport"
+  ],
+  "star": [
+   "stair",
+   "stare",
+   "start"
+  ],
+  "stay": [
+   "star"
+  ],
+  "stair": [
+   "stain",
+   "star"
+  ],
+  "stare": [
+   "share",
+   "spare",
+   "stage"
+  ],
+  "start": [
+   "smart",
+   "star",
+   "stare"
+  ],
+  "step": [
+   "steep",
+   "stop"
+  ],
+  "steep": [
+   "sheep",
+   "sleep",
+   "steel"
+  ],
+  "tape": [
+   "take",
+   "tale",
+   "type"
+  ],
+  "talk": [
+   "tale",
+   "tall",
+   "task"
+  ],
+  "task": [
+   "talk"
+  ],
+  "walk": [
+   "talk",
+   "wall"
+  ],
+  "type": [
+   "tape"
+  ],
+  "team": [
+   "steam",
+   "tear",
+   "term"
+  ],
+  "term": [
+   "team"
+  ],
+  "steam": [
+   "steal",
+   "team"
+  ],
+  "than": [
+   "thank",
+   "that",
+   "then"
+  ],
+  "then": [
+   "than",
+   "them",
+   "they"
+  ],
+  "thin": [
+   "than",
+   "then",
+   "thing"
+  ],
+  "thank": [
+   "than",
+   "think"
+  ],
+  "them": [
+   "theme",
+   "then"
+  ],
+  "theme": [
+   "them",
+   "there",
+   "these"
+  ],
+  "they": [
+   "then"
+  ],
+  "when": [
+   "then"
+  ],
+  "this": [
+   "thin",
+   "thus"
+  ],
+  "thing": [
+   "thin",
+   "think"
+  ],
+  "think": [
+   "thank",
+   "thick",
+   "thin"
+  ],
+  "thus": [
+   "this"
+  ],
+  "time": [
+   "tide",
+   "tire"
+  ],
+  "still": [
+   "skill",
+   "till"
+  ],
+  "stone": [
+   "store",
+   "stove",
+   "tone"
+  ],
+  "trap": [
+   "trip"
+  ],
+  "trip": [
+   "strip",
+   "trap"
+  ],
+  "true": [
+   "tree"
+  ],
+  "three": [
+   "tree"
+  ],
+  "strip": [
+   "trip"
+  ],
+  "unit": [
+   "unite"
+  ],
+  "unite": [
+   "unit"
+  ],
+  "used": [
+   "user"
+  ],
+  "user": [
+   "used"
+  ],
+  "vary": [
+   "very"
+  ],
+  "very": [
+   "every",
+   "vary"
+  ],
+  "wait": [
+   "want"
+  ],
+  "want": [
+   "wait"
+  ],
+  "weave": [
+   "leave",
+   "wave"
+  ],
+  "wild": [
+   "will",
+   "wind"
+  ],
+  "with": [
+   "width",
+   "wish",
+   "witch"
+  ],
+  "width": [
+   "with"
+  ],
+  "witch": [
+   "pitch",
+   "watch",
+   "with"
+  ],
+  "word": [
+   "sword",
+   "wood",
+   "work"
+  ],
+  "work": [
+   "word",
+   "worm"
+  ],
+  "sword": [
+   "word"
+  ],
+  "adapt": [
+   "adopt"
+  ],
+  "adopt": [
+   "adapt"
+  ],
+  "after": [
+   "alter"
+  ],
+  "alter": [
+   "after"
+  ],
+  "alone": [
+   "along"
+  ],
+  "among": [
+   "along"
+  ],
+  "apple": [
+   "apply"
+  ],
+  "apply": [
+   "apple"
+  ],
+  "awake": [
+   "aware"
+  ],
+  "aware": [
+   "awake",
+   "award"
+  ],
+  "award": [
+   "aware"
+  ],
+  "basic": [
+   "basis"
+  ],
+  "basis": [
+   "basic"
+  ],
+  "bench": [
+   "beach"
+  ],
+  "board": [
+   "beard"
+  ],
+  "being": [
+   "bring"
+  ],
+  "blood": [
+   "flood"
+  ],
+  "brave": [
+   "grave"
+  ],
+  "grave": [
+   "brave",
+   "grace",
+   "grade"
+  ],
+  "break": [
+   "bread"
+  ],
+  "brick": [
+   "trick"
+  ],
+  "trick": [
+   "brick",
+   "thick",
+   "track"
+  ],
+  "brown": [
+   "crown"
+  ],
+  "crown": [
+   "brown",
+   "crowd"
+  ],
+  "catch": [
+   "match",
+   "patch",
+   "watch"
+  ],
+  "match": [
+   "catch",
+   "march",
+   "patch"
+  ],
+  "watch": [
+   "catch",
+   "match",
+   "patch"
+  ],
+  "pause": [
+   "cause"
+  ],
+  "chain": [
+   "chair"
+  ],
+  "phase": [
+   "chase"
+  ],
+  "cheap": [
+   "cheat"
+  ],
+  "chest": [
+   "cheat",
+   "chess"
+  ],
+  "check": [
+   "cheek"
+  ],
+  "cheek": [
+   "check",
+   "cheer"
+  ],
+  "cheer": [
+   "cheek"
+  ],
+  "chess": [
+   "chest"
+  ],
+  "chief": [
+   "thief"
+  ],
+  "thief": [
+   "chief"
+  ],
+  "class": [
+   "clash",
+   "glass"
+  ],
+  "flash": [
+   "clash",
+   "flesh"
+  ],
+  "glass": [
+   "class",
+   "grass"
+  ],
+  "clear": [
+   "clean"
+  ],
+  "roast": [
+   "coast"
+  ],
+  "count": [
+   "court",
+   "mount"
+  ],
+  "court": [
+   "count"
+  ],
+  "mount": [
+   "count"
+  ],
+  "crack": [
+   "track"
+  ],
+  "track": [
+   "crack",
+   "trace",
+   "trick"
+  ],
+  "craft": [
+   "draft"
+  ],
+  "draft": [
+   "craft"
+  ],
+  "cream": [
+   "dream"
+  ],
+  "dream": [
+   "cream"
+  ],
+  "crime": [
+   "prime"
+  ],
+  "prime": [
+   "crime",
+   "price",
+   "pride"
+  ],
+  "crowd": [
+   "crown"
+  ],
+  "death": [
+   "depth"
+  ],
+  "depth": [
+   "death"
+  ],
+  "dress": [
+   "press"
+  ],
+  "press": [
+   "dress"
+  ],
+  "eight": [
+   "fight",
+   "light",
+   "might"
+  ],
+  "fight": [
+   "eight",
+   "light",
+   "might"
+  ],
+  "light": [
+   "eight",
+   "fight",
+   "might"
+  ],
+  "might": [
+   "eight",
+   "fight",
+   "light"
+  ],
+  "night": [
+   "eight",
+   "fight",
+   "light"
+  ],
+  "right": [
+   "eight",
+   "fight",
+   "light"
+  ],
+  "sight": [
+   "eight",
+   "fight",
+   "light"
+  ],
+  "tight": [
+   "eight",
+   "fight",
+   "light"
+  ],
+  "faint": [
+   "paint"
+  ],
+  "field": [
+   "yield"
+  ],
+  "yield": [
+   "field"
+  ],
+  "fixed": [
+   "mixed"
+  ],
+  "mixed": [
+   "fixed"
+  ],
+  "flesh": [
+   "flash",
+   "fresh"
+  ],
+  "fresh": [
+   "flesh"
+  ],
+  "floor": [
+   "flood",
+   "flour"
+  ],
+  "flour": [
+   "floor"
+  ],
+  "forth": [
+   "forty",
+   "north",
+   "worth"
+  ],
+  "forty": [
+   "forth"
+  ],
+  "north": [
+   "forth",
+   "worth"
+  ],
+  "worth": [
+   "forth",
+   "north"
+  ],
+  "pound": [
+   "found",
+   "round",
+   "sound"
+  ],
+  "round": [
+   "found",
+   "pound",
+   "sound"
+  ],
+  "sound": [
+   "found",
+   "pound",
+   "round"
+  ],
+  "wound": [
+   "found",
+   "pound",
+   "round"
+  ],
+  "giant": [
+   "grant"
+  ],
+  "grant": [
+   "giant",
+   "grand"
+  ],
+  "grass": [
+   "glass"
+  ],
+  "goose": [
+   "loose"
+  ],
+  "grade": [
+   "grace",
+   "grave",
+   "trade"
+  ],
+  "trade": [
+   "grade",
+   "trace"
+  ],
+  "grand": [
+   "grant"
+  ],
+  "great": [
+   "greet",
+   "treat"
+  ],
+  "greet": [
+   "great",
+   "green"
+  ],
+  "treat": [
+   "great"
+  ],
+  "green": [
+   "greet"
+  ],
+  "guess": [
+   "guest"
+  ],
+  "guest": [
+   "guess"
+  ],
+  "taste": [
+   "haste",
+   "paste",
+   "waste"
+  ],
+  "waste": [
+   "haste",
+   "paste",
+   "taste"
+  ],
+  "hobby": [
+   "lobby"
+  ],
+  "lobby": [
+   "hobby"
+  ],
+  "honey": [
+   "money"
+  ],
+  "money": [
+   "honey"
+  ],
+  "horse": [
+   "house",
+   "worse"
+  ],
+  "house": [
+   "horse",
+   "mouse"
+  ],
+  "worse": [
+   "horse",
+   "worst"
+  ],
+  "mouse": [
+   "house"
+  ],
+  "laser": [
+   "later",
+   "layer"
+  ],
+  "layer": [
+   "laser",
+   "later"
+  ],
+  "water": [
+   "later"
+  ],
+  "leave": [
+   "weave"
+  ],
+  "river": [
+   "liver"
+  ],
+  "local": [
+   "loyal"
+  ],
+  "loyal": [
+   "local",
+   "royal"
+  ],
+  "lower": [
+   "lover",
+   "power",
+   "tower"
+  ],
+  "power": [
+   "lower",
+   "tower"
+  ],
+  "tower": [
+   "lower",
+   "power"
+  ],
+  "royal": [
+   "loyal"
+  ],
+  "major": [
+   "mayor"
+  ],
+  "mayor": [
+   "major"
+  ],
+  "march": [
+   "match"
+  ],
+  "mercy": [
+   "merry"
+  ],
+  "merry": [
+   "mercy"
+  ],
+  "month": [
+   "mouth"
+  ],
+  "mouth": [
+   "month",
+   "south",
+   "youth"
+  ],
+  "south": [
+   "mouth",
+   "youth"
+  ],
+  "youth": [
+   "mouth",
+   "south"
+  ],
+  "nerve": [
+   "serve"
+  ],
+  "serve": [
+   "nerve"
+  ],
+  "noisy": [
+   "noise"
+  ],
+  "nurse": [
+   "purse"
+  ],
+  "onion": [
+   "union"
+  ],
+  "union": [
+   "onion"
+  ],
+  "point": [
+   "paint",
+   "print"
+  ],
+  "print": [
+   "paint",
+   "point"
+  ],
+  "pitch": [
+   "patch",
+   "witch"
+  ],
+  "peace": [
+   "place"
+  ],
+  "place": [
+   "peace",
+   "plane",
+   "plate"
+  ],
+  "polar": [
+   "solar"
+  ],
+  "solar": [
+   "polar"
+  ],
+  "prize": [
+   "price",
+   "pride",
+   "prime"
+  ],
+  "pulse": [
+   "purse"
+  ],
+  "quote": [
+   "quite"
+  ],
+  "react": [
+   "reach"
+  ],
+  "rough": [
+   "tough"
+  ],
+  "tough": [
+   "rough",
+   "touch"
+  ],
+  "scene": [
+   "scent"
+  ],
+  "scent": [
+   "scene"
+  ],
+  "scope": [
+   "score"
+  ],
+  "score": [
+   "scope",
+   "shore",
+   "store"
+  ],
+  "shore": [
+   "score",
+   "share",
+   "short"
+  ],
+  "store": [
+   "score",
+   "shore",
+   "stare"
+  ],
+  "shade": [
+   "shake",
+   "shame",
+   "shape"
+  ],
+  "shake": [
+   "shade",
+   "shame",
+   "shape"
+  ],
+  "shape": [
+   "shade",
+   "shake",
+   "shame"
+  ],
+  "share": [
+   "shade",
+   "shake",
+   "shame"
+  ],
+  "snake": [
+   "shake"
+  ],
+  "sharp": [
+   "share"
+  ],
+  "spare": [
+   "share",
+   "space",
+   "stare"
+  ],
+  "sheep": [
+   "sheet",
+   "sleep",
+   "steep"
+  ],
+  "sheet": [
+   "sheep",
+   "sweet"
+  ],
+  "sleep": [
+   "sheep",
+   "steep",
+   "sweep"
+  ],
+  "sweep": [
+   "sheep",
+   "sleep",
+   "steep"
+  ],
+  "sweet": [
+   "sheet",
+   "sweep"
+  ],
+  "shelf": [
+   "shell"
+  ],
+  "shift": [
+   "shirt"
+  ],
+  "shirt": [
+   "shift",
+   "short"
+  ],
+  "shock": [
+   "stock"
+  ],
+  "stock": [
+   "shock",
+   "stick"
+  ],
+  "shoot": [
+   "short",
+   "shout"
+  ],
+  "slice": [
+   "slide"
+  ],
+  "smart": [
+   "start"
+  ],
+  "space": [
+   "spare"
+  ],
+  "staff": [
+   "stiff",
+   "stuff"
+  ],
+  "stiff": [
+   "staff",
+   "stuff"
+  ],
+  "stuff": [
+   "staff",
+   "stiff"
+  ],
+  "stage": [
+   "stare",
+   "state"
+  ],
+  "state": [
+   "stage",
+   "stare"
+  ],
+  "stain": [
+   "stair"
+  ],
+  "steal": [
+   "steam",
+   "steel"
+  ],
+  "steel": [
+   "steal",
+   "steep"
+  ],
+  "stove": [
+   "stone",
+   "store"
+  ],
+  "storm": [
+   "store",
+   "story"
+  ],
+  "story": [
+   "store",
+   "storm"
+  ],
+  "strike": [
+   "stroke"
+  ],
+  "stroke": [
+   "strike"
+  ],
+  "there": [
+   "theme",
+   "these",
+   "where"
+  ],
+  "these": [
+   "theme",
+   "there"
+  ],
+  "where": [
+   "there"
+  ],
+  "thick": [
+   "think",
+   "trick"
+  ],
+  "those": [
+   "whose"
+  ],
+  "whose": [
+   "those",
+   "whole"
+  ],
+  "touch": [
+   "tough"
+  ],
+  "truck": [
+   "track",
+   "trick"
+  ],
+  "while": [
+   "white",
+   "whole"
+  ],
+  "white": [
+   "while",
+   "write"
+  ],
+  "write": [
+   "white"
+  ],
+  "worst": [
+   "worse"
+  ]
+ }
+}
