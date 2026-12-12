@@ -176,7 +176,7 @@ const CORE_PIECES: MlgxPiece[] = [
             { text: "飘飘乎如遗世独立，羽化而登仙。", key: true, cue: "《赤壁赋》中写泛舟超然、仿佛脱离尘世而成仙的两句", motifs: ["比喻"] },
             { text: "寄蜉蝣于天地，渺沧海之一粟。", key: true, cue: "《赤壁赋》中写人于天地间渺小如虫蚁米粒的句子是", traps: { 蜉: ["浮", "俘"], 粟: ["栗", "票"] } },
             { text: "余音袅袅，不绝如缕。", key: true, cue: "《赤壁赋》中形容洞箫尾音婉转悠长、连绵不断的两句", highFreq: true },
-            { text: "哀吾生之须臾，羡长江之无穷。", key: true, cont: true },
+            { text: "哀吾生之须臾，羡长江之无穷。", key: true },
             { text: "惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色。", key: true },
             { text: "舳舻千里，旌旗蔽空。", key: true, traps: { 舳: ["轴", "舟"], 舻: ["卢", "鲁"] } },
             { text: "况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿。", key: true, traps: { 麋: ["米", "糜"] } },
@@ -389,7 +389,7 @@ const CORE_PIECES: MlgxPiece[] = [
         key: "《春江花月夜》·张若虚", src: "《春江花月夜》", author: "张若虚", dynasty: "唐", stage: "high", genre: "poem",
         lines: [
             { text: "春江潮水连海平，海上明月共潮生。", key: true, cue: "《春江花月夜》开篇写明月随潮涌生的句子是", motifs: ["季节"] },
-            { text: "江畔何人初见月？江月何年初照人？", key: true, cue: "《春江花月夜》中对宇宙人生发出哲思追问的句子是", cont: true },
+            { text: "江畔何人初见月？江月何年初照人？", key: true, cue: "《春江花月夜》中对宇宙人生发出哲思追问的句子是" },
             { text: "人生代代无穷已，江月年年望相似。", key: true, traps: { 已: ["己", "巳"] }, cont: true },
             { text: "谁家今夜扁舟子？何处相思明月楼？", key: true, traps: { 扁: ["偏", "篇"] } },
             { text: "此时相望不相闻，愿逐月华流照君。", key: true },
@@ -584,7 +584,7 @@ const CORE_PIECES: MlgxPiece[] = [
         lines: [
             { text: "莫听穿林打叶声，何妨吟啸且徐行。", key: true },
             { text: "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。", key: true, cue: "《定风波》中写任凭风雨、泰然自若的句子是", traps: { 芒: ["茫", "氓"] }, cont: true },
-            { text: "回首向来萧瑟处，归去，也无风雨也无晴。", key: true, cue: "《定风波》结尾写宠辱不惊的句子是", traps: { 萧: ["箫", "潇"] }, cont: true, highFreq: true },
+            { text: "回首向来萧瑟处，归去，也无风雨也无晴。", key: true, cue: "《定风波》结尾写宠辱不惊的句子是", traps: { 萧: ["箫", "潇"] }, highFreq: true },
         ],
     },
     {
@@ -600,7 +600,7 @@ const CORE_PIECES: MlgxPiece[] = [
         lines: [
             { text: "纤云弄巧，飞星传恨，银汉迢迢暗度。", key: true, traps: { 迢: ["条", "苕"] } },
             { text: "金风玉露一相逢，便胜却人间无数。", key: true, cue: "《鹊桥仙》中写相逢胜过人间的句子是", cont: true },
-            { text: "两情若是久长时，又岂在朝朝暮暮。", key: true, cue: "《鹊桥仙》结尾写真情不在朝夕的名句", traps: { 暮: ["幕", "墓"] }, cont: true, highFreq: true },
+            { text: "两情若是久长时，又岂在朝朝暮暮。", key: true, cue: "《鹊桥仙》结尾写真情不在朝夕的名句", traps: { 暮: ["幕", "墓"] }, highFreq: true },
             { text: "佳期如梦，忍顾鹊桥归路。", key: true, cue: "《鹊桥仙》中写相会如梦幻、不忍回望归路的两句", highFreq: true },
         ],
     },
@@ -618,7 +618,7 @@ const CORE_PIECES: MlgxPiece[] = [
             { text: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", key: true, cue: "《声声慢》开篇十四叠字写愁绪的句子是", traps: { 凄: ["萋", "妻"] } },
             { text: "三杯两盏淡酒，怎敌他、晚来风急！", key: true, traps: { 盏: ["站", "浅"] } },
             { text: "满地黄花堆积，憔悴损，如今有谁堪摘？", key: true, traps: { 憔: ["瞧", "樵"] }, motifs: ["花名"] },
-            { text: "梧桐更兼细雨，到黄昏、点点滴滴。", key: true, cont: true },
+            { text: "梧桐更兼细雨，到黄昏、点点滴滴。", key: true },
             { text: "这次第，怎一个愁字了得！", key: true, cue: "《声声慢》结尾直抒愁怀的句子是", cont: true },
         ],
     },
@@ -656,7 +656,7 @@ const CORE_PIECES: MlgxPiece[] = [
             { text: "舞榭歌台，风流总被，雨打风吹去。", key: true, traps: { 榭: ["谢", "税"] } },
             { text: "金戈铁马，气吞万里如虎。", key: true, cue: "《永遇乐》中写刘裕北伐气势的句子是", motifs: ["比喻"], highFreq: true },
             { text: "四十三年，望中犹记，烽火扬州路。", key: true, cue: "《永遇乐》中写北望烽火、追忆当年的句子是" },
-            { text: "元嘉草草，封狼居胥，赢得仓皇北顾。", key: true, traps: { 胥: ["虚", "婿"] }, cont: true },
+            { text: "元嘉草草，封狼居胥，赢得仓皇北顾。", key: true, traps: { 胥: ["虚", "婿"] } },
             { text: "凭谁问：廉颇老矣，尚能饭否？", key: true, cue: "《永遇乐》结尾以廉颇自况的句子是", traps: { 廉: ["镰", "兼"], 颇: ["坡", "波"] } },
         ],
     },
