@@ -7,7 +7,8 @@
  * (补领的令牌服务端计时会偏短, 可能被「上报用时短于实际游戏时长」拒绝,
  *  结算窗「重试提交」稍候再试即可通过)。
  */
-export async function fetchRankToken(game: string, mode: string): Promise<string> {
+export async function fetchRankToken(game: string, mode: string, retry = 1): Promise<string> {
+    const once = async () => {
     try {
         const res = await fetch(`/${game}/api/session`, {
             method: "POST",
@@ -19,4 +20,9 @@ export async function fetchRankToken(game: string, mode: string): Promise<string
     } catch {
         return "";
     }
+    };
+    const t = await once();
+    if (t || retry <= 0) return t;
+    await new Promise((r) => setTimeout(r, 700));   // v2.9.20: 失败重试一次, 避免偶发 KV 抖动直接判"没凭证"
+    return once();
 }

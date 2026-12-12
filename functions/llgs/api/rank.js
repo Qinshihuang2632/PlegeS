@@ -105,7 +105,7 @@ export async function onRequestPost({ request, env }) {
 
     // 成绩合理性: 纯排序题, 手快的玩家确实能 5 秒内做完(2026-12-11 有玩家被误判),
     // 故下限从 10s 放宽到 4s —— 只保留最基本的防脚本意义
-    if (secs < 3) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);   // v1.3.5: 三档统一 3.0s(0.1 秒精度)
+    if (secs < 1.5) return json({ ok: false, msg: "成绩无效:用时过短" }, 400);   // v1.3.6: 3.0 → 1.5s(已有玩家 2.6s 通关被误判)
 
     // v2.8.0 一次性会话令牌: 存在 + IP 一致 + 难度匹配 + 服务端时长校验
     const token = String(body.token ?? "");

@@ -16,6 +16,6 @@ export async function onRequestPost({ request, env }) {
     const mode = String(body.mode ?? "");
     if (!MODES.includes(mode)) return json({ ok: false, msg: "难度参数错误" }, 400);
     const token = await issueGameSession(env, "llgs", mode, clientIp(request));
-    if (!token) return json({ ok: false, msg: "操作过于频繁,请稍后再试" }, 429);
+    if (!token) return json({ ok: false, msg: "开局凭证申领失败,请稍后重试" }, 429);
     return json({ ok: true, token });
 }
