@@ -140,8 +140,9 @@ export async function onRequestPost({ request, env }) {
     const ip = clientIp(request);
 
     if (action === "create") {
-        const n = await countIncr(env, `prof:new:${ip}`, 3600, 5);
-        if (n > 5) return json({ ok: false, msg: "创建过于频繁,请稍后再试" }, 429);
+        /* v2.9.32: 5 → 30 次/小时 —— 5 太小: 正常玩家失败重试/换设备试几次 + 同网多人共用出口 IP 就会被误伤 */
+        const n = await countIncr(env, `prof:new:${ip}`, 3600, 30);
+        if (n > 30) return json({ ok: false, msg: "创建过于频繁,请稍后再试" }, 429);
         // 秒级随机避免撞码(60bit 碰撞概率可忽略, 仍做一次存在性检查)
         let code = "";
         for (let i = 0; i < 3; i++) {
