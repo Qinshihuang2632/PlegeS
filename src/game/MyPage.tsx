@@ -14,15 +14,11 @@ import { PLATFORM_VERSION } from "@/version";
 import { LevelNav } from "./LevelNav";
 import { useEffect } from "react";
 import {
-    createPersonalId, restorePersonalId, pushProfile, clearLocalId, loadProfile, maskId, bindNickname, uidOf,
+    createPersonalId, restorePersonalId, pushProfile, clearLocalId, loadProfile, maskId, bindNickname,
     type PlayerProfile,
 } from "./playerProfile";
 
 const GAME_NAME: Record<string, string> = { hlgx: "化了个学", ylgy: "英了个语", clgz: "错了个字", flgl: "分了个类", plgp: "配了个平", mlgx: "默了个写", llgs: "历了个史" };
-const GAME_API: Record<string, string> = {
-    hlgx: "/hlgx/api/rank", ylgy: "/ylgy/api/rank", clgz: "/clgz/api/rank",
-    flgl: "/flgl/api/rank", plgp: "/plgp/api/rank", mlgx: "/mlgx/api/rank", llgs: "/llgs/api/rank",
-};
 interface MyScore { game: string; mode: string; rank: number; total: number; score: number | null; time: number | null }
 const MODE_NAME: Record<string, string> = { easy: "简单", normal: "标准", challenge: "困难", hard: "困难", extreme: "挑战", all: "全部" };
 
@@ -72,36 +68,20 @@ export function MyPage() {
         setMsg(r.ok ? { ok: true, text: "已同步到云端" } : { ok: false, text: r.msg ?? "同步失败" });
     };
 
-    /* 我的成绩(v2.9.31): 拉各游戏/难度的榜单, 找出属于我的条目(按 uid 或 绑定昵称) */
+    /* 我的成绩(v2.9.31 / v2.9.33 改服务端查询): /api/scores 按个人 ID 扫各榜单, 含 uid 新记录 + 同名老记录 */
     const loadScores = async (p: PlayerProfile) => {
-        const uid = uidOf(p.code ?? "");
-        const nm = p.name ?? "";
-        if (!uid && !nm) { setScores([]); return; }
-        const pairs = [...new Set(p.recent.map((r) => `${r.g}|${r.m}`))];
-        if (pairs.length === 0) { setScores([]); return; }
+        if (!p.code) { setScores([]); return; }
         setScoresBusy(true);
-        const out: MyScore[] = [];
-        for (const pair of pairs) {
-            const [g, m] = pair.split("|");
-            const api = GAME_API[g];
-            if (!api) continue;
-            try {
-                const res = await fetch(`${api}?mode=${encodeURIComponent(m)}&platform=all`);
-                const d = await res.json().catch(() => null);
-                const list: Array<{ name?: string; uid?: string; score?: number; clears?: number; time?: number }> = d?.rank ?? [];
-                const idx = list.findIndex((e) => (uid && e.uid === uid) || (!e.uid && nm && e.name === nm));
-                if (idx >= 0) {
-                    const e = list[idx];
-                    out.push({ game: g, mode: m, rank: idx + 1, total: list.length, score: typeof e.score === "number" ? e.score : (typeof e.clears === "number" ? e.clears : null), time: typeof e.time === "number" ? e.time : null });
-                }
-            } catch { /* 单个榜单失败不影响其它 */ }
-        }
-        setScores(out);
+        try {
+            const res = await fetch(`/api/scores?code=${encodeURIComponent(p.code)}`);
+            const d = await res.json().catch(() => null);
+            setScores((d?.scores ?? []) as MyScore[]);
+        } catch { setScores([]); }
         setScoresBusy(false);
     };
 
     useEffect(() => {
-        if (profile.code || profile.name) void loadScores(profile);
+        if (profile.code) void loadScores(profile);
         else setScores(null);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [profile.code, profile.name]);
@@ -199,8 +179,8 @@ export function MyPage() {
 
             {/* 我的成绩 */}
             <section className="mt-4 rounded-2xl border bg-card p-5 shadow-sm">
-                <h2 className="text-sm font-semibold">我的成绩</h2>
-                <p className="mt-1 text-xs text-muted-foreground">各游戏在榜上的最好名次(按最近玩过的游戏与难度查询)。</p>
+                <h2 className="text-sm font-semibold">我的成绩{scores && scores.length > 0 ? `（${scores.length} 条上榜记录）` : ""}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">各游戏在榜上的最好名次(含按昵称认领的历史记录)。</p>
                 {scoresBusy ? (
                     <p className="mt-3 text-xs text-muted-foreground">正在查询排行榜…</p>
                 ) : !scores ? (
