@@ -274,3 +274,10 @@ export async function bindNickname(raw: string): Promise<BindNameResult> {
         return { ok: false, msg: "网络异常,请稍后再试" };
     }
 }
+
+
+/** 已绑定个人 ID 且已绑定昵称 → 返回昵称; 否则返回 ""(局内据此隐藏可编辑的昵称栏, 改名走 /me) */
+export function boundName(): string {
+    const p = loadProfile();
+    return p.code && p.name ? p.name : "";
+}

@@ -8,7 +8,7 @@
  * 排行榜移至主界面与「化了个学」共用(见 /hlgx/rank)。
  */
 import { useEffect, useRef, useState } from "react";
-import { recordPlay } from "@/game/playerProfile";
+import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -469,19 +469,23 @@ export function YlgyPage() {
 
             {/* 昵称行: 输入 + 二次确认 + 排行参与开关 + 错误提示(独占一行, 窄屏自动换行, v1.6.1) */}
             <div className="relative z-50 mb-2 flex flex-wrap items-center justify-center gap-2">
-                <div className="flex items-center gap-1">
-                    <input
-                        value={nameDraft}
-                        maxLength={10}
-                        placeholder="昵称"
-                        onChange={(e) => onNameDraftChange(e.target.value)}
-                        onKeyDown={(e) => { if (e.key === "Enter") requestNameConfirm(); }}
-                        className="w-24 rounded-lg border bg-card px-2 py-1 text-sm outline-none focus:border-primary"
-                        aria-label="当前昵称,点击直接修改"
-                        title="当前昵称,修改后需二次确认并重开本局"
-                    />
-                    <Button size="sm" variant="ghost" className="h-8 w-8 shrink-0 p-0" onClick={requestNameConfirm} aria-label="确认修改昵称">✓</Button>
-                </div>
+                {boundName() ? (
+                    <span className="text-sm text-muted-foreground">昵称 <b className="text-foreground">{boundName()}</b> · 已绑定</span>
+                ) : (
+                    <div className="flex items-center gap-1">
+                        <input
+                            value={nameDraft}
+                            maxLength={10}
+                            placeholder="昵称"
+                            onChange={(e) => onNameDraftChange(e.target.value)}
+                            onKeyDown={(e) => { if (e.key === "Enter") requestNameConfirm(); }}
+                            className="w-24 rounded-lg border bg-card px-2 py-1 text-sm outline-none focus:border-primary"
+                            aria-label="当前昵称,点击直接修改"
+                            title="当前昵称,修改后需二次确认并重开本局"
+                        />
+                        <Button size="sm" variant="ghost" className="h-8 w-8 shrink-0 p-0" onClick={requestNameConfirm} aria-label="确认修改昵称">✓</Button>
+                    </div>
+                )}
                 <RankPartToggle active={rankActive} onConfirmedChange={confirmRankPart} />
             </div>
 

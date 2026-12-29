@@ -7,7 +7,7 @@
  * 榜单: 独立 API /llgs/api/rank, 排序 归位对数↓ → 用时↑ → 失误↑ → 提示↑。
  */
 import { useEffect, useRef, useState } from "react";
-import { recordPlay } from "@/game/playerProfile";
+import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -436,18 +436,22 @@ function ReadyScreen(props: {
 
             {/* 昵称行 + 排行开关（窄屏换行） */}
             <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
-                <div className="flex items-center gap-1">
-                    <input
-                        value={props.nameDraft}
-                        maxLength={10}
-                        placeholder="昵称"
-                        onChange={(e) => props.onNameDraftChange(e.target.value)}
-                        onKeyDown={(e) => { if (e.key === "Enter") props.onNameConfirm(); }}
-                        className="w-24 rounded-lg border bg-card px-2 py-1 text-sm outline-none focus:border-primary"
-                        aria-label="当前昵称"
-                    />
-                    <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={props.onNameConfirm} aria-label="确认修改昵称">✓</Button>
-                </div>
+                {boundName() ? (
+                    <span className="text-sm text-muted-foreground">昵称 <b className="text-foreground">{boundName()}</b> · 已绑定</span>
+                ) : (
+                    <div className="flex items-center gap-1">
+                        <input
+                            value={props.nameDraft}
+                            maxLength={10}
+                            placeholder="昵称"
+                            onChange={(e) => props.onNameDraftChange(e.target.value)}
+                            onKeyDown={(e) => { if (e.key === "Enter") props.onNameConfirm(); }}
+                            className="w-24 rounded-lg border bg-card px-2 py-1 text-sm outline-none focus:border-primary"
+                            aria-label="当前昵称"
+                        />
+                        <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={props.onNameConfirm} aria-label="确认修改昵称">✓</Button>
+                    </div>
+                )}
                 <RankPartToggle active={props.rankActive} onConfirmedChange={props.onRankToggle} />
                 {props.nameTip && <span className="text-xs font-semibold text-destructive">{props.nameTip}</span>}
             </div>
