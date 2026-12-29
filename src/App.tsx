@@ -7,6 +7,7 @@ import { RulesPage, FeedbackPage, ThanksPage } from "./game/HubPages";
 import { AtlasPage } from "./game/AtlasPage";
 import { SupportPage } from "./game/SupportPage";
 import { UpdatesPage } from "./game/UpdatesPage";
+import { MyPage } from "./game/MyPage";
 import { HuaPage } from "./game/HuaPage";
 import { RankPage } from "./game/RankPage";
 import { YlgyPage } from "./game2/YlgyPage";
@@ -26,6 +27,7 @@ export default function App() {
                 <Route path="/hlgx/atlas" element={<AtlasPage />} />
                 <Route path="/support" element={<SupportPage />} />
                 <Route path="/updates" element={<UpdatesPage />} />
+                <Route path="/me" element={<MyPage />} />
                 <Route path="/rules" element={<RulesPage />} />
                 <Route path="/feedback" element={<FeedbackPage />} />
                 <Route path="/thanks" element={<ThanksPage />} />

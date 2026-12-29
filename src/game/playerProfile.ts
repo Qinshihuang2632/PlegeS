@@ -103,3 +103,132 @@ export function setSeenUpdate(tag: string, version: string): void {
     p.seenUpdates[tag] = version;
     saveProfile(p);
 }
+
+/* ---------------- 第 3 期: 个人 ID 与服务端同步 ---------------- */
+
+/** 版本号比较: v2.9.20 > v2.9.18(按数字段) */
+export function compareVersion(a: string, b: string): number {
+    const na = a.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    const nb = b.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    for (let i = 0; i < Math.max(na.length, nb.length); i++) {
+        const d = (na[i] ?? 0) - (nb[i] ?? 0);
+        if (d !== 0) return d;
+    }
+    return 0;
+}
+
+/** 界面展示用的掩码: 只显示首尾各 4 位 */
+export function maskId(code: string): string {
+    if (!code) return "";
+    const s = code.replace(/-/g, "");
+    if (s.length !== 12) return "••••-••••-••••";
+    return `${s.slice(0, 4)}-••••-${s.slice(8, 12)}`;
+}
+
+export interface SyncResult { ok: boolean; msg?: string; code?: string; conflict?: boolean }
+
+/** 合并两份档案(本地 vs 服务端): 取"更完整"的一方, 不丢失任何一边的记录 */
+export function mergeProfiles(local: PlayerProfile, remote: PlayerProfile): PlayerProfile {
+    const out: PlayerProfile = {
+        v: 1,
+        code: local.code || remote.code,
+        createdAt: Math.min(local.createdAt || remote.createdAt, remote.createdAt || local.createdAt),
+        updatedAt: Math.max(local.updatedAt, remote.updatedAt),
+        games: {},
+        seenUpdates: {},
+        recent: [],
+    };
+    for (const g of new Set([...Object.keys(local.games), ...Object.keys(remote.games)])) {
+        const a = local.games[g], b = remote.games[g];
+        out.games[g] = {
+            plays: Math.max(a?.plays ?? 0, b?.plays ?? 0),
+            tutorial: !!(a?.tutorial || b?.tutorial),
+            lastPlayAt: Math.max(a?.lastPlayAt ?? 0, b?.lastPlayAt ?? 0) || undefined,
+        };
+    }
+    for (const k of new Set([...Object.keys(local.seenUpdates), ...Object.keys(remote.seenUpdates)])) {
+        const a = local.seenUpdates[k] ?? "", b = remote.seenUpdates[k] ?? "";
+        out.seenUpdates[k] = compareVersion(a, b) >= 0 ? a : b;
+    }
+    const seen = new Set<string>();
+    out.recent = [...local.recent, ...remote.recent]
+        .sort((x, y) => y.at - x.at)
+        .filter((r) => { const k = `${r.g}|${r.m}|${r.at}`; if (seen.has(k)) return false; seen.add(k); return true; })
+        .slice(0, MAX_RECENT);
+    return out;
+}
+
+/** 生成个人 ID: 把当前本地档案上传为新档案; 成功后写入本地 code(完整 ID 只在这里返回一次) */
+export async function createPersonalId(): Promise<SyncResult> {
+    const p = loadProfile();
+    try {
+        const res = await fetch("/api/profile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "create", profile: p }),
+        });
+        const d = await res.json().catch(() => null);
+        if (!res.ok || !d?.ok) return { ok: false, msg: d?.msg ?? "生成失败,请稍后再试" };
+        const now = loadProfile();
+        now.code = d.code;
+        saveProfile(now);
+        return { ok: true, code: d.code };
+    } catch {
+        return { ok: false, msg: "网络异常,请稍后再试" };
+    }
+}
+
+/** 用个人 ID 恢复档案: 拉到后与本地合并(本地无数据则直接覆盖) */
+export async function restorePersonalId(raw: string): Promise<SyncResult> {
+    const code = raw.toUpperCase().replace(/[^0-9A-Z]/g, "");
+    if (code.length !== 12) return { ok: false, msg: "个人 ID 应为 12 位(形如 ABCD-EFGH-JKLM)" };
+    try {
+        const res = await fetch(`/api/profile?code=${encodeURIComponent(code)}`);
+        const d = await res.json().catch(() => null);
+        if (!res.ok || !d?.ok) return { ok: false, msg: d?.msg ?? "找不到这个个人 ID" };
+        const local = loadProfile();
+        const merged = mergeProfiles(local, d.profile as PlayerProfile);
+        merged.code = d.profile.code ?? `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8, 12)}`;
+        saveProfile(merged);
+        return { ok: true, code: merged.code };
+    } catch {
+        return { ok: false, msg: "网络异常,请稍后再试" };
+    }
+}
+
+/** 把本地档案推到服务端(需要已有 code); 冲突时合并后重试一次 */
+export async function pushProfile(): Promise<SyncResult> {
+    const p = loadProfile();
+    if (!p.code) return { ok: false, msg: "尚未生成个人 ID" };
+    try {
+        const res = await fetch("/api/profile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "save", code: p.code, profile: p, updatedAt: p.updatedAt }),
+        });
+        const d = await res.json().catch(() => null);
+        if (res.status === 409 && d?.conflict && d.profile) {
+            const merged = mergeProfiles(loadProfile(), d.profile as PlayerProfile);
+            merged.code = p.code;
+            saveProfile(merged);
+            const res2 = await fetch("/api/profile", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "save", code: p.code, profile: merged, updatedAt: merged.updatedAt }),
+            });
+            const d2 = await res2.json().catch(() => null);
+            return res2.ok && d2?.ok ? { ok: true } : { ok: false, msg: d2?.msg ?? "保存失败" };
+        }
+        if (!res.ok || !d?.ok) return { ok: false, msg: d?.msg ?? "保存失败" };
+        return { ok: true };
+    } catch {
+        return { ok: false, msg: "网络异常,请稍后再试" };
+    }
+}
+
+/** 清除本机绑定(个人 ID 保留在服务端, 之后可用它重新恢复) */
+export function clearLocalId(): void {
+    const p = loadProfile();
+    delete p.code;
+    saveProfile(p);
+}

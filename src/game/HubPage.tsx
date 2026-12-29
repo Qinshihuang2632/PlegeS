@@ -77,6 +77,8 @@ export function HubPage() {
             <footer className="mt-5 text-center text-xs text-muted-foreground">
                 <Link to="/support" className="hover:text-foreground">激励作者</Link>
                 <span className="mx-1.5" aria-hidden>·</span>
+                <Link to="/me" className="hover:text-foreground">我的档案</Link>
+                <span className="mx-1.5" aria-hidden>·</span>
                 <Link to="/updates" className="hover:text-foreground">更新日志</Link>
                 <span className="mx-1.5" aria-hidden>·</span>
                 p了个s · 平台 {PLATFORM_VERSION}(仅供个人娱乐)
