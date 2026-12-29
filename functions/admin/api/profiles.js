@@ -42,8 +42,8 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
     const me = await verifySession(env, request);
     if (!me) return unauthorized();
-    const csrf = csrfGuard(request);
-    if (!csrf.ok) return json({ ok: false, msg: csrf.msg ?? "跨站请求被拒绝" }, 403);
+    const csrf = csrfGuard(request);   // csrfGuard 通过时返回 null, 不通过时返回 403 响应(v2.9.34 修正: 之前误用 .ok 导致 500)
+    if (csrf) return csrf;
 
     let body = {};
     try { body = await request.json(); } catch { /* ignore */ }
