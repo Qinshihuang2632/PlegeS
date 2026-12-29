@@ -8,6 +8,7 @@
  * 排行榜移至主界面与「化了个学」共用(见 /hlgx/rank)。
  */
 import { useEffect, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -199,6 +200,7 @@ export function YlgyPage() {
 
     /* 提交成绩(独立函数, 结算窗「重试提交」复用) */
     const submitScore = async (g: YlgyGame, time: number) => {
+        recordPlay("ylgy", g.mode, g.win ? 1 : 0, time);
         const nm = name.trim();
         if (!nm) return;
         try {

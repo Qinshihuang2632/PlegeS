@@ -7,6 +7,7 @@
  * 榜单: 独立 API /clgz/api/rank, 排序 得分↓ → 用时↑ → 提交早者优先。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -256,6 +257,7 @@ export function ClgzPage() {
     const finish = async () => {
         const time = Math.max(1, Math.ceil((Date.now() - startAtRef.current) / 1000));   // v1.4.3: 向上取整(此前 floor 会少算不足 1 秒的部分)
         setElapsed(time);
+        recordPlay("clgz", "all", score, time);
         setPhase("result");
         // v1.0.8 音效: 全对 → 通关音, 否则 → 失败音(错了个字无血量/胜负机制, 以是否全对判定)
         const finalScore = score;   // 分数已逐题累计, 无需再加

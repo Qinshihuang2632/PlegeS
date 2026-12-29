@@ -13,6 +13,7 @@ import { MLGX_VERSION } from "@/game6/version";
 import { FLGL_VERSION } from "@/game4/version";
 import { LLGS_VERSION } from "@/game7/version";
 import { APP_VERSION, PLATFORM_VERSION } from "@/version";
+import { getSeenUpdate, setSeenUpdate, loadProfile } from "@/game/playerProfile";
 
 export interface UpdateItem {
     tag: string;      // 游戏/平台名
@@ -48,3 +49,37 @@ const CURRENT_VERSION: Record<string, string> = {
 export const LATEST_UPDATES: UpdateItem[] = UPDATE_ITEMS.filter((i) => CURRENT_VERSION[i.tag] === i.version);
 
 export const UPDATE_ID = hashId(JSON.stringify(LATEST_UPDATES));
+
+/* ---------------- v2.9.28 更新弹窗个性化 ----------------
+ * 以前是「全局哈希变了就弹」, 所有人看到同一批。
+ * 现在按玩家档案里的 seenUpdates[tag] 过滤: 只弹该玩家没看过的版本。
+ * 新玩家首次进来不弹(已静默记账), 免得把历史全灌给他。 */
+export function cmpVersion(a: string, b: string): number {
+    const na = a.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    const nb = b.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    for (let i = 0; i < Math.max(na.length, nb.length); i++) {
+        const d = (na[i] ?? 0) - (nb[i] ?? 0);
+        if (d !== 0) return d;
+    }
+    return 0;
+}
+
+/** 该玩家还没看过的更新条目(按 seenUpdates 里的版本比较) */
+export function pendingUpdates(): UpdateItem[] {
+    return LATEST_UPDATES.filter((it) => cmpVersion(it.version, getSeenUpdate(it.tag)) > 0);
+}
+
+/** 关闭弹窗/发给新玩家时: 把当前所有 tag 记为已看到 */
+export function markAllUpdatesSeen(): void {
+    for (const it of LATEST_UPDATES) setSeenUpdate(it.tag, it.version);
+}
+
+/** 全新玩家(没有任何游玩/任何 seen 记录) → 静默记为已看, 不弹历史 */
+export function seedUpdatesForNewPlayer(): void {
+    try {
+        const p = loadProfile();
+        const opened = Object.keys(p.seenUpdates).length > 0;
+        const played = Object.keys(p.games).length > 0;
+        if (!opened && !played) markAllUpdatesSeen();
+    } catch { /* ignore */ }
+}

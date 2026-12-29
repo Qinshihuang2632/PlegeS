@@ -7,6 +7,7 @@
  * 榜单: 独立 API /llgs/api/rank, 排序 归位对数↓ → 用时↑ → 失误↑ → 提示↑。
  */
 import { useEffect, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -115,6 +116,7 @@ export function LlgsPage() {
         if (st.phase === "win") HLGX_Audio.win();
         const time = Math.max(0.1, Math.round(st.elapsed * 10) / 10);   // v1.3.4: 0.1 秒精度
         const score = flatCols(st.cols).length;
+        recordPlay("llgs", mode, score, time);
         const total = flatCols(st.cols).length;
         const info: ResultInfo = {
             win: true, score, total, time,

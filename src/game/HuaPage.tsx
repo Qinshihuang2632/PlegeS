@@ -7,6 +7,7 @@
  *   - 全部弹窗带「✕」关闭; 非首页带「返回大厅」
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { recordPlay, markTutorial } from "@/game/playerProfile";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -165,6 +166,7 @@ export function HuaPage() {
 
     const closeTutorial = () => {
         localStorage.setItem(TUTORIAL_KEY, "1");
+        markTutorial("hlgx");
         setTutorialOpen(false);
         if (!(playerNameRef.current || readStoredSkip())) setNameOpen(true);   // v2.3.17: 引导结束不自动开局
     };
@@ -340,6 +342,7 @@ export function HuaPage() {
     const submitScore = useCallback(async (time: number) => {
         const r = game.result;
         if (!r) return;
+        recordPlay("hlgx", game.mode, r.win ? 1 : 0, time);
         if (!inRankRef.current || !playerNameRef.current) {
             setResultInfo({ win: r.win, remain: r.remain, tools: r.tools, time, surpassed: null, failed: false, skipped: true });
             // v2.8.5: 未参与排行榜的游玩也上报记录(后台查看, 静默失败)

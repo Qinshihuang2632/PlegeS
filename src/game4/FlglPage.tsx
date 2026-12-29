@@ -8,6 +8,7 @@
  * 榜单: 独立 API /flgl/api/rank, 排序 正确数↓ → 用时↑。
  */
 import { useEffect, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -147,6 +148,7 @@ export function FlglPage() {
         setPhase("result");
         setDrag(null);
         const time = Math.max(1, Math.ceil(st.elapsed));
+        recordPlay("flgl", mode, st.score, time);
         const info: ResultInfo = {
             win: st.phase === "win",
             loseReason: st.loseReason,

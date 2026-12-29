@@ -7,6 +7,7 @@
  * 榜单: 独立 API /plgp/api/rank, 排序 答对数↓ → 用时↑ → 提示使用↑。
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -158,6 +159,7 @@ export function PlgpPage() {
         else HLGX_Audio.lose();
         setPhase("result");
         const time = Math.max(1, Math.ceil(st.elapsed));
+        recordPlay("plgp", mode, st.score, time);
         const info: ResultInfo = {
             win: st.phase === "win",
             score: st.score,

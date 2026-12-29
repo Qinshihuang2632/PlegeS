@@ -6,6 +6,7 @@
  *         结算提交(超越数/失败重试)+查看排行榜; 三档难度独立榜单(与历了个史同构)。
  */
 import { useEffect, useRef, useState } from "react";
+import { recordPlay } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -127,6 +128,7 @@ export function MlgxPage() {
         const game = gameRef.current;
         const time = Math.max(1, game.elapsed);
         const score = game.score;
+        recordPlay("mlgx", mode, score, time);
         const toolsUsed = HINT_LIMIT - game.tools;
         const nm = name.trim();
         if (!nm || skipRank) {

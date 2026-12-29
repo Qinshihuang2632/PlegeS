@@ -13,16 +13,17 @@ import { Link } from "react-router";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
-import { UPDATE_ID, LATEST_UPDATES, UPDATE_SEEN_KEY } from "@/game/updateNotice";
+import { pendingUpdates, markAllUpdatesSeen, seedUpdatesForNewPlayer } from "@/game/updateNotice";
 import { SUBJECTS } from "./subjects";
 
 export function HubPage() {
-    /* 更新日志弹窗: UPDATE_ID 变化则弹一次, 关闭后 localStorage 记忆不再弹 */
+    /* 更新日志弹窗(v2.9.28 个性化): 只弹「该玩家没看过」的版本; 新玩家静默记账不弹历史 */
     const [updateOpen, setUpdateOpen] = useState(() => {
-        try { return localStorage.getItem(UPDATE_SEEN_KEY) !== UPDATE_ID; } catch { return true; }
+        try { seedUpdatesForNewPlayer(); return pendingUpdates().length > 0; } catch { return false; }
     });
+    const [pending] = useState(() => pendingUpdates());
     const closeUpdate = () => {
-        try { localStorage.setItem(UPDATE_SEEN_KEY, UPDATE_ID); } catch { /* 隐私模式忽略 */ }
+        markAllUpdatesSeen();
         setUpdateOpen(false);
     };
 
@@ -89,7 +90,7 @@ export function HubPage() {
                         <DialogDescription>本次更新内容,感谢每一位玩家与贡献者!</DialogDescription>
                     </DialogHeader>
                     <ul className="space-y-2">
-                        {LATEST_UPDATES.map((u) => (
+                        {pending.map((u) => (
                             <li key={u.tag + u.version} className="rounded-lg bg-muted/40 px-3 py-2">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">{u.tag}</span>
