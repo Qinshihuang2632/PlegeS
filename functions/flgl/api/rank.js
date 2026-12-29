@@ -116,7 +116,10 @@ export async function onRequestPost({ request, env }) {
     const surpassed = entries.filter((e) =>
         (e.platform ?? "desktop") === platform && keyLess(newKey, cmpKey(e))).length;
 
-    const entry = {
+        /* v2.9.30: 榜单条目归属到个人 ID(uid = 个人ID的哈希前缀, 不可逆; 未绑定个人ID则无此字段) */
+    const uid = String(body.uid ?? "").replace(/[^0-9a-f]/g, "").slice(0, 12);
+const entry = {
+        ...(uid ? { uid } : {}),
         name,
         score,
         time: secs,

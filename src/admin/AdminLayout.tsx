@@ -4,7 +4,7 @@
  * 移动端: 顶栏 + 底部导航(微信小程序风格), 内容区留出底部空间
  */
 import { NavLink, Outlet } from "react-router";
-import { Bot, History, LayoutDashboard, LogOut, MessageSquare, PenLine, ScrollText, Trophy, Users } from "lucide-react";
+import { Bot, History, LayoutDashboard, LogOut, MessageSquare, PenLine, ScrollText, Trophy, Users , UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "./AuthContext";
@@ -19,6 +19,7 @@ const NAV = [
     { to: "/ai", label: "AI 检测", icon: Bot },
     { to: "/clgzdata", label: "数据采集", icon: PenLine },
     { to: "/playlog", label: "游玩记录", icon: History },
+    { to: "/profiles", label: "昵称绑定", icon: UserRound },
 ];
 
 export function AdminLayout() {

@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { PLATFORM_VERSION } from "@/version";
 import { LevelNav } from "./LevelNav";
 import {
-    createPersonalId, restorePersonalId, pushProfile, clearLocalId, loadProfile, maskId,
+    createPersonalId, restorePersonalId, pushProfile, clearLocalId, loadProfile, maskId, bindNickname,
     type PlayerProfile,
 } from "./playerProfile";
 
@@ -27,6 +27,7 @@ export function MyPage() {
     const [freshCode, setFreshCode] = useState("");        // 刚生成时展示一次的完整 ID
     const [showCode, setShowCode] = useState(false);       // 一次性弹窗
     const [restoreInput, setRestoreInput] = useState("");
+    const [nameInput, setNameInput] = useState("");
     const copiedRef = useRef(false);
 
     const refresh = () => setProfile(loadProfile());
@@ -61,6 +62,17 @@ export function MyPage() {
         const r = await pushProfile();
         setBusy(false);
         setMsg(r.ok ? { ok: true, text: "已同步到云端" } : { ok: false, text: r.msg ?? "同步失败" });
+    };
+
+    const doBindName = async () => {
+        if (!nameInput.trim()) return;
+        setBusy(true); setMsg(null);
+        const r = await bindNickname(nameInput.trim());
+        setBusy(false);
+        if (!r.ok) { setMsg({ ok: false, text: r.msg ?? "绑定失败" }); return; }
+        setNameInput("");
+        setMsg({ ok: true, text: r.legacy ? `已绑定昵称「${r.name}」——这个昵称在旧排行榜里有成绩记录, 已为你认领` : `已绑定昵称「${r.name}」` });
+        refresh();
     };
 
     const doClear = () => {
@@ -107,6 +119,29 @@ export function MyPage() {
 
                 {msg && (
                     <p className={msg.ok ? "mt-2 text-xs font-semibold text-success" : "mt-2 text-xs font-semibold text-destructive"}>{msg.text}</p>
+                )}
+            </section>
+
+            {/* 昵称绑定 */}
+            <section className="mt-4 rounded-2xl border bg-card p-5 shadow-sm">
+                <h2 className="text-sm font-semibold">昵称绑定</h2>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    昵称全站唯一、与个人 ID 绑定: 绑定后排行榜成绩会记在你名下。改名 7 天只能一次。
+                </p>
+                {profile.code ? (
+                    <>
+                        {profile.name ? (
+                            <p className="mt-2 text-sm">当前绑定昵称: <b>{profile.name}</b></p>
+                        ) : (
+                            <p className="mt-2 text-xs text-muted-foreground">还没有绑定昵称</p>
+                        )}
+                        <div className="mt-3 flex gap-2">
+                            <Input value={nameInput} onChange={(e) => setNameInput(e.target.value)} placeholder={profile.name ? "改个新昵称" : "输入昵称(≤10 字)"} maxLength={10} />
+                            <Button size="sm" onClick={() => void doBindName()} disabled={busy || !nameInput.trim()}>{profile.name ? "改名" : "绑定"}</Button>
+                        </div>
+                    </>
+                ) : (
+                    <p className="mt-2 text-xs text-muted-foreground">先在上面生成或恢复个人 ID, 再来绑定昵称。</p>
                 )}
             </section>
 

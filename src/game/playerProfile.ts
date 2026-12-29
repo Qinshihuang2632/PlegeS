@@ -30,6 +30,7 @@ export interface GameStat {
 export interface PlayerProfile {
     v: 1;
     code?: string;               // 个人 ID(第 3 期起)
+    name?: string;               // 绑定的昵称(第 4 期起; 唯一, 服务端权威)
     createdAt: number;
     updatedAt: number;
     games: Record<string, GameStat>;
@@ -231,4 +232,45 @@ export function clearLocalId(): void {
     const p = loadProfile();
     delete p.code;
     saveProfile(p);
+}
+
+
+/* ---------------- 第 4 期: uid 与昵称绑定 ---------------- */
+
+/** 个人 ID → 对外可展示的 uid(FNV-1a 32 位 hex, 不可逆): 榜单条目用它归属到人 */
+export function uidOf(code: string): string {
+    const s = String(code ?? "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+    if (!s) return "";
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, "0");
+}
+
+/** 当前玩家的 uid(未绑定个人 ID 时为空串) */
+export function myUid(): string {
+    return uidOf(loadProfile().code ?? "");
+}
+
+export interface BindNameResult { ok: boolean; msg?: string; name?: string; legacy?: boolean }
+
+/** 绑定/更换昵称(全局唯一; 改名 7 天冷却; 首次绑定旧榜昵称会返回 legacy=true) */
+export async function bindNickname(raw: string): Promise<BindNameResult> {
+    const p = loadProfile();
+    if (!p.code) return { ok: false, msg: "请先生成个人 ID" };
+    try {
+        const res = await fetch("/api/profile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "bindName", code: p.code, name: raw }),
+        });
+        const d = await res.json().catch(() => null);
+        if (!res.ok || !d?.ok) return { ok: false, msg: d?.msg ?? "绑定失败,请稍后再试" };
+        const now = loadProfile();
+        now.name = d.name;
+        saveProfile(now);
+        try { localStorage.setItem("hlgx_name", d.name); } catch { /* 让各游戏的昵称与绑定名一致 */ }
+        return { ok: true, name: d.name, legacy: !!d.legacy };
+    } catch {
+        return { ok: false, msg: "网络异常,请稍后再试" };
+    }
 }

@@ -13,6 +13,7 @@
  */
 import { json } from "../_lib/ranklib.js";
 import { countIncr, clientIp } from "../_lib/ratelimit.js";
+import { hasBadWord } from "../_lib/badwords.js";
 
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";   // Crockford Base32 (32 位, 无 I L O U)
 const GAME_KEYS = ["hlgx", "ylgy", "clgz", "flgl", "plgp", "mlgx", "llgs"];
@@ -76,6 +77,44 @@ export function sanitizeProfile(p) {
 }
 
 const KEY = (code) => "prof:" + code;
+const NAME_KEY = (slug) => "pname:" + slug;
+const RENAME_COOLDOWN_MS = 7 * 24 * 3600 * 1000;   // 改名冷却 7 天(防抢注)
+
+/* 各游戏榜单的 KV 键(用于「老昵称认领」检测: 该昵称在不在排行榜历史里) */
+const RANK_KEYS = [
+    "easy", "normal", "challenge", "extreme",                       // 化了个学(共享库裸模式名)
+    ...[].concat(...["easy", "normal", "hard"].map((m) => [
+        `ylgy:${m}`, `flgl:${m}`, `plgp:${m}`, `mlgx:${m}`, `llgs:${m}`,
+    ])),
+    "clgz:all",
+];
+
+/** 昵称规范化: NFKC 全半角统一 + 去首尾空白 + 小写 → 用作索引键 */
+function nameSlug(name) {
+    return String(name ?? "").normalize("NFKC").trim().toLowerCase();
+}
+
+function cleanName(raw) {
+    const nm = String(raw ?? "").normalize("NFKC").trim().replace(/[\u0000-\u001f\u007f]/g, "");
+    if (!nm) return { ok: false, msg: "昵称不能为空" };
+    if ([...nm].length > 10) return { ok: false, msg: "昵称不能超过 10 个字" };
+    if (/[<>]/.test(nm)) return { ok: false, msg: "昵称包含非法字符" };
+    if (hasBadWord(nm)) return { ok: false, msg: "昵称包含违禁词,请更换" };
+    return { ok: true, name: nm };
+}
+
+/** 该昵称是否已出现在某些排行榜历史里(老昵称认领: 给一个「这是你吗」的提示) */
+async function existsInLegacyRank(env, name) {
+    for (const k of RANK_KEYS) {
+        const raw = await env.RANKINGS.get(k);
+        if (!raw) continue;
+        try {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.some((e) => nameSlug(e?.name) === nameSlug(name))) return true;
+        } catch { /* skip */ }
+    }
+    return false;
+}
 
 export async function onRequestGet({ request, env }) {
     const ip = clientIp(request);
@@ -117,6 +156,47 @@ export async function onRequestPost({ request, env }) {
         return json({ ok: true, code, profile });
     }
 
+    /* v2.9.30: 绑定/更换昵称(唯一) —— 昵称全局唯一, 改名 7 天冷却; 首次绑定旧榜昵称记为「认领」 */
+    if (action === "bindName") {
+        const n = await countIncr(env, `prof:bind:${ip}`, 60, 20);
+        if (n > 20) return json({ ok: false, msg: "操作过于频繁,请稍后再试" }, 429);
+        const code = normCode(body.code);
+        if (!code) return json({ ok: false, msg: "个人 ID 格式不正确" }, 400);
+        const raw = await env.RANKINGS.get(KEY(code));
+        if (!raw) return json({ ok: false, msg: "找不到这个个人 ID" }, 404);
+        let stored = null;
+        try { stored = JSON.parse(raw); } catch { stored = null; }
+        if (!stored) return json({ ok: false, msg: "档案数据异常" }, 500);
+
+        const chk = cleanName(body.name);
+        if (!chk.ok) return json({ ok: false, msg: chk.msg }, 400);
+        const name = chk.name;
+        const slug = nameSlug(name);
+        const owner = await env.RANKINGS.get(NAME_KEY(slug));
+        if (owner && owner !== code) return json({ ok: false, msg: "该昵称已被占用,请换一个" }, 409);
+
+        const prevName = String(stored.name ?? "");
+        if (prevName && prevName !== name) {
+            const changedAt = Number(stored.nameChangedAt ?? 0);
+            if (Date.now() - changedAt < RENAME_COOLDOWN_MS) {
+                return json({ ok: false, msg: "昵称 7 天内只能改一次" }, 429);
+            }
+            // 释放旧名(仅当绑定关系还指向自己)
+            if (nameSlug(prevName) !== slug) {
+                const oldSlug = nameSlug(prevName);
+                if ((await env.RANKINGS.get(NAME_KEY(oldSlug))) === code) await env.RANKINGS.delete(NAME_KEY(oldSlug));
+            }
+        }
+        let legacy = false;
+        if (!owner) legacy = await existsInLegacyRank(env, name);   // 首次绑定且在旧榜里出现过 → 认领
+        await env.RANKINGS.put(NAME_KEY(slug), code);
+        stored.name = name;
+        if (!prevName || prevName !== name) stored.nameChangedAt = Date.now();   // 首次绑定也起算, 否则 7 天内可无限改名
+        stored.updatedAt = Date.now();
+        await env.RANKINGS.put(KEY(code), JSON.stringify(stored));
+        return json({ ok: true, name, legacy });
+    }
+
     if (action === "save") {
         const n = await countIncr(env, `prof:save:${ip}`, 60, 30);
         if (n > 30) return json({ ok: false, msg: "保存过于频繁,请稍后再试" }, 429);
@@ -134,6 +214,7 @@ export async function onRequestPost({ request, env }) {
             return json({ ok: false, conflict: true, profile: stored, msg: "服务器上有更新的档案,请合并后再保存" }, 409);
         }
         const profile = sanitizeProfile(body.profile);
+        if (stored.name) profile.name = stored.name;   // 昵称只能经 bindName 改, 防绕过唯一性
         profile.createdAt = stored.createdAt ?? profile.createdAt;
         profile.updatedAt = Date.now();
         await env.RANKINGS.put(KEY(code), JSON.stringify(profile));

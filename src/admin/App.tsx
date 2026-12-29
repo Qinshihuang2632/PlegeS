@@ -10,6 +10,7 @@ import { SessionsPage } from "./pages/SessionsPage";
 import { AiSettingsPage } from "./pages/AiSettingsPage";
 import { PlayLogPage } from "./pages/PlayLogPage";
 import { ClgzDataPage } from "./pages/ClgzDataPage";
+import { ProfilesPage } from "./pages/ProfilesPage";
 import { AdminLayout } from "./AdminLayout";
 import { RequireAuth } from "./RequireAuth";
 
@@ -29,6 +30,7 @@ export default function AdminApp() {
                         <Route path="/ai" element={<AiSettingsPage />} />
                         <Route path="/playlog" element={<PlayLogPage />} />
                         <Route path="/clgzdata" element={<ClgzDataPage />} />
+                        <Route path="/profiles" element={<ProfilesPage />} />
                     </Route>
                 </Route>
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
