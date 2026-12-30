@@ -39,14 +39,17 @@ src/platform/        平台页面: 大厅 HubPage / 学科 SubjectPage / 榜单 
 src/shared/          全站共用: playerProfile / daily / rng / updateNotice / subjects / audio / badwords / platform / playlog / GameRules
 src/lib/             开局令牌 rankToken / rankUid / utils
 src/admin/           管理后台(登录/看板/榜单管理/审计日志/会话)
-functions/hlgx/api/  化了个学排行榜 API(rank.js)
-functions/ws/api/    英了个语排行榜 API(rank.js, KV 键 ws: 前缀)
-functions/_lib/      公共(ranklib 排序/badwords 违禁词/ratelimit 限频/audit 审计/auth 会话)
+functions/<缩写>/api/ 各游戏榜单 API(hlgx ylgy clgz flgl plgp llgs mlgx, rank.js + session.js)
+functions/api/       跨游戏接口(profile / scores / daily / feedback)
+functions/admin/api/ 管理后台接口
+functions/_lib/      公共(ranklib 排序/badwords 违禁词/ratelimit 限频/audit 审计/auth 会话/ai 判定/OCR)
 public/_routes.json  路由白名单
-docs/                三份日志 .md + 对应 .docx(必须同步更新)
-scripts/             api_selftest / e2e_local / verify_prod / make_docx / fix_legacy_rank / check_imports
+docs/                按主题分目录, 索引见 docs/README.md(platform/ design/ 各游戏 hlgx/ ylgy/ …)
+data/                错词斩题库 data/ccz_bank.json(其余为旧版废弃数据, 待清理)
+scripts/             按用途分目录: qa/(契约自测·端到端·线上验证) tools/(make_docx 等) clgz/ ccz/
+clgz-character-data/ 错了个字手写笔迹训练数据(samples/images 已 gitignore)
 legacy/              冻结的旧 Flask 镜像
-qa-evidence/         QA 截图与回归脚本(非代码)
+qa-evidence/         QA 截图与回归脚本(非代码, 25MB)
 ```
 
 ---
