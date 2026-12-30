@@ -6,7 +6,7 @@
  * 工作流: 后台攒样本 → 「导出 JSONL」下载文件 → 存入仓库 clgz-character-data/samples/
  *   (该目录已 gitignore, 训练数据不入 git —— clgz_ml_plan.md 红线)。
  */
-import { CLGZ_SUBJECTS } from "@/game3/chars";
+import { CLGZ_SUBJECTS } from "@/games/clgz/chars";
 
 export type ClgzLabel = "correct" | "sloppy_correct" | "partial" | "wrong_char" | "scribble";
 export type ClgzDevice = "finger" | "stylus" | "mouse";

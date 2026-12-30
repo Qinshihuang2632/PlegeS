@@ -17,14 +17,14 @@
 |------|-----------|------|
 | 化了个学 | `src/version.ts` | `APP_VERSION` |
 | 平台 | `src/version.ts` | `PLATFORM_VERSION` |
-| 英了个语 | `src/game2/version.ts` | `YLGY_VERSION` |
-| 错了个字 | `src/game3/version.ts` | `CLGZ_VERSION` |
-| 分了个类 | `src/game4/version.ts` | `FLGL_VERSION` |
-| 配了个平 | `src/game5/version.ts` | `PLGP_VERSION` |
+| 英了个语 | `src/games/ylgy/version.ts` | `YLGY_VERSION` |
+| 错了个字 | `src/games/clgz/version.ts` | `CLGZ_VERSION` |
+| 分了个类 | `src/games/flgl/version.ts` | `FLGL_VERSION` |
+| 配了个平 | `src/games/plgp/version.ts` | `PLGP_VERSION` |
 
 4. **版本号显示约定**(v2.3.8/v2.4.3 确立):任意游戏任意界面下方都显示**该游戏自己**的版本号(排行榜、玩法介绍弹窗底部、局内 footer 均按当前游戏显示,不得误显其他游戏版本)。
 5. 缩写固定:化了个学=hlgx、英了个语=**ylgy**(v1.4.9 起,由历史遗留的 `ws` 改名;旧链接 `/ws`、旧参数 `?game=ws` 重定向兼容)、错了个字=clgz、分了个类=flgl、配了个平=plgp、诗了个句=slgj(开发中)、**历了个史=llgs**(v2.9.0 上线)。
-6. **新建游戏的文件缩写必须先问用户**(v2.5.5 起):命名前弹窗让用户给出缩写,用户确认后才建 `src/gameN/`、`functions/<缩写>/`、路由、KV 键——不得自行拟定。
+6. **新建游戏的文件缩写必须先问用户**(v2.5.5 起):命名前弹窗让用户给出缩写,用户确认后才建 `src/games/<缩写>/`、`functions/<缩写>/`、路由、KV 键——不得自行拟定。
 
 ## 二、开发 / 测试 / 构建 / 部署流程
 
@@ -63,12 +63,12 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 2. 每次更新 md 日志后运行 `python scripts/tools/make_docx.py docs/xxx.md` 同步生成 .docx(md + docx 双份)。
 3. docs/ 下文档编码一律 UTF-8;不要用会触发编码转换的工具反复另存(历史乱码事故根源)。
 4. **接手模型纪律**:接手后先读 `docs/platform/platform_log.md`(历史+约定)与本文档再动手;高风险操作(清榜/删数据/改密钥/重部署)必须先向用户确认,宁可多确认,不擅自推线上或改数据。
-5. **贡献人双处同步约定(2026-08-30 确立, 2026-09-05 强化)**:此后所有**非本人(ps)贡献人**对更新有贡献时,必须在**日志(贡献人列/版本条目)**与**主界面「特别鸣谢」弹窗**(`src/game/HubPage.tsx` 内硬编码列表)两处同时同步 Ta 的贡献——新增条目或在既有条目中补充本次游戏版本与内容,缺一不可,不得只记日志。
+5. **贡献人双处同步约定(2026-08-30 确立, 2026-09-05 强化)**:此后所有**非本人(ps)贡献人**对更新有贡献时,必须在**日志(贡献人列/版本条目)**与**主界面「特别鸣谢」弹窗**(`src/platform/HubPage.tsx` 内硬编码列表)两处同时同步 Ta 的贡献——新增条目或在既有条目中补充本次游戏版本与内容,缺一不可,不得只记日志。
 
 ## 五、安全约定(绝不违反)
 
 1. **生产 `ADMIN_TOKEN` 绝不以明文出现在对话/代码/日志/commit 中**。写入方式:`wrangler pages secret put ADMIN_TOKEN`(生产);本地用 `.dev.vars`(已 gitignore)。
-2. **违禁词表双份必须同步**:`src/game/badwords.ts`(前端)与 `functions/_lib/badwords.js`(后端),任何一侧增删词都要同步另一侧。
+2. **违禁词表双份必须同步**:`src/shared/badwords.ts`(前端)与 `functions/_lib/badwords.js`(后端),任何一侧增删词都要同步另一侧。
 3. **`scripts/qa/verify_prod.mjs` 保持非破坏性**:绝不清榜,收尾仅按唯一测试昵称自删测试痕迹并断言真实数据原样保留(可连续重跑)。
 4. 排行榜删除/清空等破坏性操作仅限管理后台(令牌登录)执行,且全程写审计日志。
 
@@ -129,7 +129,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 新增一款游戏需同步完成:
 
 0. **先问用户要文件缩写**(v2.5.5 起,见「版本号约定」第 6 条),用户给出后再动手命名;
-1. `src/gameN/` 游戏目录(含 `version.ts` 独立版本常量、core 纯逻辑、页面、玩法介绍组件);
+1. `src/games/<缩写>/` 游戏目录(含 `version.ts` 独立版本常量、core 纯逻辑、页面、玩法介绍组件);
 2. `functions/xxx/api/rank.js` 独立榜单 API(复用 `_lib/` 的 ranklib/ratelimit/badwords/auth/audit);
 3. `public/_routes.json` 白名单加新路径;
 4. RankPage 的 GAMES 配置加 tab;HubPage 加卡片 + 玩法介绍子页;
@@ -138,7 +138,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 
 ## 九、音效约定(五游戏统一)
 
-1. 全站共用一套 Web Audio 合成引擎 `src/game/audio.ts`(零音频文件), 静音状态(`HLGX_Audio.isMuted()`)全站共享, 各游戏顶栏都有 🔊/🔇 切换按钮。
+1. 全站共用一套 Web Audio 合成引擎 `src/shared/audio.ts`(零音频文件), 静音状态(`HLGX_Audio.isMuted()`)全站共享, 各游戏顶栏都有 🔊/🔇 切换按钮。
 2. 新增游戏必须接入四类语义音: 答对 → `correct()`、答错/扣血 → `wrong()`、通关 → `win()`、失败 → `lose()`(语义别名映射到 clear/hurt/win/lose); 流程上避免重复触发(如不可在未填满时播错误音)。
 3. 该引擎为化了个学 v1.0 迁移而来, 新音效直接在此文件扩展。
 
@@ -148,7 +148,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 
 1. **改代码**:在用户要求下完成代码修改与自测(全量测试通过);
 2. **实机确认**:向用户确认「已实机测试更新已实现」(用户实际体验/检查通过);
-3. **玩家版更新日志**:生成一版**面向玩家的更新日志文本**(写入 `src/game/updateNotice.ts` 的 `UPDATE_ITEMS`, 玩家视角措辞, 不写内部术语)交用户确认;
+3. **玩家版更新日志**:生成一版**面向玩家的更新日志文本**(写入 `src/shared/updateNotice.ts` 的 `UPDATE_ITEMS`, 玩家视角措辞, 不写内部术语)交用户确认;
 4. **git 同步**:在 2、3 均确认后, 提醒用户打开临时代理, 完成提交推送, 完成后清除代理配置。
 
 配套机制:**更新日志弹窗**(v2.9.3)——玩家打开平台时, 若 `UPDATE_ID`(平台+各游戏版本拼接)较 localStorage 记忆有变化, 弹出一次更新日志, 可 ✕/「知道了」关闭, 关闭后不再弹(直到下次更新); 弹窗数据源即第 3 步确认的 `UPDATE_ITEMS`。另注意:用户未发指令前**不需要主动 git 同步、不需要弹窗询问代理**(2026-09-05 用户约定)。
@@ -183,7 +183,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
    → 线上核 bundle 版本(`fetch` 带 `no-cache`,光靠 `?t=` 不够)。
 5. **git**:`push` 前**先问用户代理是否已打开**(127.0.0.1:7890),用 `-c http.proxy=... -c https.proxy=...` 临时指定,
    推完确认无残留;失败**不要反复重试**,如实报「本地已提交待推送」。
-6. **更新日志**:玩家视角文案**直接写**进 `src/game/updateNotice.ts`,不必逐次请用户确认(用户会定期翻看);
+6. **更新日志**:玩家视角文案**直接写**进 `src/shared/updateNotice.ts`,不必逐次请用户确认(用户会定期翻看);
    只列本批、不写内部术语。
 7. **文档双份**:md 改动后跑 `make_docx` 生成同名 docx;平台日志追加行(含贡献人)+ 对应游戏 `docs/<缩写>_summary_report.md` 正序追加。
 8. **测试即门禁**:`npx vitest run --pool=forks` 全绿 + `node scripts/qa/api_selftest.mjs` 全绿 + `npm run build` 通过,缺一不提交。
@@ -206,7 +206,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 | 2026-09-05 | 常规更新路径四步(改码→实机确认→玩家版日志确认→代理同步) + 玩家端更新日志弹窗 | 更新弹窗上线(平台 v2.9.3) |
 | 2026-08-30 | AI 检测接入约定(provider 映射/prompt 与响应契约/KV 配置/降级/安全) | 英了个语 v1.6.0 + 管理端 AI 设置页(平台 v2.8.4) |
 | 2026-12-04 | 新增「§十 AI 助手开工清单」+ 补充工具链坑(§八 9~14) | 上下文压缩后遗忘环境细节会重复犯错;把 make_docx 虚拟环境、`--pool=forks`、wrangler 登录 state 冲突、Pages 直传、HTML 缓存等沉淀成固定清单,开工先读 |
-| 2026-12-04 | 玩家更新日志文案由助手直接写入,不再逐次请用户确认 | 用户明确要求(会定期翻看 `src/game/updateNotice.ts`) |
+| 2026-12-04 | 玩家更新日志文案由助手直接写入,不再逐次请用户确认 | 用户明确要求(会定期翻看 `src/shared/updateNotice.ts`) |
 | 2026-12-04 | `git push` 前必须先问用户代理是否已开,禁止直接尝试访问后反复重试 | 代理未开时会连不上,重试白烧 token |
 
 ## 十二、种子化（可复现关卡）规范（2026-12-30 用户确立）
@@ -214,13 +214,13 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 > 用户原话：「要把关卡生成逻辑像我的世界那样种子化，这是我们规范游戏开发的必由之路」。
 > 目的：①每日一关「全站同一套题」；②以后可做 fixseed 复盘 / 分享种子 / 回放；③测试可复现。
 
-1. **统一 RNG 工具** `src/game/rng.ts`（`hashSeed` / `mulberry32` / `rngFromSeed`）；
+1. **统一 RNG 工具** `src/shared/rng.ts`（`hashSeed` / `mulberry32` / `rngFromSeed`）；
    `daily.ts` 里的重复实现迁过去，全平台只留这一份。
 2. **核心逻辑（`core.ts` 等）不得直接调用 `Math.random`**：
    所有影响「题目内容 / 布局 / 顺序 / 答案」的随机，必须来自传入的 `rng: () => number = Math.random` 参数；
    工具、提示等局内随机同样走该 rng（保证同种子 + 同操作 → 同结果）。
    - 允许的例外：函数签名的默认值 `rng = Math.random`、纯表现层（动效抖动/延迟等，不影响状态）。
-   - 检查：`grep -n "Math.random" src/game*/core*.ts` 应只出现在默认参数行。
+   - 检查：`grep -n "Math.random" src/games/*/core*.ts` 应只出现在默认参数行。
 3. **开局接口形态**：`newGame(mode, rng?)`；页面创建 rng：
    - 每日一关：`rng = rngFromSeed("llgs-seed:" + YYYY-MM-DD)`（日期种子，全站同题）
    - 普通模式：`crypto` 随机 seed（预留 URL `?seed=` 复现/分享）

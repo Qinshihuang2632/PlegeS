@@ -5,7 +5,7 @@
  * 做法: 包一层 fetch, 只对 POST /<game>/api/rank 的 JSON 体补一个 uid 字段(已有则不覆盖)。
  * 没绑定个人 ID 时 uid 为空, 不附加任何字段 —— 行为与以前完全一致。
  */
-import { myUid } from "@/game/playerProfile";
+import { myUid } from "@/shared/playerProfile";
 
 let installed = false;
 

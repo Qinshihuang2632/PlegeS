@@ -6,7 +6,7 @@
  *          提交成绩; 排序 score↓ → time↑(正确分类多者靠前, 同数用时短者靠前)
  * KV 键: flgl:easy / flgl:normal / flgl:hard(与其他游戏榜单分离)
  * 防刷与校验规则与 /hlgx/api/rank 一致(60s/IP、昵称清洗、违禁词、≥10s、同名放开)。
- * score 上限 20(每局物质总数, 见 src/game4/core.ts ROUND_TOTAL)。
+ * score 上限 20(每局物质总数, 见 src/games/flgl/core.ts ROUND_TOTAL)。
  */
 import { fmtDate, clampInt, json } from "../../_lib/ranklib.js";
 import { clientIp, windowRate } from "../../_lib/ratelimit.js";

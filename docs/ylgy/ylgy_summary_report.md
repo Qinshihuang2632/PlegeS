@@ -181,7 +181,7 @@
 **局内改名二次确认 + 重开本局**
 
 - **改名流程调整**:顶栏昵称输入框由「输入即生效」改为「编辑(实时校验违禁词/长度)→ 点 ✓ 或回车 → **二次确认弹窗**(显示新昵称,提示本局将重新开始)→ 确认后保存并**重启本局(同难度重新生成)」;未点确认前只编辑不生效
-- **共享组件**:新增 `NameConfirmDialog`(src/game/NameConfirmDialog.tsx),化了个学/英了个语/错了个字三游戏共用同一确认流程与违禁词校验(hasBadWord)
+- **共享组件**:新增 `NameConfirmDialog`(src/platform/NameConfirmDialog.tsx),化了个学/英了个语/错了个字三游戏共用同一确认流程与违禁词校验(hasBadWord)
 - 测试全量 74 项通过
 
 ---
@@ -193,7 +193,7 @@
 **缩写全量改名 ws → ylgy(玩法无变化)**
 
 - **改名范围(全量)**:英了个语内部缩写由历史遗留的 `ws` 统一改为 `ylgy`——
-  - 文件/组件/常量:`WsPage`→`YlgyPage`、`WsRules`→`YlgyRules`、`WsGame`/`WsMode`/`WS_*`→`YlgyGame`/`YlgyMode`/`YLGY_*`(词库 YLGY_WORDS、释义 YLGY_MEANINGS、难度 YLGY_DIFFICULTIES、版本号 YLGY_VERSION);`src/game2/version.ts` 常量 `WS_VERSION`→`YLGY_VERSION`
+  - 文件/组件/常量:`WsPage`→`YlgyPage`、`WsRules`→`YlgyRules`、`WsGame`/`WsMode`/`WS_*`→`YlgyGame`/`YlgyMode`/`YLGY_*`(词库 YLGY_WORDS、释义 YLGY_MEANINGS、难度 YLGY_DIFFICULTIES、版本号 YLGY_VERSION);`src/games/ylgy/version.ts` 常量 `WS_VERSION`→`YLGY_VERSION`
   - 路由:`/ws` → `/ylgy`(SPA 保留 `/ws` → `/ylgy` 重定向,旧链接兼容)
   - API:`/ws/api/rank` → `/ylgy/api/rank`;KV 键前缀 `ws:` → `ylgy:`(线上数据已迁移复制,原 ws:* 键保留未删)
   - 后台:`game=ws` → `game=ylgy`(榜单管理/看板);排行榜旧参数 `?game=ws` 兼容映射 `ylgy`
@@ -244,7 +244,7 @@
 
 **音效(v1.5.3, 四游戏统一接入)**
 
-- 复用全站音效引擎 `src/game/audio.ts`(Web Audio 合成, 零音频文件): 补全一个正确合法词 → 正确音(clear), 填出非法词扣血 → 错误音(hurt); 全部词填对通关 → 通关音(win), 血量耗尽失败 → 失败音(lose)
+- 复用全站音效引擎 `src/shared/audio.ts`(Web Audio 合成, 零音频文件): 补全一个正确合法词 → 正确音(clear), 填出非法词扣血 → 错误音(hurt); 全部词填对通关 → 通关音(win), 血量耗尽失败 → 失败音(lose)
 - 顶栏新增 🔊/🔇 静音按钮(与化了个学共享同一个静音状态)
 
 ---

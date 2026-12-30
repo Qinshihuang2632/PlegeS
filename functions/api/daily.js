@@ -6,7 +6,7 @@
  *
  * 规则:
  *   · 日期按北京时间(UTC+8)算; 今天打的只能提交今天的日期
- *   · 游戏固定历了个史(D1); 难度由日期派生(与前端 src/game/daily.ts 保持一致)
+ *   · 游戏固定历了个史(D1); 难度由日期派生(与前端 src/shared/daily.ts 保持一致)
  *   · 每人(按个人 ID)每天只收一条: 已有记录再提交返回 409 + already + 原记录
  *   · 提交需: 绑定个人ID + 绑定昵称 + 会话令牌(含服务端时长校验, 复用 gamesess)
  * KV: daily:<YYYY-MM-DD>:llgs → [{uid,name,score,time,attempts,at}]

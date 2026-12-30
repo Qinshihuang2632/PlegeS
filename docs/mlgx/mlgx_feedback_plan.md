@@ -18,7 +18,7 @@
 
 ## 1. 问题一:「名句」提法不准
 
-### 1.1 先看现状(实测数据,来自 `src/game6/bank.ts`)
+### 1.1 先看现状(实测数据,来自 `src/games/mlgx/bank.ts`)
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
@@ -146,7 +146,7 @@
 - **牵连 4 处**(今晚刚踩过的坑,`CONVENTIONS.md` §七 已记录):
   1. `functions/mlgx/api/rank.js` 的 `MODES` 加 `challenge`
   2. `functions/mlgx/api/session.js` 令牌要认这个难度
-  3. 前台 `src/game/RankPage.tsx` 的 mlgx 模式列表
+  3. 前台 `src/platform/RankPage.tsx` 的 mlgx 模式列表
   4. 后台 `RanksPage.tsx` 的 GAMES.modes + `DashboardPage.tsx` 的 `GAME_STATS.modes`
 - 防刷:沿用现有一次性会话令牌;**服务端校验总时长 ≥ 本局时长**(挑战模式是限时连答,`time` 取实际游戏秒数,`score` 上限 = 理论上限,如 60,防止伪造)
 

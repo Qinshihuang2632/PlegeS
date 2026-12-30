@@ -111,7 +111,7 @@
 
 1. `functions/mlgx/api/rank.js` 的 `MODES`
 2. `functions/mlgx/api/session.js` 令牌认新难度
-3. 前台 `src/game/RankPage.tsx` 的模式列表
+3. 前台 `src/platform/RankPage.tsx` 的模式列表
 4. 后台 `RanksPage.tsx` 的 GAMES.modes + `DashboardPage.tsx` 的 GAME_STATS.modes
 
 ### 3.4 已备好的素材
@@ -140,7 +140,7 @@
 | 金 | `key` 但非 `highFreq` | 两者混杂 |
 | 无 | 都不是 | 只走**句对配对**（couplet） |
 
-实现位置：`src/game6/core.ts` 的 `pickLine()`（共享池）与 `pushCouplet()` / `pushTiles()`（各自过滤）。
+实现位置：`src/games/mlgx/core.ts` 的 `pickLine()`（共享池）与 `pushCouplet()` / `pushTiles()`（各自过滤）。
 
 ### 4.3 ⚠️ 当前落不了地的两个硬阻塞
 

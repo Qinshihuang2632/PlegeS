@@ -31,7 +31,7 @@
 
 ## 一、考点：现状体检
 
-当前三档配置（`src/game2/core.ts` YLGY_DIFFICULTIES）：
+当前三档配置（`src/games/ylgy/core.ts` YLGY_DIFFICULTIES）：
 
 | 难度 | 词数 | 单词长度 | 预填提示 known | 网格 maxDim | 词库 |
 |---|---|---|---|---|---|
@@ -218,7 +218,7 @@
 
 ### 7.3 与现有机制的衔接（已有）
 
-- `src/game/rng.ts` 的 `rngFromSeed / makeSeedPicker`（v2.10.0 已有）；`YlgyGame.newGame(rng)` 已接受注入 rng；
+- `src/shared/rng.ts` 的 `rngFromSeed / makeSeedPicker`（v2.10.0 已有）；`YlgyGame.newGame(rng)` 已接受注入 rng；
 - 每日一关：`dailyRng(date, "ylgy")`（日期种子）+ `dailyModeFor("ylgy", date)`（当日难度）；
 - 普通模式：`makeSeedPicker().next()` → 地址栏带 `?seed=`（可复现/分享）。
 
@@ -226,7 +226,7 @@
 
 - 长词会让 `buildCross` 失败率上升：词数降到 6、maxDim 提到 12、尝试次数 400 需实测调参；
 - 增加生成成功率兜底：同一难度先按「长词比例」分桶，若长词放不进，用 rng 顺序换下一个长词再试；
-- 测试：新增/修改词库后跑 `src/game/seed.test.ts`（ylgy 同 seed 两次生成一致已断言）+ 生成成功率测试。
+- 测试：新增/修改词库后跑 `src/shared/seed.test.ts`（ylgy 同 seed 两次生成一致已断言）+ 生成成功率测试。
 
 ## 八、需要你复核的要点（【需教师复核】）
 

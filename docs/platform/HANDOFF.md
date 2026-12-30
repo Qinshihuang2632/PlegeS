@@ -33,8 +33,11 @@
 ## 三、目录结构
 
 ```
-src/game/            化了个学(页面 + core.ts 核心逻辑 + substances.ts 物质库 218 种 + 音效/UI)
-src/game2/           英了个语(core.ts 交叉网格逻辑 + words.ts 课标词库 + meanings*.ts 释义字典 + 页面)
+src/games/           七款游戏: hlgx(化了个学) ylgy(英了个语) clgz(错了个字) flgl(分了个类) plgp(配了个平) mlgx(默了个写) llgs(历了个史)
+src/platform/        平台页面: 大厅 HubPage / 学科 SubjectPage / 榜单 RankPage / 每日一关 DailyPage / 我的档案 MyPage /
+                     更新日志 UpdatesPage / 激励作者 SupportPage / 图鉴 AtlasPage + 共用组件(LevelNav / ReadyOverlay / 新手引导 / 昵称弹窗)
+src/shared/          全站共用: playerProfile / daily / rng / updateNotice / subjects / audio / badwords / platform / playlog / GameRules
+src/lib/             开局令牌 rankToken / rankUid / utils
 src/admin/           管理后台(登录/看板/榜单管理/审计日志/会话)
 functions/hlgx/api/  化了个学排行榜 API(rank.js)
 functions/ws/api/    英了个语排行榜 API(rank.js, KV 键 ws: 前缀)
@@ -78,7 +81,7 @@ ADMIN_TOKEN=<生产令牌> node scripts/qa/verify_prod.mjs
 ## 五、版本号体系(各游戏独立,严禁互相继承)
 
 - `src/version.ts`:`APP_VERSION` = 化了个学版本(当前 **v2.3.5**);`PLATFORM_VERSION` = 平台里程碑(当前 **v2.4.0**)
-- `src/game2/version.ts`:`WS_VERSION` = 英了个语版本(当前 **v1.4.1**)
+- `src/games/ylgy/version.ts`:`WS_VERSION` = 英了个语版本(当前 **v1.4.1**)
 - 各游戏在各自页面/日志/榜单提交中用自己的版本号;平台版本仅在平台级变更时 +1
 - 每次发布都必须让「界面显示版本号 = 日志版本号 = 提交版本号」
 
@@ -98,7 +101,7 @@ ADMIN_TOKEN=<生产令牌> node scripts/qa/verify_prod.mjs
 - 远程:origin → https://github.com/Qinshihuang2632/PlegeS.git,分支 main,已与远端同步
 - **国内访问 GitHub 需代理**:`git config http.proxy http://127.0.0.1:7890`(或 https.proxy),**用完必须撤销**(`git config --unset http.proxy / https.proxy`),用户要求代理一律临时
 - **敏感信息**:生产 ADMIN_TOKEN 只存在于 Cloudflare Pages secret(通过 `wrangler pages secret put` 设置),**绝不写入 git/wrangler.toml/对话明文**;`.dev.vars` 为本地开发密钥(已 gitignore,不入库)
-- 违禁词表双份同步:`functions/_lib/badwords.js`(后端强制 400)与 `src/game/badwords.ts`(前端即时提示),增删词必须双端一致
+- 违禁词表双份同步:`functions/_lib/badwords.js`(后端强制 400)与 `src/shared/badwords.ts`(前端即时提示),增删词必须双端一致
 - Agent Harness(本机命令审批工具):skill 在 `~/.zcode/skills/agent-harness/`;可执行文件在 `D:\program files\Linkbrain\Agent Harness\AgentHarness.exe`;删除/高危命令应经其载荷审批(`--payload payload.json` + file 回调);每次动手前 `git status`,完成一轮即提交
 - 修改文件后若涉及 git push/pull,注意网络;不破坏任何生产数据
 

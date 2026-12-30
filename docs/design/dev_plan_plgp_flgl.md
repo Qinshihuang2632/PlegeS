@@ -15,12 +15,12 @@
 
 ## 一、开发顺序与平台版本计划
 
-- **建议先做「分了个类」**:题库零成本(直接引用 `src/game/substances.ts` 259 种物质与类别),交互简单,可最快走通一遍「新增游戏六步」,平台尽快 +1 款可玩;
+- **建议先做「分了个类」**:题库零成本(直接引用 `src/games/hlgx/substances.ts` 259 种物质与类别),交互简单,可最快走通一遍「新增游戏六步」,平台尽快 +1 款可玩;
 - **「配了个平」紧随**:关键路径是题库人工编写(可与分类开发**并行**编题),另需配平判定/校验脚本打磨;
 - 若倾向先出「配了个平」也可,两者计划独立,顺序不影响设计;
 - 平台版本(参照 v2.4.0/v2.5.0 单游戏上线 +0.1 先例):**分了个类上线 = 平台 v2.6.0;配了个平上线 = 平台 v2.7.0**;两款游戏各自从 **v1.0.0** 起独立版本号。
 
-## 二、「分了个类」(flgl,src/game4/)设计
+## 二、「分了个类」(flgl,src/games/flgl/)设计
 
 ### 玩法
 
@@ -35,7 +35,7 @@
 
 ### 数据与题库
 
-- **直接 `import` `src/game/substances.ts`**(只引用不修改):name / 化学式 / categories;
+- **直接 `import` `src/games/hlgx/substances.ts`**(只引用不修改):name / 化学式 / categories;
 - 出题器:按难度过滤 + 类别均衡 + 同局不重复(纯逻辑进 core.ts,可单测)。
 
 ### 排行榜
@@ -46,7 +46,7 @@
 
 ### 文件清单
 
-1. `src/game4/`:core.ts(出题/判定纯逻辑)+ FlglPage.tsx + FlglRules.tsx + version.ts(FLGL_VERSION,起 v1.0.0);
+1. `src/games/flgl/`:core.ts(出题/判定纯逻辑)+ FlglPage.tsx + FlglRules.tsx + version.ts(FLGL_VERSION,起 v1.0.0);
 2. `functions/flgl/api/rank.js`(以 clgz 的 rank.js 为模板改键/改排序);
 3. `public/_routes.json`:+ `/flgl/api/*`、`/flgl`;
 4. 前端接入:RankPage GAMES + 模式表、HubPage 卡片(替换占位槽)+ 玩法介绍子页、App.tsx 路由;
@@ -58,7 +58,7 @@
 
 题库零成本;前端交互简单;主要工作量在页面 UI 与接入,整体为两款中较轻的一款。
 
-## 三、「配了个平」(plgp,src/game5/)设计
+## 三、「配了个平」(plgp,src/games/plgp/)设计
 
 ### 玩法
 
@@ -89,7 +89,7 @@
 
 ### 文件清单
 
-1. `src/game5/`:core.ts(判定/最简比/比例解拒绝/星级)+ PlgpPage.tsx + PlgpRules.tsx + equations.ts(题库)+ version.ts(PLGP_VERSION,起 v1.0.0);
+1. `src/games/plgp/`:core.ts(判定/最简比/比例解拒绝/星级)+ PlgpPage.tsx + PlgpRules.tsx + equations.ts(题库)+ version.ts(PLGP_VERSION,起 v1.0.0);
 2. `functions/plgp/api/rank.js`;
 3. `public/_routes.json`:+ `/plgp/api/*`、`/plgp`;
 4. 前端接入:RankPage / HubPage 卡片(替换占位槽)/ 玩法介绍子页 / App.tsx 路由;

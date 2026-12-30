@@ -1,23 +1,23 @@
 import { Navigate, Route, Routes } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { HubPage } from "./game/HubPage";
-import { SubjectPage } from "./game/SubjectPage";
-import { RulesPage, FeedbackPage, ThanksPage } from "./game/HubPages";
-import { AtlasPage } from "./game/AtlasPage";
-import { SupportPage } from "./game/SupportPage";
-import { UpdatesPage } from "./game/UpdatesPage";
-import { MyPage } from "./game/MyPage";
-import { DailyPage } from "./game/DailyPage";
-import { HuaPage } from "./game/HuaPage";
-import { RankPage } from "./game/RankPage";
-import { YlgyPage } from "./game2/YlgyPage";
-import { FlglPage } from "./game4/FlglPage";
-import { PlgpPage } from "./game5/PlgpPage";
-import { LlgsPage } from "./game7/LlgsPage";
-import { MlgxPage } from "./game6/MlgxPage";
-import { ClgzPage } from "./game3/ClgzPage";
-import { NotFoundPage } from "./game/NotFoundPage";
+import { HubPage } from "@/platform/HubPage";
+import { SubjectPage } from "@/platform/SubjectPage";
+import { RulesPage, FeedbackPage, ThanksPage } from "@/platform/HubPages";
+import { AtlasPage } from "@/platform/AtlasPage";
+import { SupportPage } from "@/platform/SupportPage";
+import { UpdatesPage } from "@/platform/UpdatesPage";
+import { MyPage } from "@/platform/MyPage";
+import { DailyPage } from "@/platform/DailyPage";
+import { HuaPage } from "@/games/hlgx/HuaPage";
+import { RankPage } from "@/platform/RankPage";
+import { YlgyPage } from "@/games/ylgy/YlgyPage";
+import { FlglPage } from "@/games/flgl/FlglPage";
+import { PlgpPage } from "@/games/plgp/PlgpPage";
+import { LlgsPage } from "@/games/llgs/LlgsPage";
+import { MlgxPage } from "@/games/mlgx/MlgxPage";
+import { ClgzPage } from "@/games/clgz/ClgzPage";
+import { NotFoundPage } from "@/platform/NotFoundPage";
 
 export default function App() {
     return (

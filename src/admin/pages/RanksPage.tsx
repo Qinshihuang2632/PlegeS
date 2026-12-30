@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { apiClearRank, apiDeleteRankEntry, apiRanks } from "../api";
 import { ConfirmDialog } from "../ConfirmDialog";
 import type { RankEntry } from "../types";
-import { fmtTime } from "@/game/core";
+import { fmtTime } from "@/games/hlgx/core";
 
 const GAMES = [
     { key: "hlgx", label: "化了个学", modes: [

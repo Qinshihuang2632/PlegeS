@@ -23,12 +23,12 @@
 
 **核心铁律:七款游戏 + 平台各自独立版本号,互不继承,严禁混淆。** 位置:
 - 化了个学:`APP_VERSION` 与平台 `PLATFORM_VERSION` 同在 `src/version.ts`
-- 英了个语:`src/game2/version.ts` 的 `YLGY_VERSION`
-- 错了个字:`src/game3/version.ts` 的 `CLGZ_VERSION`
-- 分了个类:`src/game4/version.ts` 的 `FLGL_VERSION`
-- 配了个平:`src/game5/version.ts` 的 `PLGP_VERSION`
-- 默了个写:`src/game6/version.ts` 的 `MLGX_VERSION`
-- 历了个史:`src/game7/version.ts` 的 `LLGS_VERSION`
+- 英了个语:`src/games/ylgy/version.ts` 的 `YLGY_VERSION`
+- 错了个字:`src/games/clgz/version.ts` 的 `CLGZ_VERSION`
+- 分了个类:`src/games/flgl/version.ts` 的 `FLGL_VERSION`
+- 配了个平:`src/games/plgp/version.ts` 的 `PLGP_VERSION`
+- 默了个写:`src/games/mlgx/version.ts` 的 `MLGX_VERSION`
+- 历了个史:`src/games/llgs/version.ts` 的 `LLGS_VERSION`
 
 **新建游戏的文件缩写必须先问用户(v2.5.5 起强制)。** 历史:英了个语由 `ws` 改名 `ylgy`(`/ws` 重定向、`?game=ws` 兼容)。
 
@@ -46,25 +46,32 @@ Vitest(当前 133 项测试全绿;Windows 下已可正常运行)
 src/
 ├── App.tsx                   # 游戏路由(/ /hlgx/hua /hlgx/rank /ylgy /clgz /flgl /plgp /llgs /mlgx; /ws 重定向)
 ├── version.ts                # APP_VERSION + PLATFORM_VERSION
-├── game/                     # 化了个学 + 平台共用件
-│   ├── core.ts               # 棋盘/消除纯逻辑; HuaPage/HubPage/RankPage/GameRules
-│   ├── NameEntryDialog.tsx / NameConfirmDialog.tsx / RankPartToggle.tsx(三件平台通用)
-│   ├── platform.ts(detectPlatform)/ audio.ts(HLGX_Audio)/ badwords.ts / playlog.ts
-│   ├── updateNotice.ts       # 玩家更新日志弹窗数据(UPDATE_ITEMS 只列本批!)
-│   └── substances.ts         # 296 种物质 8 类别(hlgx/flgl 共用)
-├── game2/                    # 英了个语(core/words/meanings/meanings5/YlgyPage/YlgyRules)
-├── game3/                    # 错了个字
-│   ├── ClgzPage.tsx          # 三题型题面分支(古诗文挖空 → 图示 → 文字)
-│   ├── HandwritingPad.tsx    # 手写板(onImage 导出 PNG / hintText / hideActions / onStrokesChange)
-│   ├── artifacts.tsx         # 27 个图示条目 {node, tip}(15 张 Commons 图 + 12 个手绘 SVG)
-│   ├── chars.ts              # 各科字库; 语文 353 条 = 40 静态 + buildPoemChars() 自动派生
-│   ├── ClgzRules.tsx         # 玩法介绍
-│   └── version.ts
-├── game4/ game5/ game7/      # 分了个类 / 配了个平 / 历了个史(各自 core+Page+Rules+version)
-├── game6/                    # 默了个写
-│   ├── bank.ts               # 题库 100 篇/361 句: examObs 真题记录 + key 句 + cue + traps + cont 紧邻
-│   ├── core.ts               # 四题型生成/判定/血量/提示/错题列表; EXAM_WEIGHT=2, JUNIOR_WEIGHT=0.5
-│   ├── MlgxPage.tsx / MlgxRules.tsx / version.ts
+├── games/                    # 七款游戏(各自 core 纯逻辑 + 页面 + Rules + version.ts)
+│   ├── hlgx/                 # 化了个学: core.ts 棋盘/消除; HuaPage / GameRules / useGame /
+│   │                         #   substances.ts(296 种物质 8 类别, flgl 共用) / palette / game-ui / core.test.ts
+│   ├── ylgy/                 # 英了个语(core/words/meanings/meanings5/YlgyPage/YlgyRules)
+│   ├── clgz/                 # 错了个字
+│   │   ├── ClgzPage.tsx      # 三题型题面分支(古诗文挖空 → 图示 → 文字)
+│   │   ├── HandwritingPad.tsx# 手写板(onImage 导出 PNG / hintText / hideActions / onStrokesChange)
+│   │   ├── artifacts.tsx     # 27 个图示条目 {node, tip}(15 张 Commons 图 + 12 个手绘 SVG)
+│   │   ├── chars.ts          # 各科字库; 语文 353 条 = 40 静态 + buildPoemChars() 自动派生
+│   │   ├── contribution.ts   # 笔迹贡献清洗/抽稀/隐私最小化
+│   │   ├── clgzAi.ts         # 手写识别前端接口
+│   │   └── ClgzRules.tsx / version.ts
+│   ├── flgl/                 # 分了个类(core 传送带分类 / FlglPage / FlglRules / version)
+│   ├── plgp/                 # 配了个平(core / equations 方程式库 / parse 化学式解析 / PlgpPage / version)
+│   ├── mlgx/                 # 默了个写
+│   │   ├── bank.ts           # 题库 100 篇/361 句: examObs 真题记录 + key 句 + cue + traps + cont 紧邻
+│   │   ├── core.ts           # 四题型生成/判定/血量/提示/错题列表; EXAM_WEIGHT=2, JUNIOR_WEIGHT=0.5
+│   │   └── MlgxPage.tsx / MlgxRules.tsx / version.ts
+│   └── llgs/                 # 历了个史(core 排序模型 / bank / LlgsPage / LlgsRules / version)
+├── platform/                 # 平台页: HubPage 大厅 / SubjectPage 学科 / RankPage 榜单 / DailyPage 每日一关 /
+│                             #   MyPage 我的档案 / UpdatesPage 更新日志 / SupportPage 激励作者 / AtlasPage 图鉴 /
+│                             #   NotFoundPage + 共用组件 LevelNav / ReadyOverlay / FirstTimeGuide / NameEntryDialog /
+│                             #   NameConfirmDialog / RankPartToggle / HubPages(规则·反馈·鸣谢)
+├── shared/                   # 全站共用: playerProfile / daily / rng / updateNotice / subjects / audio /
+│                             #   badwords / platform / playlog / GameRules(+ seed.test / badwords.test)
+├── lib/                      # rankToken.ts(开局令牌) / rankUid.ts / utils(cn)
 ├── admin/                    # 管理后台(RequireAuth + AdminLayout + pages/*)
 │   └── pages: Dashboard/Ranks/Feedback/Logs/Sessions/AiSettings/PlayLog/ClgzData(数据采集)
 ├── lib/                      # rankToken.ts(开局令牌) / utils(cn)
@@ -89,7 +96,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 ### 常规更新四步(详见 CONVENTIONS.md)
 1. **改代码** → `npm run build`(tsc strict,未用变量会报错)+ `npm test`(必须全绿)
 2. **部署先行**:`npm run deploy`(wrangler pages deploy dist --project-name=hua-liao-ge-xue),让用户在**真机**(手机+电脑)验证;部署后再提交,保证「git 版本=线上版本」
-3. **玩家更新日志**:改 `src/game/updateNotice.ts` 的 `UPDATE_ITEMS` —— **只列本批改动**(旧批条目清除,用户已明确要求);玩家视角一句话,不写内部术语;文案交用户确认。`UPDATE_ID` 是内容哈希,条目不变不重弹
+3. **玩家更新日志**:改 `src/shared/updateNotice.ts` 的 `UPDATE_ITEMS` —— **只列本批改动**(旧批条目清除,用户已明确要求);玩家视角一句话,不写内部术语;文案交用户确认。`UPDATE_ID` 是内容哈希,条目不变不重弹
 4. **git 同步**(用户说「同步」后做):`git add -A` → commit(中文长信息:版本号+要点①②③+测试数+已部署验证)→ 代理 `git config --local http.proxy http://127.0.0.1:7890` → `git push origin main` → `git config --local --unset http.proxy`(用户会开代理;直连经常失败,代理偶发也失败——失败时如实告知「本地提交待推」,下次再推)
 
 ### 文档同步(每次更新必做)
@@ -98,7 +105,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 贡献人双处同步:日志 + 主界面「特别鸣谢」弹窗(有他人贡献时)
 
 ### 新增游戏标准六步
-① `src/gameN/`(core 纯逻辑+测试 / Page / Rules / 独立 version.ts)→ ② `functions/<缩写>/api/rank.js`(必须带 session 令牌、按约定限频、昵称清洗违禁词、≥10s、单榜 200)→ ③ `public/_routes.json` 加 `"/<缩写>"` 与 `"/<缩写>/api/*"` → ④ RankPage 的 GAMES/接口/模式/版本号四连锁 + HubPage 卡片/玩法 tab/空卡槽减一 → ⑤ 独立日志 docs/<缩写>_summary_report.md → ⑥ platform_log 行 + docx。**缩写先问用户。**
+① `src/games/<缩写>/`(core 纯逻辑+测试 / Page / Rules / 独立 version.ts)→ ② `functions/<缩写>/api/rank.js`(必须带 session 令牌、按约定限频、昵称清洗违禁词、≥10s、单榜 200)→ ③ `public/_routes.json` 加 `"/<缩写>"` 与 `"/<缩写>/api/*"` → ④ RankPage 的 GAMES/接口/模式/版本号四连锁 + HubPage 卡片/玩法 tab/空卡槽减一 → ⑤ 独立日志 docs/<缩写>_summary_report.md → ⑥ platform_log 行 + docx。**缩写先问用户。**
 
 ### 平台通用件(全部复用,勿另起炉灶)
 排行榜 API 家族(rank+session)、`fetchRankToken(game, mode)`、昵称 localStorage key `hlgx_name`(全站共享)、`NameEntryDialog`(首登)/`NameConfirmDialog`(改名二次确认)/`RankPartToggle`(参与开关,确认后重开本局)、`HLGX_Audio`(correct/wrong/win/lose)、`detectPlatform()`(手游/端游)、结算「超越 N 名玩家/失败重试/错题回顾」样式、`reportPlayLog`(未上榜游玩上报)。限频现状:ylgy/llgs 10s,flgl/plgp 30s,hlgx/clgz/mlgx 60s。
@@ -109,7 +116,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 
 ### 化了个学(hlgx)v2.3.15 —— 平台根基
 - 玩法:消除同类物质(羊了个羊式),296 物质/8 类,简单/标准/困难/挑战,血量/计时/技能(提示)/有机酸双身份;移动端棋盘按净宽缩放居中,卡面字体放大,括号名称两行
-- 关键文件:`src/game/{core,HuaPage,GameRules,substances}*`;榜单 `/hlgx/api/rank`,KV `hlgx:*`
+- 关键文件:`src/games/hlgx/*`;榜单 `/hlgx/api/rank`,KV `hlgx:*`
 - 状态:稳定,无待办
 
 ### 英了个语(ylgy)v1.6.3 —— AI 文本判定
@@ -117,7 +124,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
   - 填满且与参考答案不同 → 调 `/ylgy/api/ai`(DeepSeek,`functions/_lib/aicheck.js`,KV `ylgy:ai:config`,后台可配即时生效)
   - 真实但非答案词 → 只弹释义提示建议更换,**不锁定不扣血**;非真实词 → 扣血;AI 不可用 → 提示稍后再试,**绝不回退词库锁定**(历史事故:dream 被静默锁定致交叉词提示拼出 mhoot 死路,已修)
   - 前端检测请求 **20s 兜底超时**(曾发生挂死「AI 检测中…」永不结束);词结果 24h 缓存
-- 关键文件:`src/game2/*`;`functions/ylgy/api/rank.js`+`ai.js`
+- 关键文件:`src/games/ylgy/*`;`functions/ylgy/api/rank.js`+`ai.js`
 - 状态:稳定;测试含 lcg 种子随机用例
 
 ### 错了个字(clgz)v1.4.1 —— AI 手写判定(核心难点)
@@ -126,7 +133,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
   1. **文字题干**(语文易错字词/生物/史地等):显示 word 与目标字大字
   2. **图形题**(v1.2.x):27 条目看图写名称中的字。`artifacts.tsx` 键=题库 word;每条目 `{node, tip}`;tip 类别必须写清(仪器名称/工具名称/器材名称/实验操作名称/图形名称/图中标记名称/生物名称/发育时期名称/磁场特殊物质/光线汇聚点)——物品图写物品名、操作图写操作名;素材 15 张来自 Wikimedia Commons(CREDITS.txt,可重跑管道 `scripts/clgz/fetch_clgz_images.py`)+12 个手绘 SVG;`HandwritingPad` 支持 `hintText` 覆盖占位语(图示/古诗文题不泄露字形)
   3. **古诗文挖空**(v1.3.0/1.3.1):语文科目并入 `buildPoemChars()` 自动派生(见下),题面给出处《篇名》+原文目标字挖空□,玩家凭记忆手写
-- **语文科目 = 40 条静态易错字词 + 313 条古诗文派生 = 353 条**(`chars.ts` 引入 `@/game6/bank`):每句 traps 全量 + `POEM_KEY_EXTRAS`(约 90 句人工挑的主旨句关键字)。**改默了个写题库即自动同步,勿再手动维护字表**
+- **语文科目 = 40 条静态易错字词 + 313 条古诗文派生 = 353 条**(`chars.ts` 引入 `@/games/mlgx/bank`):每句 traps 全量 + `POEM_KEY_EXTRAS`(约 90 句人工挑的主旨句关键字)。**改默了个写题库即自动同步,勿再手动维护字表**
 - **玩家自愿贡献笔迹(v1.4.0 采集 / v1.4.1 选项修正 / 平台 v2.9.10 后台面板)**:结算页默认**不勾选**,玩家选「匿名贡献」或「实名贡献」(两者**并列互斥**,不是递进)后上传本局归一化笔画点序列 —— 不采集昵称(除非实名)、IP、UA、精确时间。接口 `POST /clgz/api/strokes`(限频/字段白名单重建/KV 日期分片),`GET` 供主界面「特别鸣谢」**实时**展示(无需发布操作);后台「数据采集 → 玩家贡献」页可查看/导出 JSONL/删除分片。方案与隐私红线见 `docs/clgz/clgz_handwriting_contribution.md`
 - **v1.3.2 修复**:判错提示曾把目标字直接回显(等于告诉答案),现只回显玩家自己写成的字
 - 判定收紧历史:v1.0.4 收紧/v1.0.5 放松/最终 v1.1.4 删除像素重合度算法(handwriting.ts 已删),AI 为唯一判定;OCR 不可用时提示重试,绝不本地判分
@@ -134,15 +141,15 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 
 ### 分了个类(flgl)v1.2.0 —— 传送带分类
 - 玩法:296 物质传送,拖入类别按钮;难度越高类别越全/出牌越快(困难 4 卡位);v1.2.0 出卡计时从卡片真正进入传送带才开始(冻结期 spawnIn 不递减);115° 斜纹动画周期对齐
-- 文件:`src/game4/*`;KV `flgl:*`。状态:稳定
+- 文件:`src/games/flgl/*`;KV `flgl:*`。状态:稳定
 
 ### 配了个平(plgp)v1.0.8 —— 配平答题
 - 111 条审定方程式;简单点选系数,标准/困难手填;比例解判错(最简整数比);结算错题展示(完整正确方程式);方程卡两行结构+自适应不超卡面
-- 文件:`src/game5/*`;KV `plgp:*`。状态:稳定
+- 文件:`src/games/plgp/*`;KV `plgp:*`。状态:稳定
 
 ### 历了个史(llgs)v1.3.1 —— 时间轴排序
 - 240 条课标事件;点选卡+方位按键(简单标准左右 2 键;困难加四角构成同年并列);列模型 cols[][];对则锁定、错可再调、不扣血(每局必通关,提交次数即失误)
-- 文件:`src/game7/*`;KV `llgs:*`。**注意:前台排行榜页(llgs 得分列)与后台榜单管理均已有 llgs;但后台榜单/看板未接 mlgx(见待办)**
+- 文件:`src/games/llgs/*`;KV `llgs:*`。**注意:前台排行榜页(llgs 得分列)与后台榜单管理均已有 llgs;但后台榜单/看板未接 mlgx(见待办)**
 
 ### 默了个写(mlgx)v1.1.1 —— 古诗文默写记忆(最新)
 - 四题型,全点选无键盘:
@@ -150,10 +157,10 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
   2. 字池拼句(v1.1.1 改版):**不显示字数槽位**,目标句标点直接印在答题行上,点选汉字自由填入各段(点标点移光标),整句逐字判定——考句读记忆
   3. 篇章复原:原文紧邻连续 4 句乱序按序点选
   4. 缺字飞花令(v1.1.1 改版):每句挖去一个字显示□(命中句挖令字、干扰句挖它字),凭记忆勾选**缺的字恰为令字**的句子——旧版「找含令字的句子」被用户否掉(纯眼力无记忆价值)
-- 题库 `src/game6/bank.ts`:100 篇 361 句(高中课标 72 篇 + 初中必背高频;小学篇目已清出;删过长亭送别/老子八章/季氏/孟子一则/逍遥游/谏逐客书/观刈麦——用户指定)。每句:`key` 主旨句 / `cue` 理解性题干 / `traps` 易错字→干扰字 / **`cont` 紧邻标记**:只有原文紧邻且同自然段的相邻句才能出接句/排序题(曾出过琵琶行下句判定错误等严重事故,已用回归测试锁死);篇章复原只取 cont 连续窗口
+- 题库 `src/games/mlgx/bank.ts`:100 篇 361 句(高中课标 72 篇 + 初中必背高频;小学篇目已清出;删过长亭送别/老子八章/季氏/孟子一则/逍遥游/谏逐客书/观刈麦——用户指定)。每句:`key` 主旨句 / `cue` 理解性题干 / `traps` 易错字→干扰字 / **`cont` 紧邻标记**:只有原文紧邻且同自然段的相邻句才能出接句/排序题(曾出过琵琶行下句判定错误等严重事故,已用回归测试锁死);篇章复原只取 cont 连续窗口
 - 抽取权重:`EXAM_WEIGHT=2`(2017 改革以来真题考过篇目×2,锚点:2026 全国二卷琵琶行/2025 全国一卷望海潮·书愤等 15+ 条,部分年份待核)、`JUNIOR_WEIGHT=0.5`(初中篇目为高中一半)、篇内 key 句 70% 优先;标准/困难字池混入同篇其他句的字
 - 一局 8 题 3 血提示 2 次;结算**错题回顾**(逐条列正确答案);排行榜 v1.1.0(三档独立、令牌、超越数、失败重试,排序 得分↓用时↑提示↓);「近年高考考查」徽标
-- 文件:`src/game6/*`、`functions/mlgx/api/*`;KV `mlgx:*`
+- 文件:`src/games/mlgx/*`、`functions/mlgx/api/*`;KV `mlgx:*`
 - **题库审核稿:`docs/mlgx/mlgx_bank_review.md`(+docx, 100 篇 361 句全量标注)等用户批注**——知识性内容(原句/cue/易错字/年份)一律以用户审定为准,不要擅自改
 
 ### 平台 v2.9.9
@@ -183,7 +190,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 5. **云端函数响应字段坑**:腾讯 OCR 是 `TextDetections`;前端契约字段 `recognized`;改字段先全局搜消费方
 6. **mlgx `cont` 紧邻机制**:题库新增句子必须逐对核实原文紧邻才标 `cont`,否则接句/排序会给出错误答案(严重);任何题库改动先跑 `npm test`(mlgx 测试含紧邻/掩码/加权/统计等不变量)
 7. **错了个字图形题**:`artifacts.tsx` 以题库 `word` 为键;新增图示条目必须同时给 `tip` 类别;素材放 `public/img/clgz/` 并登记 CREDITS.txt(Commons 自由许可图优于网络图搜——后者水印/答非所问)
-8. **古诗文字表自动派生**:`chars.ts` 引入 `@/game6/bank`,改 mlgx 题库即同步;不要再手动改语文古诗文条目
+8. **古诗文字表自动派生**:`chars.ts` 引入 `@/games/mlgx/bank`,改 mlgx 题库即同步;不要再手动改语文古诗文条目
 9. **KV TTL 下限 60s**:短窗口限频用 `windowRate`(已实现),别用 KV TTL 做秒级窗口
 10. **代理与推送**:git 推送经常失败(直连 reset/代理未开);推完必须 `--unset http.proxy`;失败要如实报告「本地已提交待推送」
 11. **静态资源 CDN 传播延迟**:部署后立即 curl 图片可能 404,稍等重试
@@ -236,14 +243,14 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 
 | 想改什么 | 去哪 |
 |---|---|
-| 主界面卡片/玩法弹窗/反馈/鸣谢 | `src/game/HubPage.tsx` |
-| 玩家更新日志 | `src/game/updateNotice.ts` |
+| 主界面卡片/玩法弹窗/反馈/鸣谢 | `src/platform/HubPage.tsx` |
+| 玩家更新日志 | `src/shared/updateNotice.ts` |
 | 平台/各游戏版本号 | 见第一节文件列表 |
-| 排行榜前台 | `src/game/RankPage.tsx` |
+| 排行榜前台 | `src/platform/RankPage.tsx` |
 | 管理后台 | `src/admin/`(页面在 pages/,路由在 App.tsx,导航在 AdminLayout.tsx) |
 | AI 配置(DeepSeek/腾讯 OCR) | 后台 AI 检测页 → KV `ylgy:ai:config` / `clgz:ocr:config`,即时生效 |
-| 错了个字字库/图形素材 | `src/game3/chars.ts` / `src/game3/artifacts.tsx` + `public/img/clgz/` |
-| 默了个写题库 | `src/game6/bank.ts`(含真题权重 examObs) |
+| 错了个字字库/图形素材 | `src/games/clgz/chars.ts` / `src/games/clgz/artifacts.tsx` + `public/img/clgz/` |
+| 默了个写题库 | `src/games/mlgx/bank.ts`(含真题权重 examObs) |
 | 各游戏后端 | `functions/<缩写>/api/{rank,session}.js` + `functions/_lib/` |
 | 文档体系 | `docs/`(CONVENTIONS 权威约定 / platform_log 总日志 / 各游戏报告 / 计划 / 交接) |
 

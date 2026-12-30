@@ -38,7 +38,7 @@
 
 ## 3. 交互设计(结算页)
 
-落点:`src/game3/ClgzPage.tsx` 结算卡片(`phase === "result"`)内、按钮行(`查看排行榜 / 更换昵称 / 再来一局`)之前。
+落点:`src/games/clgz/ClgzPage.tsx` 结算卡片(`phase === "result"`)内、按钮行(`查看排行榜 / 更换昵称 / 再来一局`)之前。
 
 ```
 本局完成
@@ -157,7 +157,7 @@ interface ContributionPayload {
 
 ## 10. 拍板结论(2026-12-04,用户确认)
 
-1. **更新日志文案**:直接写进 `src/game/updateNotice.ts`,不再逐次请用户确认(用户会定期翻看)
+1. **更新日志文案**:直接写进 `src/shared/updateNotice.ts`,不再逐次请用户确认(用户会定期翻看)
 2. **「以后不再询问」**:用浏览器(`localStorage` 键 `clgz_contrib_pref`)记住玩家的选择 —— `always` = 以后结算自动匿名贡献,`never` = 不再询问且不上传;两者都可在结算页一键改回
 3. **设备类型**:记录(手指 / 鼠标 / 触控笔),`HandwritingPad` 用 `PointerEvent.pointerType` 判定,取不到按平台兜底
 4. **鸣谢榜**:新增「愿以昵称进入特别鸣谢」勾选;**只有勾了才携带昵称**。鸣谢弹窗显示署名者「@昵称 贡献了 N 张手写图片」,未署名者合并为「感谢匿名玩家贡献了 N 张手写图片」

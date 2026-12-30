@@ -1,6 +1,6 @@
 # 化了个学 · 物质库考察范围与扩充建议
 
-> 数据来源:`src/game/substances.ts`(与旧版 `hualegexue/static/js/hlgx_substances.js` 一致,共 **197 种**物质)。
+> 数据来源:`src/games/hlgx/substances.ts`(与旧版 `hualegexue/static/js/hlgx_substances.js` 一致,共 **197 种**物质)。
 > 本文档仅作考察范围说明与扩充规划,**不包含任何代码修改**。
 
 ---

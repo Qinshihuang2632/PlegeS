@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """错词斩 · 卡片数据生成(v0.1)
 
-输入: src/game2/meanings.ts + meanings5.ts(约 1017 词, 含词性与中文释义)
+输入: src/games/ylgy/meanings.ts + meanings5.ts(约 1017 词, 含词性与中文释义)
 输出:
   data/ccz_cards.json   每词的正确卡 + 错拼卡(3~4 张) + 形近卡(0~2 张)
   docs/ccz_review.md    抽检清单(人工看错拼像不像真的)
@@ -35,7 +35,7 @@ TAIL_SWAP = [("ance", "ence"), ("ence", "ance"), ("able", "ible"), ("ible", "abl
 
 def load_words():
     words = {}
-    for path in ("src/game2/meanings.ts", "src/game2/meanings5.ts"):
+    for path in ("src/games/ylgy/meanings.ts", "src/games/ylgy/meanings5.ts"):
         s = io.open(path, encoding="utf-8").read()
         for w, body in re.findall(r'"([a-z]+)":\s*\[([^\]]+)\]', s):
             zh = re.findall(r'zh: "([^"]*)"', body)

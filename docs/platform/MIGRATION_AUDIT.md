@@ -131,7 +131,7 @@ exists 精确匹配跨模式、suggest X*001 占用→X*002/全占用→*999、D
 
 ### 4.7 v2.1.0 工程化重构 + 管理后台验证
 - **架构**:Vite 多页构建(游戏 SPA `/` + 管理 SPA `/admin`,basename=/admin)→ `dist/`;`dist/` 转为构建产物(入 .gitignore);
-  `hualegexue/` 旧 Flask 版冻结为 v2.0.2 遗留(逻辑断言全部迁移至 `src/game/core.test.ts`)
+  `hualegexue/` 旧 Flask 版冻结为 v2.0.2 遗留(逻辑断言全部迁移至 `src/games/hlgx/core.test.ts`)
 - **路由实测**(wrangler pages dev):新版 Pages 引擎拒绝 `_redirects` 的 `/*` 与 404 规则(无限循环检测),
   改用 `functions/[[path]].js` 兜底 + `public/_routes.json` 白名单(`/hlgx/api/*`、`/hlgx/hua`、`/hlgx/rank`、`/admin/*`);
   静态资源优先、未知 API 404、SPA 深层链接 200(注意:Pages 会对 `/index.html` 返回 308 规范化,兜底须取 `/` 与 `/admin/`)

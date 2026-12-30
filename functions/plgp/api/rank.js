@@ -6,7 +6,7 @@
  *          提交成绩; 排序 score↓ → time↑ → tools↑(答对多 → 用时短 → 提示少)
  * KV 键: plgp:easy / plgp:normal / plgp:hard(与其他游戏榜单分离)
  * 防刷与校验规则与 /hlgx/api/rank 一致(60s/IP、昵称清洗、违禁词、≥10s、同名放开)。
- * score 上限 8(每局题数, 见 src/game5/core.ts ROUND_TOTAL); tools 为提示使用次数。
+ * score 上限 8(每局题数, 见 src/games/plgp/core.ts ROUND_TOTAL); tools 为提示使用次数。
  */
 import { fmtDate, clampInt, json } from "../../_lib/ranklib.js";
 import { clientIp, windowRate } from "../../_lib/ratelimit.js";
