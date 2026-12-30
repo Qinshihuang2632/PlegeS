@@ -40,15 +40,12 @@
 │   └── [[path]].js         SPA 回退(静态资源优先, 未知 API 404)
 ├── public/                 _routes.json(Functions 路由白名单)/ 404.html
 ├── scripts/
-│   ├── qa/                 api_selftest(契约 61 项)/ e2e_local(E2E 31 项)/ qa-extreme / verify_prod(线上)
-│   ├── clgz/               贡献数据清洗 / 图片抓取 / 样本渲染
-│   ├── ccz/                错词斩候选生成
-│   └── tools/              make_docx / check_imports / backfill_uid / fix_legacy_rank
+│   ├── qa/                 api_selftest(接口契约)/ e2e_local(本地端到端)/ qa-extreme / verify_prod(线上)
+│   ├── clgz/               贡献数据清洗 / 样本渲染
+│   └── tools/              make_docx / backfill_uid
 ├── docs/                   index 见 docs/README.md：platform/ + design/ + 各游戏目录(hlgx/ ylgy/ clgz/ flgl/ plgp/ llgs/ mlgx/ ccz/)
-├── legacy/                 ❄️ 冻结的旧 Flask 版源码(仅参考, 不再参与构建)
-│   ├── hlgx_app.py         旧入口(注册 hlgx_hub / hlgx_rank / hualegexue.hlgx_hua 三个蓝图)
-│   ├── hualegexue/         hua 蓝图(含其模板与静态资源)
-│   └── templates/ + static/ 大厅/排行榜模板与样式
+├── data/                   正式数据(ccz_bank.json 错词斩题库)
+├── clgz-character-data/    错了个字笔迹训练数据(samples/ images/ 已 gitignore)
 └── wrangler.toml           Pages 部署配置(KV binding)
 ```
 
@@ -117,7 +114,6 @@ npm run deploy       # = npm run build && wrangler pages deploy dist --branch=ma
 
 ## 遗留说明
 
-- `legacy/` 为冻结的旧 Flask 版(入口 `legacy/hlgx_app.py` + `legacy/hualegexue/` 包),
-  仅作历史参考,不再双写、不参与构建;其逻辑断言已全部迁移至 `src/games/hlgx/core.test.ts`
+- 旧 Flask 版源码已于 2026-12-31 目录整理时按审核删除,不再保留;其逻辑断言保存在 `src/games/hlgx/core.test.ts`
 - 文档在 `docs/`(索引 `docs/README.md`)：平台文档 `docs/platform/`，各游戏文档在 `docs/<游戏缩写>/`
 - `dist/` 为构建产物(已 gitignore),部署前执行 `npm run build`

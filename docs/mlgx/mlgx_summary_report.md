@@ -1,7 +1,7 @@
 # 默了个写(mlgx) · 版本日志
 
 > 第七款游戏 · 古诗文默写记忆。前身「诗了个句」原型(slgj)未上线即重写吸收。
-> 设计文档:docs/design/game_design_gushiwen.md · 题库审核稿:docs/mlgx/mlgx_bank_review.md
+> 设计文档:docs/design/game_design_gushiwen.md · 题库批注稿:docs/mlgx/mlgx_review_priority.md
 > 版本从 v0.9.0(内测)独立演进, v1.0.0 公测上线。
 
 ## v1.2.2(2026-12-04)· 困难档改版 + 真题补齐

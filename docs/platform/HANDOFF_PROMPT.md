@@ -131,7 +131,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 判定链:手写 Canvas → 白底 560px PNG → `/clgz/api/ai` → **腾讯云 GeneralHandwritingOCR**(`functions/_lib/tencentOcr.js`,TC3-HMAC-SHA256 手写零依赖签名;KV `clgz:ocr:config`;后台「AI 检测」页配 SecretId/SecretKey/Region)。**关键字段坑已修复:云响应字段 TextDetections(不是 TextItems);前端契约字段 recognized(不是 text)**。免费额度 1000 次/月,超量计费——长期方案见 ML 计划
 - 三题型(ClgzPage 题面分支:cur.from → artifact → 文字):
   1. **文字题干**(语文易错字词/生物/史地等):显示 word 与目标字大字
-  2. **图形题**(v1.2.x):27 条目看图写名称中的字。`artifacts.tsx` 键=题库 word;每条目 `{node, tip}`;tip 类别必须写清(仪器名称/工具名称/器材名称/实验操作名称/图形名称/图中标记名称/生物名称/发育时期名称/磁场特殊物质/光线汇聚点)——物品图写物品名、操作图写操作名;素材 15 张来自 Wikimedia Commons(CREDITS.txt,可重跑管道 `scripts/clgz/fetch_clgz_images.py`)+12 个手绘 SVG;`HandwritingPad` 支持 `hintText` 覆盖占位语(图示/古诗文题不泄露字形)
+  2. **图形题**(v1.2.x):27 条目看图写名称中的字。`artifacts.tsx` 键=题库 word;每条目 `{node, tip}`;tip 类别必须写清(仪器名称/工具名称/器材名称/实验操作名称/图形名称/图中标记名称/生物名称/发育时期名称/磁场特殊物质/光线汇聚点)——物品图写物品名、操作图写操作名;素材 15 张来自 Wikimedia Commons(CREDITS.txt)+12 个手绘 SVG;`HandwritingPad` 支持 `hintText` 覆盖占位语(图示/古诗文题不泄露字形)
   3. **古诗文挖空**(v1.3.0/1.3.1):语文科目并入 `buildPoemChars()` 自动派生(见下),题面给出处《篇名》+原文目标字挖空□,玩家凭记忆手写
 - **语文科目 = 40 条静态易错字词 + 313 条古诗文派生 = 353 条**(`chars.ts` 引入 `@/games/mlgx/bank`):每句 traps 全量 + `POEM_KEY_EXTRAS`(约 90 句人工挑的主旨句关键字)。**改默了个写题库即自动同步,勿再手动维护字表**
 - **玩家自愿贡献笔迹(v1.4.0 采集 / v1.4.1 选项修正 / 平台 v2.9.10 后台面板)**:结算页默认**不勾选**,玩家选「匿名贡献」或「实名贡献」(两者**并列互斥**,不是递进)后上传本局归一化笔画点序列 —— 不采集昵称(除非实名)、IP、UA、精确时间。接口 `POST /clgz/api/strokes`(限频/字段白名单重建/KV 日期分片),`GET` 供主界面「特别鸣谢」**实时**展示(无需发布操作);后台「数据采集 → 玩家贡献」页可查看/导出 JSONL/删除分片。方案与隐私红线见 `docs/clgz/clgz_handwriting_contribution.md`
@@ -161,7 +161,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 抽取权重:`EXAM_WEIGHT=2`(2017 改革以来真题考过篇目×2,锚点:2026 全国二卷琵琶行/2025 全国一卷望海潮·书愤等 15+ 条,部分年份待核)、`JUNIOR_WEIGHT=0.5`(初中篇目为高中一半)、篇内 key 句 70% 优先;标准/困难字池混入同篇其他句的字
 - 一局 8 题 3 血提示 2 次;结算**错题回顾**(逐条列正确答案);排行榜 v1.1.0(三档独立、令牌、超越数、失败重试,排序 得分↓用时↑提示↓);「近年高考考查」徽标
 - 文件:`src/games/mlgx/*`、`functions/mlgx/api/*`;KV `mlgx:*`
-- **题库审核稿:`docs/mlgx/mlgx_bank_review.md`(+docx, 100 篇 361 句全量标注)等用户批注**——知识性内容(原句/cue/易错字/年份)一律以用户审定为准,不要擅自改
+- **题库待批注稿:`docs/mlgx/mlgx_review_priority.md`(+docx, 260 条待批;已处理 6 条列在顶部)等用户批注**——知识性内容(原句/cue/易错字/年份)一律以用户审定为准,不要擅自改
 
 ### 平台 v2.9.9
 - 主界面:7 游戏卡 + **2 个「敬请期待」空槽**;「玩法介绍」弹窗七个子页;「建议反馈」(昵称+内容+鸣谢意愿,POST /api/feedback);「特别鸣谢」;「更新日志」弹窗(只弹一次)

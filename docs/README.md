@@ -13,7 +13,6 @@
 | `TASK_PROGRESS.md` | 早期任务进度 |
 | `MIGRATION_AUDIT.md` / `CLOUDFLARE_MIGRATION_PROMPT.md` | 迁移审计 |
 | `new_games_roadmap.md` | 新游戏候选路线图 |
-| `_recovery/` | 日志恢复候选（历史资料） |
 
 ## design/ —— 跨游戏设计稿与素材
 

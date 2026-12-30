@@ -1,7 +1,7 @@
 # 默了个写 · 反馈落实方案(壹颗小玖菜,2026-12-04)
 
 > 状态:**待用户审核,未实施**。审核通过后按 §4 顺序动手。
-> 关联:`docs/mlgx/mlgx_bank_review.md`(题库审核稿)、`docs/platform/CONVENTIONS.md`(流程与版本号约定)
+> 关联:`docs/mlgx/mlgx_review_priority.md`(题库批注稿)、`docs/platform/CONVENTIONS.md`(流程与版本号约定)
 
 ---
 

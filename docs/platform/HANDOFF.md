@@ -14,7 +14,7 @@
 2. **英了个语** —— 英语交叉单词网格填词(横竖词交叉,课标词汇)
 
 **部署形态**:Cloudflare Pages(静态)+ Pages Functions(API)+ KV(排行榜存储)。
-旧 Flask 版已冻结于 `legacy/`(不再维护,勿改)。
+旧 Flask 版源码已于 2026-12-31 目录整理时删除(逻辑断言保存在 `src/games/hlgx/core.test.ts`)。
 
 **生产地址**:https://hua-liao-ge-xue.pages.dev
 **Git 仓库**:https://github.com/Qinshihuang2632/PlegeS.git(分支 main)
@@ -48,8 +48,6 @@ docs/                按主题分目录, 索引见 docs/README.md(platform/ desi
 data/                错词斩题库 data/ccz_bank.json(其余为旧版废弃数据, 待清理)
 scripts/             按用途分目录: qa/(契约自测·端到端·线上验证) tools/(make_docx 等) clgz/ ccz/
 clgz-character-data/ 错了个字手写笔迹训练数据(samples/images 已 gitignore)
-legacy/              冻结的旧 Flask 镜像
-qa-evidence/         QA 截图与回归脚本(非代码, 25MB)
 ```
 
 ---
