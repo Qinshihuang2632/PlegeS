@@ -7,6 +7,16 @@
  *       管理 API 全流程(登录→榜单管理→审计→会话→登出)/ 404 行为 / 中文 UTF-8。
  * 任一项失败退出码 1。
  */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+/** 本地管理员令牌: 优先环境变量 ADMIN_TOKEN_LOCAL, 其次读本地 .dev.vars(不入 git, 不再硬编码) */
+function devVar(name) {
+    try {
+        const line = readFileSync(resolve(process.cwd(), ".dev.vars"), "utf8").split(/\r?\n/).find((l) => l.startsWith(name + "="));
+        return line ? line.slice(name.length + 1).trim().replace(/^["']|["']$/g, "") : "";
+    } catch { return ""; }
+}
 const BASE = process.argv[2] || "http://127.0.0.1:8799";
 
 const results = [];
@@ -80,12 +90,12 @@ r = await get("/hlgx/api/rank?mode=乱写");
 check("GET rank 非法mode回退normal", r.status === 200 && r.text.includes('"mode":"normal"'), r.text.slice(0, 120));
 
 /* ---------- 3. API: POST rank (中文昵称 UTF-8 + 限频) ----------
-   v2.8.0: 本节因防刷榜计时校验会按上报用时补等待, 整体约需 3~4 分钟 */
+   v2.8.0: 本节因防刷榜计时校验会按上报用时补等待; v2.9.18 起限频窗口 3 秒, 用例用 25 秒通关(等待 16 秒) */
 // 无令牌裸提交 → 400(刷榜漏洞回归验证; 用一次性 IP 不影响后续限频用例)
 let p = await send("/hlgx/api/rank", "POST", { mode: "easy", name: "裸奔", hp: 3, time: 30, tools: 0 }, { "X-Forwarded-For": `e2e-${RUN}-bare` });
 check("无令牌提交 → 400 拒绝", p.status === 400 && p.data.ok === false, "status " + p.status + " " + JSON.stringify(p.data));
 
-p = await postRank({ mode: "easy", name: RUN_NAME, hp: 3, time: 131, tools: 0, clears: 17, version: "v2.2.0" });
+p = await postRank({ mode: "easy", name: RUN_NAME, hp: 3, time: 25, tools: 0, clears: 17, version: "v2.2.0" });
 check("POST rank 200 + ok:true", p.status === 200 && p.data.ok === true, JSON.stringify(p.data).slice(0, 200));
 check("POST 中文昵称正确返回(UTF-8)", p.data.rank && p.data.rank[0].name === RUN_NAME, JSON.stringify(p.data.rank && p.data.rank[0]));
 check("POST date 格式正确", /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(p.data.rank[0].date || ""), p.data.rank[0].date);
@@ -95,9 +105,10 @@ p = await postRank({ mode: "easy", name: "", hp: 1, time: 1, tools: 0 });
 check("POST 空昵称 → 400", p.status === 400 && p.data.msg === "缺少昵称", "status " + p.status + " " + JSON.stringify(p.data));
 
 p = await postRankSameIp({ mode: "easy", name: "同IP" + (RUN % 1000), hp: 1, time: 20, tools: 0 });
-check("限频: 同IP第1次提交成功", p.status === 200, "status " + p.status);
-p = await postRankSameIp({ mode: "easy", name: "同IP" + (RUN % 1000) + "b", hp: 1, time: 21, tools: 0 });
-check("限频: 同IP 60秒内第2次 → 429", p.status === 429 && p.data.msg === "提交过于频繁,请稍后再试", "status " + p.status + " " + JSON.stringify(p.data));
+check("限频: 同IP第1次提交成功", p.status === 200, "status " + p.status + " " + JSON.stringify(p.data));
+// 限频校验在令牌校验之前, 故直接裸提交即可(不经 helper 的计时等待, 才处于 3 秒窗口内)
+p = await send("/hlgx/api/rank", "POST", { mode: "easy", name: "同IP" + (RUN % 1000) + "b", hp: 1, time: 21, tools: 0 }, { "X-Forwarded-For": `e2e-${RUN}-same` });
+check("限频: 同IP 3秒内第2次 → 429", p.status === 429 && p.data.msg === "提交过于频繁,请稍后再试", "status " + p.status + " " + JSON.stringify(p.data));
 
 p = await postRank({ mode: "easy", name: "秒杀", hp: 3, time: 2, tools: 0 });
 check("时间过短(2秒) → 400 成绩无效", p.status === 400 && p.data.msg === "成绩无效:用时过短", "status " + p.status + " " + JSON.stringify(p.data));
@@ -136,7 +147,8 @@ p = await send("/hlgx/api/rank?mode=easy", "DELETE");
 check("用户 API DELETE → 404 接口不存在", p.status === 404 && p.data.msg === "接口不存在", "status " + p.status + " " + JSON.stringify(p.data));
 
 /* ---------- 6. 管理 API 全流程 ---------- */
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN_LOCAL || "wkQBogU6fQgL4ON3O_5C70FsbJY7w2Qw";   // 本地令牌, 见 .dev.vars(不入 git)
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN_LOCAL || devVar("ADMIN_TOKEN");
+if (!ADMIN_TOKEN) { console.error("缺少本地管理员令牌: 请在 .dev.vars 中配置 ADMIN_TOKEN 或设置环境变量 ADMIN_TOKEN_LOCAL"); process.exit(1); }
 
 // 6.1 登录
 p = await send("/admin/api/auth", "POST", { token: "wrong" }, { "X-Forwarded-For": "e2e-admin-wrong-" + RUN });
@@ -155,6 +167,7 @@ check("管理榜单 未登录 → 401", p.status === 401, "status " + p.status);
 p = await send("/admin/api/rank?mode=easy", "GET", null, { cookie });
 const entry = (p.data?.rank || []).find((e) => e.name === RUN_NAME);
 check("管理榜单 含刚才提交的记录(" + RUN_NAME + ")", !!entry, JSON.stringify(p.data?.rank));
+if (!entry) { console.error("未在管理榜单找到刚提交的记录, 无法继续管理端删除用例"); process.exit(1); }
 p = await send("/admin/api/rank?mode=easy&key=" + entry.key, "DELETE", null, { cookie });
 check("单条删除 → 200", p.status === 200 && p.data.ok === true, JSON.stringify(p.data));
 p = await send("/admin/api/rank?mode=easy", "DELETE", null, { cookie });
@@ -184,4 +197,4 @@ console.log("========== 本地 E2E 验证结果 ==========");
 results.forEach((x) => console.log((x.pass ? "✓ " : "✗ ") + x.name + (x.pass ? "" : "  ← " + x.detail)));
 const failed = results.filter((x) => !x.pass);
 if (failed.length) { console.error(`\n共 ${failed.length} 项失败!`); process.exit(1); }
-console.log(`\n全部 ${results.length} 项通过 ✓ 本地 Pages 环境工作正常(v2.1.0)`);
+console.log(`\n全部 ${results.length} 项通过 ✓ 本地 Pages 环境工作正常`);

@@ -20,6 +20,7 @@
 | 5 | **无限飞花令**（壹颗小玖菜构想）：飞花令去时限无限接龙、按累计句数排名 | 复用 mlgx 飞花令题库与判定 |
 | 6 | **错了个字 ML 自训**：`scripts/clgz/clean_clgz_contrib.py` 清洗脚本已就绪，等真实贡献数据 | 免掉腾讯 OCR 成本 |
 | 7 | **其它新游戏候选**：数学「步骤排序」/ 生物「分类版」/ 地理「地图点选」 | 见 `docs/platform/new_games_roadmap.md` |
+| 8 | **线上验证脚本 verify_prod 待用生产令牌实跑确认** | 2026-12-31 已按新契约改写（去历史数据断言、等 11s、3s 限频、time 20）；`ADMIN_TOKEN=<令牌> node scripts/qa/verify_prod.mjs`；`test:api` 与 `test:e2e` 已本地跑通 |
 
 ## 三、明确不做 / 暂缓
 

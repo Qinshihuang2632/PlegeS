@@ -12,7 +12,7 @@
 import { fmtDate, json } from "../_lib/ranklib.js";
 import { countIncr, clientIp } from "../_lib/ratelimit.js";
 
-const GAMES = ["hlgx", "ylgy", "flgl", "plgp", "llgs"];
+const GAMES = ["hlgx", "ylgy", "clgz", "flgl", "plgp", "mlgx", "llgs"];   // 七款游戏, 与 src/shared/daily.ts DAILY_GAMES 一致
 const PLAYLOG_MAX = 1500;
 const KV_KEY = "playlog";
 const SUBMIT_TTL = 60;   // 同一 IP 上报间隔(秒, KV TTL 下限 60)

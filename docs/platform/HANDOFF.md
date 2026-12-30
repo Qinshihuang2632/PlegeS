@@ -74,7 +74,7 @@ ADMIN_TOKEN=<生产令牌> node scripts/qa/verify_prod.mjs
 1. 改代码 → `npx vitest run --pool=forks` + `npm run build` 全绿
 2. 更新版本号(见下)与三份日志(docs/ 下 md)
 3. `python scripts/tools/make_docx.py docs/platform/platform_log.md` 与另外两份 md 生成 docx
-4. `npm run deploy` → 等 8 秒 → `ADMIN_TOKEN=<令牌> node scripts/qa/verify_prod.mjs`(33 项全过)
+4. `npm run deploy` → 等 8 秒 → `ADMIN_TOKEN=<令牌> node scripts/qa/verify_prod.mjs`(全部通过)
 5. `git add -A -- src/ functions/ public/ docs/ && git commit`(提交信息含版本号)
 
 ---
@@ -153,7 +153,7 @@ ADMIN_TOKEN=<生产令牌> node scripts/qa/verify_prod.mjs
 
 ## 十、排行榜 API 通用规则(两游戏一致)
 
-- 校验顺序:mode → 平台解析(显式或 UA 兜底)→ 60s/IP 限频 → 昵称清洗(trim/去控制字符/≤10 字/违禁词/`<>` 过滤)→ 数值 clamp → 用时 ≥10 秒 → 单难度上限 200 条
+- 校验顺序:mode → 平台解析(显式或 UA 兜底)→ 3s/IP 限频(windowRate) → 昵称清洗(trim/去控制字符/≤10 字/违禁词/`<>` 过滤)→ 数值 clamp → 按难度最短用时(MIN_SECS) → 开局令牌(存在/IP/难度/一次性)+ 服务端计时校验 → 单难度上限 200 条
 - **同名昵称放开**(v2.1.6 起,不再查重/加序列号,靠上榜时间区分)
 - 排序:血量↓ → 消除组数(clears)↓ → 用时↑ → 道具余量(tools)↑
 - `scripts/qa/verify_prod.mjs` 为**非破坏**验证:只提交 1 条测试成绩并**按名单条删除自己那条**,绝不调用清榜接口;生产榜单有真实玩家数据,任何操作不得清空

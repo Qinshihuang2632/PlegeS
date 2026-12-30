@@ -67,8 +67,8 @@ npm run dev:pages    # 本地全栈(wrangler pages dev, 端口 8799; 需先 buil
 
 ```bash
 npm test             # Vitest: 游戏核心逻辑(28 项, 含通关率模拟与过关判定)
-npm run test:api     # 契约测试(61 项, 内存 KV mock, 无需启动服务)
-npm run test:e2e     # 本地 E2E(31 项, 需先 npm run dev:pages)
+npm run test:api     # 接口契约自测(内存 KV mock, 无需启动服务)
+npm run test:e2e     # 本地端到端(需先 npm run dev:pages; 令牌自动读 .dev.vars)
 ADMIN_TOKEN=<令牌> npm run test:prod   # 生产验证(见下方部署)
 ```
 
@@ -110,7 +110,7 @@ npm run deploy       # = npm run build && wrangler pages deploy dist --branch=ma
 - 核心逻辑在 `src/games/hlgx/core.ts`,胜负判定/消除/道具行为与旧版逐字一致,
   由 `src/games/hlgx/core.test.ts` 锁定(28 项断言,含 3 策略通关率模拟 ≥80%)
 - 物质库 190+ 种、7 大类别,卡牌按位置配色(同层相邻不同色)
-- 用户 API 加固:提交限频(同 IP 60s 一次)/ 昵称清洗(1-12 字,去控制字符)/ 榜单上限 200 条
+- 用户 API 加固:提交限频(同 IP 3s 一次, windowRate)/ 昵称清洗(≤10 字,去控制字符,违禁词)/ 开局令牌 + 服务端计时校验 / 榜单上限 200 条
 
 ## 遗留说明
 

@@ -15,7 +15,7 @@ import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
 export const MODES = ["easy", "normal", "hard"];
 export const SCORE_MAX = 8;        // 每局题数(防刷上限)
-const TOOLS_MAX = 16;              // 提示上限(v2.8.0): 每题 2 次 × 8 题
+const TOOLS_MAX = 2;               // 提示上限: 每局 HINT_LIMIT=2(与 src/games/plgp/core.ts 一致; 原 16 误按每题计算)
 const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底
 const RANK_LIMIT = 200;            // 单难度榜单条目上限
 const KEY_PREFIX = "plgp:";        // KV 键前缀(与其他游戏榜单分离)

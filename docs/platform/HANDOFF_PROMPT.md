@@ -39,7 +39,7 @@
 ```
 Vite + React 19 + TypeScript(strict)+ Tailwind CSS v4 + shadcn/ui + React Router 7
 Cloudflare Pages Functions(纯 JS)+ KV(binding=RANKINGS)+ wrangler
-Vitest(当前 133 项测试全绿;Windows 下已可正常运行)
+Vitest(当前 186 项测试全绿;Windows 下必须加 --pool=forks)
 ```
 
 ```
@@ -105,10 +105,10 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 - 贡献人双处同步:日志 + 主界面「特别鸣谢」弹窗(有他人贡献时)
 
 ### 新增游戏标准六步
-① `src/games/<缩写>/`(core 纯逻辑+测试 / Page / Rules / 独立 version.ts)→ ② `functions/<缩写>/api/rank.js`(必须带 session 令牌、按约定限频、昵称清洗违禁词、≥10s、单榜 200)→ ③ `public/_routes.json` 加 `"/<缩写>"` 与 `"/<缩写>/api/*"` → ④ RankPage 的 GAMES/接口/模式/版本号四连锁 + HubPage 卡片/玩法 tab/空卡槽减一 → ⑤ 独立日志 docs/<缩写>_summary_report.md → ⑥ platform_log 行 + docx。**缩写先问用户。**
+① `src/games/<缩写>/`(core 纯逻辑+测试 / Page / Rules / 独立 version.ts)→ ② `functions/<缩写>/api/rank.js`(必须带 session 令牌、按约定限频、昵称清洗违禁词、按难度最短用时 MIN_SECS、单榜 200)→ ③ `public/_routes.json` 加 `"/<缩写>"` 与 `"/<缩写>/api/*"` → ④ RankPage 的 GAMES/接口/模式/版本号四连锁 + HubPage 卡片/玩法 tab/空卡槽减一 → ⑤ 独立日志 docs/<缩写>_summary_report.md → ⑥ platform_log 行 + docx。**缩写先问用户。**
 
 ### 平台通用件(全部复用,勿另起炉灶)
-排行榜 API 家族(rank+session)、`fetchRankToken(game, mode)`、昵称 localStorage key `hlgx_name`(全站共享)、`NameEntryDialog`(首登)/`NameConfirmDialog`(改名二次确认)/`RankPartToggle`(参与开关,确认后重开本局)、`HLGX_Audio`(correct/wrong/win/lose)、`detectPlatform()`(手游/端游)、结算「超越 N 名玩家/失败重试/错题回顾」样式、`reportPlayLog`(未上榜游玩上报)。限频现状:ylgy/llgs 10s,flgl/plgp 30s,hlgx/clgz/mlgx 60s。
+排行榜 API 家族(rank+session)、`fetchRankToken(game, mode)`、昵称 localStorage key `hlgx_name`(全站共享)、`NameEntryDialog`(首登)/`NameConfirmDialog`(改名二次确认)/`RankPartToggle`(参与开关,确认后重开本局)、`HLGX_Audio`(correct/wrong/win/lose)、`detectPlatform()`(手游/端游)、结算「超越 N 名玩家/失败重试/错题回顾」样式、`reportPlayLog`(未上榜游玩上报)。限频现状(v2.9.18 起):提交间隔统一 3s(一律 windowRate, 勿用 countIncr 传 <60s);开局令牌申领 60 次/分/IP/游戏。
 
 ---
 

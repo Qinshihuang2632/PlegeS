@@ -14,7 +14,7 @@ import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
 export const MODES = ["easy", "normal", "hard"];
-export const SCORE_MAX = 5;        // 每局 5 张事件卡(防刷上限)
+export const SCORE_MAX = 6;        // 每局事件卡数上限(简单/标准 5 张, 困难 6 张 —— 与 src/games/llgs/core.ts ROUND_CARDS_OF.hard 一致)
 const ATTEMPTS_MAX = 99;           // 提交判定次数上限
 const TOOLS_MAX = 2;               // 提示每局 2 次
 const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/重放; 刷榜速率由「令牌+服务端时长校验」兜底

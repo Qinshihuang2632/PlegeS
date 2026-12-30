@@ -16,7 +16,7 @@
  * 排序契约: hp↓ → clears↓ → time↑ → tools↑(Flask 版 hp/time/tools 的扩展)。
  */
 import { MODES, cmpKey, keyLess, sortRank, fmtDate, clampInt, loadMode, saveMode, json } from "../../_lib/ranklib.js";
-import { countIncr, clientIp } from "../../_lib/ratelimit.js";
+import { windowRate, clientIp } from "../../_lib/ratelimit.js";
 import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
@@ -60,9 +60,9 @@ export async function onRequestPost({ request, env }) {
 
     const platform = resolvePlatform(body, request);
 
-    // 提交频率限制: 同一 IP 每 60 秒最多 1 次(防脚本刷榜; KV TTL 下限 60s)
+    // 提交频率限制: 同一 IP 3 秒内最多 1 次(v2.9.18; 用 windowRate 支持 <60s 窗口 —— countIncr 的 KV TTL 最低 60s 会直接 500)
     const ip = clientIp(request);
-    const n = await countIncr(env, `rank:rl:${ip}`, SUBMIT_TTL, 1);
+    const n = await windowRate(env, `rank:rl:${ip}`, SUBMIT_TTL, 1);
     if (n > 1) return json({ ok: false, msg: "提交过于频繁,请稍后再试" }, 429);
 
     // 昵称清洗: trim + 剔除控制字符(防异常输入)

@@ -74,7 +74,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 
 ## 六、排行榜 API 通用约定(三游戏一致)
 
-1. 防刷与校验:60s/IP 限频(超限 429);昵称清洗(trim / 去控制字符 / ≤10 字 / 含违禁词 400 / 过滤 `< >`);成绩用时 ≥10s(失败局 hp=0 放宽);同名放开(靠上榜时间区分);单榜上限 200 条。
+1. 防刷与校验:提交限频 3s/IP(超限 429,统一用 `windowRate`);昵称清洗(trim / 去控制字符 / ≤10 字 / 含违禁词 400 / 过滤 `< >`);开局一次性令牌 + 服务端计时校验;成绩用时下限与各项上限(clamp)按游戏/难度独立设置(失败局 hp=0 放宽);同名放开(靠上榜时间区分);单榜上限 200 条。**具体数字一律以 `functions/<g>/api/rank.js` 与 `src/games/<g>/core.ts` 常量为准,本节不复述(见 §十三)。**
 2. KV 键分布(勿改):
    - 化了个学:裸键 `easy` / `normal` / `challenge` / `extreme`
    - 英了个语:`ylgy:easy` / `ylgy:normal` / `ylgy:hard`(v1.4.9 由 `ws:` 改名,线上旧键 `ws:*` 已复制迁移、保留未删)
@@ -208,6 +208,7 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 | 2026-12-04 | 新增「§十 AI 助手开工清单」+ 补充工具链坑(§八 9~14) | 上下文压缩后遗忘环境细节会重复犯错;把 make_docx 虚拟环境、`--pool=forks`、wrangler 登录 state 冲突、Pages 直传、HTML 缓存等沉淀成固定清单,开工先读 |
 | 2026-12-04 | 玩家更新日志文案由助手直接写入,不再逐次请用户确认 | 用户明确要求(会定期翻看 `src/shared/updateNotice.ts`) |
 | 2026-12-04 | `git push` 前必须先问用户代理是否已开,禁止直接尝试访问后反复重试 | 代理未开时会连不上,重试白烧 token |
+| 2026-12-31 | 新增 §十三「变量统一(单一数据源)规范」; §六 第 1 条改为引用代码常量(原 60s 限频/≥10s 描述已过期) | 排查旧用例滞后时发现 5 处跨端配置漂移(历了个史分数上限/配了个平提示上限/playlog 白名单/更新日志映射/提交限频 500), 用户要求固化变量统一 |
 
 ## 十二、种子化（可复现关卡）规范（2026-12-30 用户确立）
 
@@ -227,3 +228,23 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 4. **验收测试**（每游戏必须有）：同 seed 调两次 `newGame` → 结果深度相等；不同 seed 不同；
    固定 seed 模拟一局操作 → 结果确定。
 5. **新游戏开发强制项**：`core` 必须接受 rng 注入，否则不算完成开发（见「九、新增游戏标准模式」）。
+
+## 十三、变量统一（单一数据源）规范（2026-12-31 用户确立）
+
+> 起因：2026-12-31 排查发现同一组数值在多处各写一份后漂移——历了个史困难 6 张事件卡但后端分数上限仍写 5（困难成绩被截成 5 分）；配了个平提示每局 2 次但后端上限写 16；游玩记录接口白名单漏了默了个写（上报全被 400 拒收）；更新日志的版本映射漏了英了个语/配了个平（新条目会被静默过滤）；化了个学/错了个字提交限频用 `countIncr` 传 3 秒（KV 的 `expirationTtl` 下限 60 秒 → 本地/线上提交直接 500）。
+> 用户要求：「在开发固化约定里加上一条要统一变量设置」。
+
+1. **单一数据源（SSOT）**：同一含义的数值 / 清单 / 文案只能有一处权威定义，其他位置必须引用它，禁止复制字面量。
+   - 业务常量权威在前端 core：`src/games/<缩写>/core.ts`（每局题数/卡数、提示上限、模式表、HP、ROUND_*、HINT_LIMIT 等）；
+   - 全局清单权威在 `src/shared/`：`daily.ts`（`DAILY_GAMES` / `DAILY_MODES`）、`badwords.ts`（违禁词）、`rng.ts`（随机工具）；
+   - 后端通用件权威在 `functions/_lib/`：`ranklib.js`（排序/模式）、`ratelimit.js`（限频实现）、`badwords.js`（须与前端逐词一致）；
+   - 版本号唯一来源仍为 §一 的 version.ts 表；`src/shared/updateNotice.ts` 的 `CURRENT_VERSION` 映射必须包含全部七款游戏标签，否则新更新条目会被静默过滤。
+2. **禁止魔法数字**：接口里的上限/阈值/白名单（`SCORE_MAX`、`TOOLS_MAX`、`CLEARS_MAX`、`FILLS_MAX`、`MIN_SECS`、`SUBMIT_TTL`、`RANK_LIMIT`、昵称长度、限频窗口、游戏清单等）必须命名成常量，并在行内注释注明依据（对接哪个 core 常量或哪条约定），不得直接写裸数字。
+3. **改动联动清单**（改任何阈值/清单前逐项过一遍）：
+   - 先 `grep` 全仓该数值/名称（`src`、`functions`、`scripts/qa`、`docs`），确认所有出现点；
+   - 依次同步：`core.ts` 常量 → 页面结算提交字段/文案 → `functions/<g>/api/rank.js` 的校验与 clamp → 其他接口白名单（`profile` / `scores` / `daily` / `playlog` / `admin`）→ `src/shared/daily.ts` 与 `functions/api/daily.js` → `updateNotice.ts` → 相关文档；
+   - 新增游戏或新增按游戏区分的字段时，必须补齐所有「按游戏列举」的清单：`DAILY_GAMES`、`DAILY_MODES`、`functions/api/{playlog,daily,profile,scores}.js`、`functions/admin/api/rank.js`、`RankPage` / 后台 `RanksPage` / `DashboardPage`、`updateNotice.CURRENT_VERSION`。
+4. **自动校验（不许绕过）**：`src/shared/configConsistency.test.ts` 读 `functions/` 源码与前端常量逐项对照（游戏清单、每日难度表、违禁词双端、各游戏分数/提示上限、`SUBMIT_TTL`/`RANK_LIMIT`、限频实现方式、更新日志映射完整）。今后凡新增跨端共享变量，必须同时在该测试加一条断言；`npm test` 全绿才算完成。
+5. **KV 平台限制**：`countIncr()` 的 `expirationTtl` 必须 ≥60 秒（Cloudflare KV 硬下限，传更小值 put 抛 400 → 接口 500）。需要 <60 秒的短窗口（如榜单提交 3 秒防连点）一律用 `windowRate()`，它会自行把 KV TTL 钳到 60 秒。
+6. **测试与 QA 脚本不得滞后**：`scripts/qa/api_selftest.mjs`、`e2e_local.mjs`、`verify_prod.mjs` 检查的是「当前契约」。任何影响接口契约/阈值/路由/字段的改动，必须在同一版本内同步更新相关脚本（或删除过时用例）；不允许提交必然会失败的脚本。改完后用对应命令实跑一遍再提交。
+

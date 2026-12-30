@@ -2,7 +2,7 @@
  * 化了个学 · 游戏会话令牌 API (Cloudflare Pages Function)
  * 路由: /hlgx/api/session
  *   POST {mode} → { ok, token }   开局申领一次性成绩提交凭证(v2.8.0 防刷榜)
- *   限频: 每 IP 每分钟最多申领 10 次; 令牌绑定 IP + 难度, 3 小时有效, 提交后即销毁
+ *   限频: 每 IP 每游戏每分钟最多申领 60 次(v2.9.18 起, 见 _lib/gamesess.js); 令牌绑定 IP + 难度, 3 小时有效, 提交后即销毁
  */
 import { MODES, json } from "../../_lib/ranklib.js";
 import { clientIp } from "../../_lib/ratelimit.js";

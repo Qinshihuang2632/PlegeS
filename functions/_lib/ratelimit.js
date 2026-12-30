@@ -3,10 +3,12 @@
  * =================================================
  * 基于 KV 的滑动窗口计数, 供两处使用:
  *   - 管理登录锁定: 每 IP 连续失败 5 次 → 锁 15 分钟
- *   - 榜单提交限频: 每 IP 30 秒最多 1 次
+ *   - 榜单提交限频: 短窗口一律用 windowRate(窗口可 <60s); countIncr 只用于 ≥60s 的窗口
  */
 
-/* 自增并返回新值(带 TTL, 窗口滑动) */
+/* 自增并返回新值(带 TTL, 窗口滑动)
+ * ⚠ ttlSeconds 必须 ≥ 60: Cloudflare KV 的 expirationTtl 最小 60s, 传更小值会抛 400 → 接口 500。
+ *   需要 <60s 的短窗口(如榜单提交 3s 防连点)请用下面的 windowRate(), 它会自己把 KV TTL 钳到 60s。 */
 export async function countIncr(env, key, ttlSeconds, max) {
     const raw = await env.RANKINGS.get(key);
     let n = 0;

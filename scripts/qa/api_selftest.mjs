@@ -117,7 +117,7 @@ r = await post({ mode: "easy", name: "", hp: 3, time: 10, tools: 0 });
 check("POST 空昵称 400 缺少昵称", r.status === 400 && r.data.msg === "缺少昵称", JSON.stringify(r.data));
 
 reset();
-r = await post({ mode: "easy", name: "帅帅", hp: 9, time: 10, tools: 100 });
+r = await post({ mode: "easy", name: "帅帅", hp: 9, time: 30, tools: 100 });
 check("POST hp>3→3, tools>9→9 (clamp)", r.data.ok === true && r.data.rank[0].hp === 3 && r.data.rank[0].tools === 9, JSON.stringify(r.data.rank));
 
 reset();
@@ -131,7 +131,7 @@ r = await post({ mode: "easy", name: "帅帅", hp: 3, time: -3, tools: 0 });
 check("POST time 负数 → 400 成绩无效(防刷)", r.status === 400 && r.data.msg === "成绩无效:用时过短", JSON.stringify(r.data));
 
 reset();
-r = await post({ mode: "不存在的模式", name: "小可", hp: 2, time: 30, tools: 1 });
+r = await post({ mode: "不存在的模式", name: "小可", hp: 2, time: 50, tools: 1 });
 check("POST 非法 mode 存入 normal", r.data.rank[0] && r.data.rank[0].name === "小可", JSON.stringify(r.data));
 
 /* ---------- 3. 排序规则 hp↓ → time↑ → tools↑ ---------- */
@@ -197,12 +197,12 @@ r = await post({ mode: "easy", name: "F", hp: 3, time: 100, tools: 2 });
 check("surpassed: 同hp同time但tools更大 → 不超越A → 0", r.data.surpassed === 0, "got " + r.data.surpassed);
 reset();
 await post({ mode: "easy", name: "A", hp: 3, time: 100, tools: 0 });
-r = await post({ mode: "easy", name: "G", hp: 4, time: 15, tools: 0 });
+r = await post({ mode: "easy", name: "G", hp: 4, time: 25, tools: 0 });
 check("surpassed: hp更高 → 超越A → 1", r.data.surpassed === 1, "got " + r.data.surpassed);
 
 /* ---------- 5. 同名昵称放开(v2.1.6): 靠上榜时间区分玩家 ---------- */
 reset();
-await post({ mode: "normal", name: "小明", hp: 1, time: 30, tools: 2 });
+await post({ mode: "normal", name: "小明", hp: 1, time: 45, tools: 2 });
 r = await post({ mode: "easy", name: "小明", hp: 1, time: 31, tools: 2 });
 check("同名第 2 次提交(另一难度)成功", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
 r = await post({ mode: "easy", name: "小明", hp: 1, time: 32, tools: 2 });
@@ -210,17 +210,17 @@ check("同名第 3 次提交(同难度)仍成功, 榜单保留两条", r.status 
 
 /* ---------- 7. v2.1.0 用户 API 加固 ---------- */
 reset();
-// 7.1 提交限频: 同 IP 60 秒内第 2 次 → 429
-r = await post({ mode: "easy", name: "限频甲", hp: 3, time: 10, tools: 0 }, { "X-Forwarded-For": "rl-ip-1" });
+// 7.1 提交限频(v2.9.18: 3 秒窗口): 同 IP 3 秒内第 2 次 → 429
+r = await post({ mode: "easy", name: "限频甲", hp: 3, time: 30, tools: 0 }, { "X-Forwarded-For": "rl-ip-1" });
 check("限频: 第1次提交成功", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
 r = await post({ mode: "easy", name: "限频乙", hp: 3, time: 20, tools: 0 }, { "X-Forwarded-For": "rl-ip-1" });
-check("限频: 同IP 60秒内第2次 → 429", r.status === 429 && r.data.msg === "提交过于频繁,请稍后再试", JSON.stringify(r.data));
+check("限频: 同IP 3秒内第2次 → 429", r.status === 429 && r.data.msg === "提交过于频繁,请稍后再试", JSON.stringify(r.data));
 r = await post({ mode: "easy", name: "限频丙", hp: 3, time: 30, tools: 0 }, { "X-Forwarded-For": "rl-ip-2" });
 check("限频: 不同 IP 不受影响", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
 
 // 7.2 昵称清洗 + 字数 10 字限制 + 违禁词
 reset();
-r = await post({ mode: "easy", name: " 甲\u0007乙丙丁戊己庚  ", hp: 3, time: 10, tools: 0 });
+r = await post({ mode: "easy", name: " 甲\u0007乙丙丁戊己庚  ", hp: 3, time: 30, tools: 0 });
 const cleaned = r.data.rank[0].name;
 check("昵称清洗: 去空格/控制字符(剩余 7 字)",
       cleaned === "甲乙丙丁戊己庚", JSON.stringify(cleaned));
@@ -228,7 +228,7 @@ r = await post({ mode: "easy", name: "一二三四五六七八九十十一", hp:
 check("昵称超 10 字 → 400 拒绝", r.status === 400 && r.data.msg === "昵称不能超过 10 个字", JSON.stringify(r.data));
 r = await post({ mode: "easy", name: "傻逼", hp: 3, time: 10, tools: 0 });
 check("昵称含违禁词 → 400 拒绝", r.status === 400 && r.data.msg === "昵称包含违禁词,请更换", JSON.stringify(r.data));
-r = await post({ mode: "easy", name: "小明同学", hp: 3, time: 10, tools: 0 });
+r = await post({ mode: "easy", name: "小明同学", hp: 3, time: 30, tools: 0 });
 check("正常昵称(小明同学)不受影响", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
 
 // 7.3 榜单上限 200 条 → 拒绝
@@ -236,7 +236,7 @@ reset();
 const full = [];
 for (let i = 0; i < 200; i++) full.push({ name: "占位" + i, hp: 0, time: 0, tools: 0, date: "2026-08-09 00:00" });
 store.set("easy", JSON.stringify(full));
-r = await post({ mode: "easy", name: "新人", hp: 3, time: 10, tools: 0 });
+r = await post({ mode: "easy", name: "新人", hp: 3, time: 30, tools: 0 });
 check("榜单满 200 条 → 400 榜单已满", r.status === 400 && r.data.msg === "榜单已满", JSON.stringify(r.data));
 
 // 7.4 成绩合理性: 用时过短 → 拒绝(防 1~2 秒假成绩)
@@ -274,7 +274,7 @@ check("伪造令牌 → 400 拒绝", r.status === 400 && !r.data.ok, JSON.string
     timeShift = 120_000;
     r = await call(rankApi.onRequestPost, { request: mockReq("http://x/hlgx/api/rank", { mode: "easy", name: "首发", hp: 3, time: 60, tools: 0, token: tk }, { "X-Forwarded-For": "reuse-ip" }), env });
     check("令牌首次提交 → 200", r.status === 200 && r.data.ok === true, JSON.stringify(r.data));
-    store.delete("rank:rl:reuse-ip");   // 绕过 60s 提交限频(限频在令牌校验之前, 单独测过), 专测令牌一次性
+    store.delete("rank:rl:reuse-ip:w");   // 绕过 3s 提交限频(windowRate 键带 :w 后缀; 限频在令牌校验之前), 专测令牌一次性
     r = await call(rankApi.onRequestPost, { request: mockReq("http://x/hlgx/api/rank", { mode: "easy", name: "复用", hp: 3, time: 60, tools: 0, token: tk }, { "X-Forwarded-For": "reuse-ip" }), env });
     check("令牌重复使用 → 400 拒绝", r.status === 400 && !r.data.ok, JSON.stringify(r.data));
     timeShift = 0;
@@ -283,7 +283,7 @@ check("伪造令牌 → 400 拒绝", r.status === 400 && !r.data.ok, JSON.string
 {
     const tk = await gamesess.issueGameSession(env, "hlgx", "easy", "fast-ip");
     r = await call(rankApi.onRequestPost, { request: mockReq("http://x/hlgx/api/rank", { mode: "easy", name: "闪电侠", hp: 3, time: 600, tools: 0, token: tk }, { "X-Forwarded-For": "fast-ip" }), env });
-    check("上报用时 > 实际时长 → 400 拒绝", r.status === 400 && String(r.data.msg).includes("实际游戏时长"), JSON.stringify(r.data));
+    check("上报用时 > 实际时长 → 400 拒绝", r.status === 400 && String(r.data.msg).includes("上报用时与服务端记录不符"), JSON.stringify(r.data));
 }
 // 令牌与难度不匹配 → 400
 {
@@ -307,12 +307,12 @@ check("session 申领令牌 → 200 + 48位hex", r.status === 200 && /^[0-9a-f]{
 r = await call(hlgxSession.onRequestPost, { request: mockReq("http://x/hlgx/api/session", { mode: "xx" }), env });
 check("session 非法难度 → 400", r.status === 400, JSON.stringify(r.data));
 {
-    // 申领限频: 同 IP 一分钟内第 11 次 → 429
+    // 申领限频(v2.9.18 起每 IP 每游戏每分钟 60 次): 第 61 次 → 429
     let last = null;
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 61; i++) {
         last = await call(hlgxSession.onRequestPost, { request: mockReq("http://x/hlgx/api/session", { mode: "easy" }, { "X-Forwarded-For": "gsess-rl" }), env });
     }
-    check("session 申领限频: 第 11 次 → 429", last.status === 429, JSON.stringify(last.data));
+    check("session 申领限频: 第 61 次 → 429", last.status === 429, JSON.stringify(last.data));
 }
 //  clears 超上限夹取(hlgx easy 上限 18)
 reset();
@@ -505,7 +505,7 @@ await postFlgl({ mode: "easy", name: "分类乙", score: 18, time: 90, version: 
 r = await call(flglRank.onRequestGet, { request: mockReq("http://x/flgl/api/rank?mode=easy&platform=desktop"), env });
 check("flgl GET 榜单已排序(得分↓ → 用时↑)", r.status === 200 && r.data.rank.length === 2 && r.data.rank[0].name === "分类乙", JSON.stringify(r.data));
 r = await call(flglRank.onRequestPost, { request: mockReq("http://x/flgl/api/rank", { mode: "easy", name: "刷子", score: 20, time: 3 }, { "X-Forwarded-For": "flgl-ip-1" }), env });
-check("flgl 用时<10s → 400 成绩无效", r.status === 400 && r.data.msg === "成绩无效:用时过短", JSON.stringify(r.data));
+check("flgl 用时<20s → 400 成绩无效", r.status === 400 && r.data.msg === "成绩无效:用时过短", JSON.stringify(r.data));
 r = await postFlgl({ mode: "easy", name: "超分", score: 99, time: 30 }, { "X-Forwarded-For": "flgl-ip-2" });
 check("flgl score 超 20 → clamp 为 20", r.status === 200 && r.data.rank[0].score === 20, JSON.stringify(r.data.rank?.[0]));
 r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=flgl&mode=easy"));
@@ -523,11 +523,11 @@ r = await call(plgpRank.onRequestGet, { request: mockReq("http://x/plgp/api/rank
 check("plgp GET 排序 score↓→time↑→tools↑", r.status === 200 && r.data.rank.length === 3
       && r.data.rank.map((e) => e.name).join(",") === "配平乙,配平丙,配平甲", JSON.stringify(r.data));
 r = await call(plgpRank.onRequestPost, { request: mockReq("http://x/plgp/api/rank", { mode: "easy", name: "刷子", score: 8, time: 5 }, { "X-Forwarded-For": "plgp-ip-1" }), env });
-check("plgp 用时<10s → 400 成绩无效", r.status === 400 && r.data.msg === "成绩无效:用时过短", JSON.stringify(r.data));
+check("plgp 用时<20s → 400 成绩无效", r.status === 400 && r.data.msg === "成绩无效:用时过短", JSON.stringify(r.data));
 r = await postPlgp({ mode: "easy", name: "超分", score: 99, time: 30 }, { "X-Forwarded-For": "plgp-ip-2" });
 check("plgp score 超 8 → clamp 为 8", r.status === 200 && r.data.rank[0].score === 8, JSON.stringify(r.data.rank?.[0]));
 r = await postPlgp({ mode: "easy", name: "超提示", score: 8, time: 60, tools: 99 }, { "X-Forwarded-For": "plgp-ip-3" });
-check("plgp tools 超 16 → clamp 为 16", r.status === 200 && r.data.rank.find((e) => e.name === "超提示")?.tools === 16, JSON.stringify(r.data.rank?.map((e) => [e.name, e.tools])));
+check("plgp tools 超 2 → clamp 为 2(每局提示 2 次)", r.status === 200 && r.data.rank.find((e) => e.name === "超提示")?.tools === 2, JSON.stringify(r.data.rank?.map((e) => [e.name, e.tools])));
 r = await call(adminRank.onRequestGet, adminReq3g("/admin/api/rank?game=plgp&mode=easy"));
 check("管理端 plgp 榜单独立可见", r.status === 200 && r.data.rank.length === 5, JSON.stringify(r.data));
 r = await call(adminRank.onRequestDelete, adminReq3g("/admin/api/rank?game=plgp&mode=easy&key=3", "DELETE"));
@@ -706,4 +706,4 @@ console.log("========== API 契约自测结果 ==========");
 results.forEach((x) => console.log((x.pass ? "✓ " : "✗ ") + x.name + (x.pass ? "" : "  ← " + x.detail)));
 const failed = results.filter((x) => !x.pass);
 if (failed.length) { console.error(`\n共 ${failed.length} 项失败, 需修复!`); process.exit(1); }
-console.log(`\n全部 ${results.length} 项通过 ✓ 与 Flask 契约一致(v2.1.0 管理端 + 加固)`);
+console.log(`\n全部 ${results.length} 项通过 ✓ 当前接口契约自测通过`);

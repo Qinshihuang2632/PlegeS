@@ -8,7 +8,7 @@
  * 防刷与校验规则与 /hlgx/api/rank 一致(60s/IP、昵称清洗、违禁词、≥10s、同名放开)。
  */
 import { fmtDate, clampInt, json } from "../../_lib/ranklib.js";
-import { countIncr, clientIp } from "../../_lib/ratelimit.js";
+import { windowRate, clientIp } from "../../_lib/ratelimit.js";
 import { hasBadWord } from "../../_lib/badwords.js";
 import { peekGameSession, burnGameSession } from "../../_lib/gamesess.js";
 
@@ -79,7 +79,7 @@ export async function onRequestPost({ request, env }) {
 
     const platform = resolvePlatform(body, request);
     const ip = clientIp(request);
-    const n = await countIncr(env, `clgz:rl:${ip}`, SUBMIT_TTL, 1);
+    const n = await windowRate(env, `clgz:rl:${ip}`, SUBMIT_TTL, 1);   // v2.9.18: countIncr 的 KV TTL 下限 60s 会让 3s 窗口直接 500, 统一改用 windowRate
     if (n > 1) return json({ ok: false, msg: "提交过于频繁,请稍后再试" }, 429);
 
     let name = String(body.name ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "");

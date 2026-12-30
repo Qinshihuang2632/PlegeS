@@ -12,6 +12,8 @@ import { CLGZ_VERSION } from "@/games/clgz/version";
 import { MLGX_VERSION } from "@/games/mlgx/version";
 import { FLGL_VERSION } from "@/games/flgl/version";
 import { LLGS_VERSION } from "@/games/llgs/version";
+import { YLGY_VERSION } from "@/games/ylgy/version";
+import { PLGP_VERSION } from "@/games/plgp/version";
 import { APP_VERSION, PLATFORM_VERSION } from "@/version";
 import { getSeenUpdate, setSeenUpdate, loadProfile } from "@/shared/playerProfile";
 
@@ -39,7 +41,9 @@ function hashId(str: string): string {
 const CURRENT_VERSION: Record<string, string> = {
     "平台": PLATFORM_VERSION,
     "化了个学": APP_VERSION,
+    "英了个语": YLGY_VERSION,
     "错了个字": CLGZ_VERSION,
+    "配了个平": PLGP_VERSION,
     "默了个写": MLGX_VERSION,
     "分了个类": FLGL_VERSION,
     "历了个史": LLGS_VERSION,
