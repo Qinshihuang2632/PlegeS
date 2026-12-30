@@ -1,0 +1,289 @@
+{
+ "v": 1,
+ "updated": "2026-12-31",
+ "source": "docs/ccz_bank_review.docx 用户批注",
+ "wrongCards": [
+  {
+   "id": 149,
+   "word": "competition",
+   "zh": "比赛",
+   "wrong": "competision",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 158,
+   "word": "expectation",
+   "zh": "期待",
+   "wrong": "expectasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 160,
+   "word": "operation",
+   "zh": "手术；操作",
+   "wrong": "operasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 161,
+   "word": "attention",
+   "zh": "注意",
+   "wrong": "attension",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 165,
+   "word": "suggestion",
+   "zh": "建议",
+   "wrong": "suggesion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 166,
+   "word": "pollution",
+   "zh": "污染",
+   "wrong": "pollusion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 168,
+   "word": "conversation",
+   "zh": "对话",
+   "wrong": "conversasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 173,
+   "word": "transportation",
+   "zh": "交通",
+   "wrong": "transportasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 174,
+   "word": "decision",
+   "zh": "决定",
+   "wrong": "decition",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 175,
+   "word": "discussion",
+   "zh": "讨论",
+   "wrong": "discustion",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 176,
+   "word": "conclusion",
+   "zh": "结论",
+   "wrong": "conclution",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 177,
+   "word": "permission",
+   "zh": "许可",
+   "wrong": "permition",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 180,
+   "word": "explosion",
+   "zh": "爆炸",
+   "wrong": "explotion",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 181,
+   "word": "extension",
+   "zh": "延伸",
+   "wrong": "extention",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 182,
+   "word": "confusion",
+   "zh": "混乱",
+   "wrong": "confution",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 183,
+   "word": "persuasion",
+   "zh": "说服",
+   "wrong": "persuation",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 184,
+   "word": "collision",
+   "zh": "碰撞",
+   "wrong": "collition",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 185,
+   "word": "revision",
+   "zh": "复习",
+   "wrong": "revition",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 186,
+   "word": "admission",
+   "zh": "承认；录取",
+   "wrong": "admition",
+   "group": "2.2 -sion → -tion",
+   "type": "suffix"
+  },
+  {
+   "id": 198,
+   "word": "computer",
+   "zh": "电脑",
+   "wrong": "computor",
+   "group": "2.3 -er → -or",
+   "type": "suffix"
+  },
+  {
+   "id": 202,
+   "word": "actor",
+   "zh": "演员",
+   "wrong": "acter",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 204,
+   "word": "visitor",
+   "zh": "访客",
+   "wrong": "visiter",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 205,
+   "word": "editor",
+   "zh": "编辑",
+   "wrong": "editer",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 206,
+   "word": "director",
+   "zh": "导演；主任",
+   "wrong": "directer",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 207,
+   "word": "professor",
+   "zh": "教授",
+   "wrong": "professer",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 208,
+   "word": "translator",
+   "zh": "翻译家",
+   "wrong": "translater",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 209,
+   "word": "inventor",
+   "zh": "发明家",
+   "wrong": "inventer",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 210,
+   "word": "competitor",
+   "zh": "竞争者",
+   "wrong": "competiter",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 211,
+   "word": "conductor",
+   "zh": "售票员；导体",
+   "wrong": "conducter",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 212,
+   "word": "educator",
+   "zh": "教育家",
+   "wrong": "educater",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 214,
+   "word": "governor",
+   "zh": "统治者；州长",
+   "wrong": "governer",
+   "group": "2.4 -or → -er",
+   "type": "suffix"
+  },
+  {
+   "id": 215,
+   "word": "grammar",
+   "zh": "语法",
+   "wrong": "grammer",
+   "group": "2.5 -ar → -er（是 ar 不是 er）",
+   "type": "suffix"
+  },
+  {
+   "id": 216,
+   "word": "vinegar",
+   "zh": "醋",
+   "wrong": "vineger",
+   "group": "2.5 -ar → -er（是 ar 不是 er）",
+   "type": "suffix"
+  },
+  {
+   "id": 220,
+   "word": "beggar",
+   "zh": "乞丐",
+   "wrong": "begger",
+   "group": "2.5 -ar → -er（是 ar 不是 er）",
+   "type": "suffix"
+  },
+  {
+   "id": 221,
+   "word": "sugar",
+   "zh": "糖",
+   "wrong": "suger",
+   "group": "2.5 -ar → -er（是 ar 不是 er）",
+   "type": "suffix"
+  }
+ ],
+ "correctWords": [],
+ "confusables": []
+}

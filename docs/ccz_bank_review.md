@@ -1,6 +1,8 @@
 # 错词斩 · 词库重做批注稿（2026-12-31）
 
 > 重做目标：**面向高中生**的拼写辨析题库 —— 错拼以「词缀混淆」为主（-tion/-sion、-er/-or、-ance/-ence、-ant/-ent、-able/-ible、-ful/-full），加上公开资料整理的高频拼写错与形近词。
+
+> **2026-12-31 更新**：你已批注的 62 条（35 条 OK 已纳入正式题库 `data/ccz_bank.json`；27 条「删」已丢弃）已从本稿移除；以下为**待批注**部分。编号沿用原稿。
 > 依据：高中英语课标 3500 词高频子集 + 公开易错词总结（词缀、易混词表）；**全部条目【需教师复核】**。
 > 词表底料来自公开 3500 词高频列表整理，**未逐条对照最新课标词表原文** ——【需补充：按最新版 3500 词表逐词核对】。
 
@@ -190,14 +192,13 @@
 
 每条：左边是正确拼写，右边是**炸弹卡**（不可切）。
 
-### 2.1 -tion → -sion（28 条）
+### 2.1 -tion → -sion（15 条）
 
 | # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
 |---|---|---|---|---|---|
 | 146 | education | 教育 | educasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 147 | organization | 组织 | organisasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 148 | communication | 交流 | communicasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 149 | competition | 比赛 | competision | 像真错→【OK】；不像→【改】/【删】 |  |
 | 150 | invitation | 邀请 | invitasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 151 | application | 申请 | applicasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 152 | celebration | 庆祝 | celebrasion | 像真错→【OK】；不像→【改】/【删】 |  |
@@ -206,91 +207,10 @@
 | 155 | imagination | 想象 | imaginasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 156 | determination | 决心 | determinasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 157 | consideration | 考虑 | considerasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 158 | expectation | 期待 | expectasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 159 | recommendation | 推荐 | recommendasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 160 | operation | 手术；操作 | operasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 161 | attention | 注意 | attension | 像真错→【OK】；不像→【改】/【删】 |  |
 | 162 | invention | 发明 | invension | 像真错→【OK】；不像→【改】/【删】 |  |
-| 163 | description | 描述 | descripsion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 164 | solution | 解决办法 | solusion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 165 | suggestion | 建议 | suggesion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 166 | pollution | 污染 | pollusion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 167 | information | 信息 | informasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 168 | conversation | 对话 | conversasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 169 | population | 人口 | populasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 170 | preparation | 准备 | preparasion | 像真错→【OK】；不像→【改】/【删】 |  |
 | 171 | situation | 情况 | situasion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 172 | tradition | 传统 | tradision | 像真错→【OK】；不像→【改】/【删】 |  |
-| 173 | transportation | 交通 | transportasion | 像真错→【OK】；不像→【改】/【删】 |  |
-
-### 2.2 -sion → -tion（13 条）
-
-| # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
-|---|---|---|---|---|---|
-| 174 | decision | 决定 | decition | 像真错→【OK】；不像→【改】/【删】 |  |
-| 175 | discussion | 讨论 | discustion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 176 | conclusion | 结论 | conclution | 像真错→【OK】；不像→【改】/【删】 |  |
-| 177 | permission | 许可 | permition | 像真错→【OK】；不像→【改】/【删】 |  |
-| 178 | television | 电视 | televition | 像真错→【OK】；不像→【改】/【删】 |  |
-| 179 | occasion | 场合 | occation | 像真错→【OK】；不像→【改】/【删】 |  |
-| 180 | explosion | 爆炸 | explotion | 像真错→【OK】；不像→【改】/【删】 |  |
-| 181 | extension | 延伸 | extention | 像真错→【OK】；不像→【改】/【删】 |  |
-| 182 | confusion | 混乱 | confution | 像真错→【OK】；不像→【改】/【删】 |  |
-| 183 | persuasion | 说服 | persuation | 像真错→【OK】；不像→【改】/【删】 |  |
-| 184 | collision | 碰撞 | collition | 像真错→【OK】；不像→【改】/【删】 |  |
-| 185 | revision | 复习 | revition | 像真错→【OK】；不像→【改】/【删】 |  |
-| 186 | admission | 承认；录取 | admition | 像真错→【OK】；不像→【改】/【删】 |  |
-
-### 2.3 -er → -or（15 条）
-
-| # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
-|---|---|---|---|---|---|
-| 187 | teacher | 老师 | teachor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 188 | worker | 工人 | workor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 189 | writer | 作家 | writor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 190 | driver | 司机 | drivor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 191 | singer | 歌手 | singor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 192 | farmer | 农民 | farmor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 193 | cleaner | 清洁工 | cleanor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 194 | dancer | 舞者 | dancor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 195 | runner | 跑步者 | runnor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 196 | reader | 读者 | reador | 像真错→【OK】；不像→【改】/【删】 |  |
-| 197 | leader | 领导 | leador | 像真错→【OK】；不像→【改】/【删】 |  |
-| 198 | computer | 电脑 | computor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 199 | manager | 经理 | managor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 200 | player | 运动员；播放器 | playor | 像真错→【OK】；不像→【改】/【删】 |  |
-| 201 | learner | 学习者 | learnor | 像真错→【OK】；不像→【改】/【删】 |  |
-
-### 2.4 -or → -er（13 条）
-
-| # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
-|---|---|---|---|---|---|
-| 202 | actor | 演员 | acter | 像真错→【OK】；不像→【改】/【删】 |  |
-| 203 | doctor | 医生 | docter | 像真错→【OK】；不像→【改】/【删】 |  |
-| 204 | visitor | 访客 | visiter | 像真错→【OK】；不像→【改】/【删】 |  |
-| 205 | editor | 编辑 | editer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 206 | director | 导演；主任 | directer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 207 | professor | 教授 | professer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 208 | translator | 翻译家 | translater | 像真错→【OK】；不像→【改】/【删】 |  |
-| 209 | inventor | 发明家 | inventer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 210 | competitor | 竞争者 | competiter | 像真错→【OK】；不像→【改】/【删】 |  |
-| 211 | conductor | 售票员；导体 | conducter | 像真错→【OK】；不像→【改】/【删】 |  |
-| 212 | educator | 教育家 | educater | 像真错→【OK】；不像→【改】/【删】 |  |
-| 213 | author | 作者 | auther | 像真错→【OK】；不像→【改】/【删】 |  |
-| 214 | governor | 统治者；州长 | governer | 像真错→【OK】；不像→【改】/【删】 |  |
-
-### 2.5 -ar → -er（是 ar 不是 er）（8 条）
-
-| # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
-|---|---|---|---|---|---|
-| 215 | grammar | 语法 | grammer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 216 | vinegar | 醋 | vineger | 像真错→【OK】；不像→【改】/【删】 |  |
-| 217 | regular | 规则的 | reguler | 像真错→【OK】；不像→【改】/【删】 |  |
-| 218 | popular | 受欢迎的 | populer | 像真错→【OK】；不像→【改】/【删】 |  |
-| 219 | dollar | 美元 | doller | 像真错→【OK】；不像→【改】/【删】 |  |
-| 220 | beggar | 乞丐 | begger | 像真错→【OK】；不像→【改】/【删】 |  |
-| 221 | sugar | 糖 | suger | 像真错→【OK】；不像→【改】/【删】 |  |
-| 222 | particular | 特别的 | particuler | 像真错→【OK】；不像→【改】/【删】 |  |
 
 ### 2.6 -ance → -ence（8 条）
 
@@ -375,7 +295,7 @@
 | 274 | accessible | 可到达的 | accessable | 像真错→【OK】；不像→【改】/【删】 |  |
 | 275 | incredible | 难以置信的 | incredable | 像真错→【OK】；不像→【改】/【删】 |  |
 
-### 2.12 -ful → -full（多写一个 l）（10 条）
+### 2.12 -ful → -full（10 条）
 
 | # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
 |---|---|---|---|---|---|
@@ -404,7 +324,7 @@
 | 293 | immediately | 立即 | immediatly | 像真错→【OK】；不像→【改】/【删】 |  |
 | 294 | probably | 可能 | probaly | 像真错→【OK】；不像→【改】/【删】 |  |
 
-### 2.14 高频经典拼错（公开资料整理）（39 条）
+### 2.14 高频经典拼错（39 条）
 
 | # | 正确词 | 释义 | 错拼（炸弹） | 要你写 | 批注 |
 |---|---|---|---|---|---|
@@ -527,4 +447,6 @@
 - 公开的「高考常考后缀」整理：-er/-or、-tion/-sion、-able/-ible、-ful/-less、-ly/-ily 等
 
 > 注：以上为**分类经验借鉴**，具体词条与释义均需教研复核。
+
+
 
