@@ -6,6 +6,7 @@
  *         结算提交(超越数/失败重试)+查看排行榜; 三档难度独立榜单(与历了个史同构)。
  */
 import { useEffect, useRef, useState } from "react";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -344,6 +345,17 @@ export function MlgxPage() {
                     onStart={() => { restart(mode); setStarted(true); }}
                 />
             )}
+
+            <FirstTimeGuide
+                game="mlgx"
+                title="默了个写 · 新手引导"
+                rule="四类题型考古诗文默写, 全程点选不用打字。"
+                points={[
+                    "一局 8 题, 共 3 点血, 提示 2 次",
+                    "题型: 句对匹配 / 字池拼句 / 篇章复原 / 缺字飞花令",
+                    "结算会列出错题和正确答案, 方便复习",
+                ]}
+            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}

@@ -25,6 +25,7 @@ import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
 import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, fmtTimeFine, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
 import { LevelNav } from "@/game/LevelNav";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { shanghaiDate, dailyLlgsMode, dailyRng } from "@/game/daily";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(全平台共享)
@@ -239,6 +240,7 @@ export function LlgsPage() {
 
     if (phase === "ready") {
         return (
+            <>
             <ReadyScreen
                 daily={isDaily}
                 dailyDate={dailyDate}
@@ -255,6 +257,18 @@ export function LlgsPage() {
                 muted={muted}
                 setMuted={setMuted}
             />
+            <FirstTimeGuide
+                game="llgs"
+                title="历了个史 · 新手引导"
+                rule="把打乱的历史事件卡按时间先后排好。"
+                points={[
+                    "先点一张卡, 再用方向键移动: 左右与邻卡交换, 上下移到相邻列顶/底部",
+                    "同一年的事件上下并列, 顺序不限",
+                    "点「提交判定」: 对的卡变绿锁定, 错的红一下继续调",
+                    "每局 5 张(困难 6 张), 提示 2 次",
+                ]}
+            />
+            </>
         );
     }
 

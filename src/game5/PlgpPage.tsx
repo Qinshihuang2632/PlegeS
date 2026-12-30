@@ -7,6 +7,7 @@
  * 榜单: 独立 API /plgp/api/rank, 排序 答对数↓ → 用时↑ → 提示使用↑。
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -553,6 +554,17 @@ export function PlgpPage() {
             </Dialog>
 
             {/* 改名二次确认 */}
+            <FirstTimeGuide
+                game="plgp"
+                title="配了个平 · 新手引导"
+                rule="给化学方程式配平系数。"
+                points={[
+                    "简单难度点选正确的系数组合; 标准/困难自己填写每个系数",
+                    "每局 8 道方程式, 配错会扣血",
+                    "卡住时可以用提示(计入排名)",
+                ]}
+            />
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={nameDraft}

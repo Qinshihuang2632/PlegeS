@@ -8,6 +8,7 @@
  * 排行榜移至主界面与「化了个学」共用(见 /hlgx/rank)。
  */
 import { useEffect, useRef, useState } from "react";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -773,6 +774,17 @@ export function YlgyPage() {
                     onStart={() => { newGame(curMode); setStarted(true); }}
                 />
             )}
+
+            <FirstTimeGuide
+                game="ylgy"
+                title="英了个语 · 新手引导"
+                rule="把网格里交叉的英文单词全部填出来。"
+                points={[
+                    "填对一个词就锁定, 交叉的字母会一起填上",
+                    "填满但和参考答案不同时: 是真实单词的只提示不扣血, 不是单词才扣 1 点血",
+                    "共 3 点血, 血空即失败; 提示道具会记入排名",
+                ]}
+            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}

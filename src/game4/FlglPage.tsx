@@ -8,6 +8,7 @@
  * 榜单: 独立 API /flgl/api/rank, 排序 正确数↓ → 用时↑。
  */
 import { useEffect, useRef, useState } from "react";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -545,6 +546,17 @@ export function FlglPage() {
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
+            <FirstTimeGuide
+                game="flgl"
+                title="分了个类 · 新手引导"
+                rule="传送带送来物质卡, 把它们拖进正确的类别。"
+                points={[
+                    "把卡拖到屏幕中间的类别按钮上, 拖对得分、拖错扣血",
+                    "类别按钮数量随难度变化: 简单 6 / 标准 8 / 困难 9",
+                    "共 3 点血, 血空即失败",
+                ]}
+            />
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={nameDraft}

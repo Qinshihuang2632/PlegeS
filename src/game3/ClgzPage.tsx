@@ -7,6 +7,7 @@
  * 榜单: 独立 API /clgz/api/rank, 排序 得分↓ → 用时↑ → 提交早者优先。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -606,6 +607,17 @@ export function ClgzPage() {
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
+            <FirstTimeGuide
+                game="clgz"
+                title="错了个字 · 新手引导"
+                rule="看题目在画框里手写要求的字, AI 识别判定。"
+                points={[
+                    "写对且能辨认就得分, 写错会告诉你 AI 认成了什么",
+                    "第一次写错会提示这个名称一共几个字; 写不出来可以点「跳过本题」",
+                    "一局 8 题, 用时越短排名越靠前",
+                ]}
+            />
+
             <NameConfirmDialog
                 open={nameConfirmOpen}
                 pending={nameDraft}
