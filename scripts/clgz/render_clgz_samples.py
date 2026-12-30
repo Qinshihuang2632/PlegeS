@@ -45,7 +45,7 @@ def render_sample(sample: dict, size: int) -> Image.Image:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="渲染错了个字笔迹样本 JSONL → PNG")
-    root = Path(__file__).resolve().parent.parent / "clgz-character-data"
+    root = Path(__file__).resolve().parent.parent.parent / "clgz-character-data"
     ap.add_argument("--src", type=Path, default=root / "samples", help="JSONL 目录")
     ap.add_argument("--out", type=Path, default=root / "images", help="PNG 输出目录")
     ap.add_argument("--size", type=int, default=280, help="输出边长(像素)")

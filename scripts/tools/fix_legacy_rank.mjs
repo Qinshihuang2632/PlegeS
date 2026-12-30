@@ -12,11 +12,11 @@
  *   4) 按新排序规则重排后输出 {mode}-fixed.json; --write 时由调用方 wrangler kv put 写回
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { sortRank } from "../functions/_lib/ranklib.js";
+import { sortRank } from "../../functions/_lib/ranklib.js";
 
 const CARDS = { easy: 55, normal: 140, challenge: 204 };   // 各难度卡牌总数
 const MODES = ["easy", "normal", "challenge"];
-const DIR = new URL("../.wrangler/kv-migrate/", import.meta.url);
+const DIR = new URL("../../.wrangler/kv-migrate/", import.meta.url);
 
 /* 按上榜日期推断通关版本(v2.2.1): 范围过大或无法判断时写「不超过 x.y.z」 */
 function inferVersion(date) {

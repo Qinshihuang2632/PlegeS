@@ -11,7 +11,7 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 /* v2.8.0: 仓库根目录按脚本位置推导(不再硬编码绝对路径, 换机器/换盘也能跑) */
-const BASE = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), "..") + "/").href;
+const BASE = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), "../..") + "/").href;
 const rankApi = await import(BASE + "functions/hlgx/api/rank.js");
 const hlgxSession = await import(BASE + "functions/hlgx/api/session.js");
 const gamesess = await import(BASE + "functions/_lib/gamesess.js");
