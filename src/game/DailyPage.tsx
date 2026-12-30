@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
 import { LevelNav } from "./LevelNav";
 import { loadProfile } from "./playerProfile";
-import { DAILY_MODE_LABEL, dailyGameFor, dailyLlgsMode, shanghaiDate } from "./daily";
+import { DAILY_MODE_LABEL, dailyGameFor, dailyModeFor, shanghaiDate } from "./daily";
 
 const GAME_NAME: Record<string, string> = { llgs: "历了个史", hlgx: "化了个学", ylgy: "英了个语", clgz: "错了个字", flgl: "分了个类", plgp: "配了个平", mlgx: "默了个写" };
-const GAME_TO: Record<string, string> = { llgs: "/llgs?daily=1" };
+const GAME_TO: Record<string, string> = { hlgx: "/hlgx/hua?daily=1", ylgy: "/ylgy?daily=1", clgz: "/clgz?daily=1", flgl: "/flgl?daily=1", plgp: "/plgp?daily=1", mlgx: "/mlgx?daily=1", llgs: "/llgs?daily=1" };
 
 interface DayEntry { rank: number; name: string; score: number; time: number; attempts: number }
 interface DayData { date: string; game: string; mode: string; entries: DayEntry[]; total: number; me: DayEntry | null; streak: number }
@@ -22,7 +22,7 @@ export function DailyPage() {
     const navigate = useNavigate();
     const today = shanghaiDate();
     const game = dailyGameFor(today);
-    const mode = dailyLlgsMode(today);
+    const mode = dailyModeFor(game, today);
     const prof = loadProfile();
 
     const [data, setData] = useState<DayData | null>(null);
@@ -83,11 +83,11 @@ export function DailyPage() {
                         ) : played ? (
                             <div className="rounded-xl bg-success/10 px-3 py-2.5 text-xs">
                                 <p className="font-semibold text-success">今日已打卡 ✓</p>
-                                <p className="mt-1 text-foreground/80">成绩 {data!.me!.score} / 6 张 · 用时 {data!.me!.time.toFixed(1)}s · 今日第 {data!.me!.rank} 名 / 共 {data!.total} 人 · 连续 {data!.streak} 天</p>
+                                <p className="mt-1 text-foreground/80">成绩 {data!.me!.score} · 用时 {data!.me!.time.toFixed(1)}s · 今日第 {data!.me!.rank} 名 / 共 {data!.total} 人 · 连续 {data!.streak} 天</p>
                             </div>
                         ) : (
                             <div className="flex flex-wrap items-center gap-2">
-                                <Button onClick={() => navigate(`${GAME_TO[game]}${GAME_TO[game].includes("?") ? "&" : "?"}daily=1`)}>开始今日挑战</Button>
+                                <Button onClick={() => navigate(GAME_TO[game] ?? "/")}>开始今日挑战</Button>
                                 <span className="text-xs text-muted-foreground">今日未打卡{data && data.streak > 0 ? ` · 当前连续 ${data.streak} 天` : ""}</span>
                             </div>
                         )}
@@ -107,7 +107,7 @@ export function DailyPage() {
                         {data.entries.map((e) => (
                             <li key={e.rank} className="flex items-center justify-between text-xs">
                                 <span className={e.name === prof.name ? "font-semibold text-primary" : ""}>{e.rank}. {e.name}</span>
-                                <span className="tabular-nums text-muted-foreground">{e.score} 张 · {e.time.toFixed(1)}s</span>
+                                <span className="tabular-nums text-muted-foreground">{e.score} · {e.time.toFixed(1)}s</span>
                             </li>
                         ))}
                     </ul>

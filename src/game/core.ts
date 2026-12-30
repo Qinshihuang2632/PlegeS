@@ -53,9 +53,9 @@ export type ClearResult = "cleared" | "wrongSet" | "noop";
 export type ToolResult = "done" | "limit" | "empty";
 
 /* ==================== 工具函数 ==================== */
-export function shuffleArr<T>(a: T[]): T[] {
+export function shuffleArr<T>(a: T[], rng: () => number = Math.random): T[] {
     for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
@@ -281,6 +281,7 @@ export class HuaGame {
 
     private tilesByLayer: Tile[][] = [];
     private listener: (() => void) | null = null;
+    private rng: () => number = Math.random;   // v2.10.0 种子化: 每局由 newGame 注入
 
     constructor(mode: Mode = "normal") {
         this.applyMode(mode);
@@ -314,7 +315,8 @@ export class HuaGame {
     }
 
     /* ---- 新开一局 ---- */
-    newGame() {
+    newGame(rng: () => number = Math.random) {
+        this.rng = rng;   // v2.10.0 种子化: 同一种子 → 同一局(牌序/洗牌/撤回落位都由它决定)
         this.tiles = []; this.tray = []; this.selected = [];
         this.gameOver = false; this.win = false;
         this.toolUsed = { undo: 0, out: 0, shuffle: 0 };
@@ -324,7 +326,7 @@ export class HuaGame {
         this.result = null;
 
         const slots = this.mode === "extreme" ? buildExtremeSlots() : buildSlots(this.layers);
-        const stack = buildStack(slots.length);
+        const stack = buildStack(slots.length, this.rng);
 
         this.tiles = slots.map((slot, i) => {
             const pos = slot.px ?? slotXY(slot, this.layers);
@@ -473,7 +475,7 @@ export class HuaGame {
                 this.emit();
                 return "done";
             }
-            const s = free[Math.floor(Math.random() * free.length)];
+            const s = free[Math.floor(this.rng() * free.length)];
             t.r = s.r; t.c = s.c; t.L = s.L;
             t.x = s.x; t.y = s.y;             // 同步缓存坐标
             t.color = slotColorIdx(s.r, s.c, s.L);
@@ -511,9 +513,9 @@ export class HuaGame {
         if (this.toolUsed.shuffle >= TOOL_LIMIT) return "limit";
         this.toolUsed.shuffle++;
         const alive = this.tiles.filter(t => !t.removed);
-        const subs = shuffleArr(alive.map(t => t.sub));
+        const subs = shuffleArr(alive.map(t => t.sub), this.rng);
         alive.forEach((t, i) => { t.sub = subs[i]; });
-        spreadSameSubstance(alive);      // v2.9.12: 洗牌后同样做同物质分散, 与开局一致
+        spreadSameSubstance(alive, this.rng);      // v2.9.12: 洗牌后同样做同物质分散, 与开局一致
         this.emit();
         return "done";
     }

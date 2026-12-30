@@ -30,9 +30,9 @@ export type YlgyMode = keyof typeof YLGY_DIFFICULTIES;
 export const HINT_LIMIT = 2;          // 填空提示每局次数
 export const MEANING_HINT_LIMIT = 1;  // 含义提示每局次数
 
-export function shuffleArr<T>(a: T[]): T[] {
+export function shuffleArr<T>(a: T[], rng: () => number = Math.random): T[] {
     for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
@@ -65,13 +65,14 @@ export function buildCross(
     count: number,
     dict: string[],
     maxDim = Infinity,
+    rng: () => number = Math.random,
 ): { words: PlacedWord[]; H: number; W: number; map: Map<string, string> } | null {
     const pool = [...new Set(dict)];
     for (let t = 0; t < 400; t++) {
         const used = new Set<string>();
         const words: PlacedWord[] = [];
         const map = new Map<string, string>();   // "r,c" → letter
-        const first = pool[Math.floor(Math.random() * pool.length)];
+        const first = pool[Math.floor(rng() * pool.length)];
         words.push({ word: first, r: 0, c: 0, dir: "h" });
         used.add(first);
         for (let k = 0; k < first.length; k++) map.set(`0,${k}`, first[k]);
@@ -81,16 +82,16 @@ export function buildCross(
         let ok = true;
         for (let i = 1; i < count; i++) {
             // 随机挑一个已放词, 随机挑一个字母位, 尝试垂直方向放新词
-            const placed = shuffleArr([...words]);
+            const placed = shuffleArr([...words], rng);
             let placedOk = false;
             for (const pw of placed) {
-                const idxs = shuffleArr(Array.from({ length: pw.word.length }, (_, i) => i));
+                const idxs = shuffleArr(Array.from({ length: pw.word.length }, (_, i) => i), rng);
                 for (const k of idxs) {
                     const anchor = pw.word[k];
-                    const cands = shuffleArr(pool.filter(w => !used.has(w) && w.includes(anchor) && w !== pw.word));
+                    const cands = shuffleArr(pool.filter(w => !used.has(w) && w.includes(anchor) && w !== pw.word), rng);
                     for (const w of cands) {
                         // 新词与 pw 垂直交叉: 新词的第 j 个字母 = anchor
-                        for (const j of shuffleArr(Array.from({ length: w.length }, (_, i) => i))) {
+                        for (const j of shuffleArr(Array.from({ length: w.length }, (_, i) => i), rng)) {
                             if (w[j] !== anchor) continue;
                             // 计算新词起点: pw 的第 k 格 (anchor) 与新词的第 j 格重合
                             const dir: "h" | "v" = pw.dir === "h" ? "v" : "h";
@@ -254,7 +255,10 @@ export class YlgyGame {
         return this.dictSet.has(word);
     }
 
-    constructor(mode: YlgyMode = "normal") {
+    private rng: () => number = Math.random;   // v2.10.0 种子化
+
+    constructor(mode: YlgyMode = "normal", rng: () => number = Math.random) {
+        this.rng = rng;
         this.applyMode(mode);
         this.newGame();
     }
@@ -264,7 +268,8 @@ export class YlgyGame {
         this.dictSet = new Set(dictFor(mode));
     }
 
-    newGame() {
+    newGame(rng: () => number = this.rng) {
+        this.rng = rng;   // v2.10.0 种子化: 同一种子 → 同一题(默认沿用构造时注入的 rng)
         const d = YLGY_DIFFICULTIES[this.mode];
         this.hp = 3;
         this.gameOver = false;
@@ -307,7 +312,7 @@ export class YlgyGame {
     private buildUniquePuzzle(d: typeof YLGY_DIFFICULTIES[YlgyMode], dict: string[]):
         { words: PlacedWord[]; H: number; W: number; occupied: boolean[][]; puzzle: (string | null)[][]; grid: (string | null)[][] } {
         for (let attempt = 0; attempt < 60; attempt++) {
-            const built = buildCross(d.words, dict, d.maxDim);
+            const built = buildCross(d.words, dict, d.maxDim, this.rng);
             if (!built) continue;
             const { words, H, W, map } = built;
             const occupied: boolean[][] = Array.from({ length: H }, () => Array(W).fill(false));
@@ -332,11 +337,11 @@ export class YlgyGame {
                 return owners;
             };
             // 挖空: 按词轮询, 每词尽量挖满配额(挖掉保持唯一解, 交叉格同时扣两词配额)
-            const order = shuffleArr(words.map((_, i) => i));
+            const order = shuffleArr(words.map((_, i) => i), this.rng);
             let dug = 0;
             for (const wi of order) {
                 const wCells = this.wordCellsOf(words[wi]);
-                shuffleArr(wCells);
+                shuffleArr(wCells, this.rng);
                 for (const [r, c] of wCells) {
                     if (dugPerWord[wi] >= maxDugPerWord[wi]) break;
                     if (grid[r][c] === null) continue;
@@ -386,7 +391,7 @@ export class YlgyGame {
             }
         }
         // 兜底(理论几乎不发生): 全部提示
-        const built = buildCross(d.words, dict, d.maxDim) ?? { words: [], H: 1, W: 1, map: new Map<string, string>() };
+        const built = buildCross(d.words, dict, d.maxDim, this.rng) ?? { words: [], H: 1, W: 1, map: new Map<string, string>() };
         const occupied: boolean[][] = Array.from({ length: built.H }, () => Array(built.W).fill(false));
         const grid: (string | null)[][] = Array.from({ length: built.H }, () => Array(built.W).fill(null));
         for (const [k, v] of built.map) {
@@ -423,7 +428,7 @@ export class YlgyGame {
             for (let c = 0; c < this.W; c++)
                 if (this.occupied[r][c] && this.grid[r][c] === null && !this.cellLocked(r, c)) blanks.push([r, c]);
         if (!blanks.length) return false;
-        const [r, c] = blanks[Math.floor(Math.random() * blanks.length)];
+        const [r, c] = blanks[Math.floor(this.rng() * blanks.length)];
         this.hints++;
         this.fill(r, c, this.cellAnswer(r, c));
         return true;
@@ -435,11 +440,11 @@ export class YlgyGame {
         if (this.gameOver || this.win || this.meaningHints >= MEANING_HINT_LIMIT) return null;
         const undone: number[] = this.words.map((_, i) => i).filter(i => !this.wordDone[i] && !this.wordBad[i]);
         if (!undone.length) return null;
-        const wi = undone[Math.floor(Math.random() * undone.length)];
+        const wi = undone[Math.floor(this.rng() * undone.length)];
         const ms = meaningOf(this.words[wi].word);
         if (!ms || !ms.length) return null;
         this.meaningHints++;
-        return { wi, meaning: ms[Math.floor(Math.random() * ms.length)] };
+        return { wi, meaning: ms[Math.floor(this.rng() * ms.length)] };
     }
 
     cellAnswer(r: number, c: number): string {

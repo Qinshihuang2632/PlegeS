@@ -4,7 +4,7 @@
  * 管理功能(清榜/删除)已全部移入 /admin, 本页不提供任何管理入口
  */
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useSearchParams , Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { LevelNav } from "./LevelNav";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -123,6 +123,7 @@ export function RankPage() {
             <header className="mb-3 flex items-center gap-2">
                 <Button asChild variant="ghost" size="sm" className="-ml-2">
                     <LevelNav />
+                <Link to="/daily" className="ml-auto whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">每日一关榜 →</Link>
                 </Button>
                 <h1 className="flex-1 text-center text-lg font-extrabold">排行榜</h1>
                 <div className="w-16" aria-hidden />

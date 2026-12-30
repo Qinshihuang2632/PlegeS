@@ -6,6 +6,8 @@
  *         结算提交(超越数/失败重试)+查看排行榜; 三档难度独立榜单(与历了个史同构)。
  */
 import { useEffect, useRef, useState } from "react";
+import { shanghaiDate, dailyModeFor, dailyRng } from "@/game/daily";
+import { makeSeedPicker, rngFromSeed } from "@/game/rng";
 import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
@@ -45,7 +47,11 @@ export function MlgxPage() {
     const gameRef = useRef<MlgxGame>(new MlgxGame("easy"));
     const [, setTick] = useState(0);
     const refresh = () => setTick((t) => t + 1);
-    const [mode, setMode] = useState<"easy" | "normal" | "hard">("easy");
+    /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定, 种子由日期决定) */
+    const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const isDaily = _q.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const [mode, setMode] = useState<"easy" | "normal" | "hard">(() => (isDaily ? (dailyModeFor("mlgx", dailyDate) as "easy" | "normal" | "hard") : "easy"));
     const [feedback, setFeedback] = useState<Feedback | null>(null);
     const lockedRef = useRef(false);          // 判定动画期间锁输入
     const [elapsed, setElapsed] = useState(0);
@@ -82,9 +88,10 @@ export function MlgxPage() {
         return () => clearInterval(t);
     }, [started]);
 
+    const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
     const restart = (m: "easy" | "normal" | "hard" = mode) => {
         setMode(m);
-        gameRef.current.newGame(m);
+        gameRef.current.newGame(m, isDaily ? dailyRng(dailyDate, "mlgx") : rngFromSeed("mlgx:" + seedPicker.next()));
         setFeedback(null);
         setElapsed(0);
         lockedRef.current = false;
@@ -232,7 +239,7 @@ export function MlgxPage() {
             {/* 难度切换 */}
             <div className="relative z-50 mb-2 flex gap-1 rounded-full bg-muted p-1">
                 {MLGX_MODES.map(({ mode: m, label }) => (
-                    <button key={m} onClick={() => restart(m)}
+                    <button key={m} onClick={() => { if (isDaily) return; restart(m); }}
                         className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
                             mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
                         {label}

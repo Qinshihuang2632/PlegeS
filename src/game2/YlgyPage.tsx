@@ -8,6 +8,8 @@
  * 排行榜移至主界面与「化了个学」共用(见 /hlgx/rank)。
  */
 import { useEffect, useRef, useState } from "react";
+import { shanghaiDate, dailyModeFor, dailyRng } from "@/game/daily";
+import { makeSeedPicker, rngFromSeed } from "@/game/rng";
 import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
@@ -56,8 +58,13 @@ const MODE_TABS: { mode: YlgyMode; label: string }[] = [
 const KB_ROWS = ["qwertyuiop".split(""), "asdfghjkl".split(""), "zxcvbnm".split("")];
 
 export function YlgyPage() {
-    const [game, setGame] = useState(() => new YlgyGame("easy"));
-    const [curMode, setCurMode] = useState<YlgyMode>("easy");
+    const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
+    const [game, setGame] = useState(() => new YlgyGame("easy", rngFromSeed("ylgy:" + seedPicker.next())));
+    /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定当日难度, 题目由日期种子决定) */
+    const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const isDaily = _q.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const [curMode, setCurMode] = useState<YlgyMode>(() => (isDaily ? (dailyModeFor("ylgy", dailyDate) as YlgyMode) : "easy"));
     const [started, setStarted] = useState(false);   // v1.6.4: 点开始后才生成题目并计时
     const [name, setName] = useState(readName());   // 当前生效昵称
     const [nameDraft, setNameDraft] = useState(readName());   // 输入框编辑值(未确认)
@@ -115,7 +122,7 @@ export function YlgyPage() {
     const newGame = (m: YlgyMode) => {
         setCurMode(m);
         setResult(null);
-        const g = new YlgyGame(m);
+        const g = new YlgyGame(m, isDaily ? dailyRng(dailyDate, "ylgy") : rngFromSeed("ylgy:" + seedPicker.next()));
         setGame(g);
         setElapsed(0);
         startTimer();
@@ -494,7 +501,7 @@ export function YlgyPage() {
             <div className="relative z-50 mb-2 flex items-center gap-2">
                 <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
                     {MODE_TABS.map(({ mode, label }) => (
-                        <button key={mode} onClick={() => (started ? newGame(mode) : setCurMode(mode))}
+                        <button key={mode} onClick={() => { if (isDaily) return; started ? newGame(mode) : setCurMode(mode); }}
                             className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
                                 curMode === mode ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
                             {label}

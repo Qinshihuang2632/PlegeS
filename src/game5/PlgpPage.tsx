@@ -7,6 +7,8 @@
  * 榜单: 独立 API /plgp/api/rank, 排序 答对数↓ → 用时↑ → 提示使用↑。
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { shanghaiDate, dailyModeFor, dailyRng } from "@/game/daily";
+import { makeSeedPicker, rngFromSeed } from "@/game/rng";
 import { FirstTimeGuide } from "@/game/FirstTimeGuide";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate } from "react-router";
@@ -74,7 +76,11 @@ function Arrow({ condition, reversible }: { condition: string; reversible?: bool
 
 export function PlgpPage() {
     const [phase, setPhase] = useState<"ready" | "playing" | "result">("ready");
-    const [mode, setMode] = useState<PlgpMode>("easy");
+    /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定, 种子由日期决定) */
+    const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const isDaily = _q.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const [mode, setMode] = useState<PlgpMode>(() => (isDaily ? (dailyModeFor("plgp", dailyDate) as PlgpMode) : "easy"));
     const [st, setSt] = useState<PlgpState | null>(null);
     const [selIdx, setSelIdx] = useState(0);
     const [mcOpts, setMcOpts] = useState<number[][]>([]);
@@ -102,9 +108,10 @@ export function PlgpPage() {
     const submittedRef = useRef(false);
     const rankTokenRef = useRef("");   // v2.8.0: 一次性成绩提交凭证(开局申领, 提交时携带)
 
+    const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
     const start = (m: PlgpMode) => {
         setMode(m);
-        setSt(newGame(m));
+        setSt(newGame(m, isDaily ? dailyRng(dailyDate, "plgp") : rngFromSeed("plgp:" + seedPicker.next())));
         setSelIdx(0);
         setPhase("playing");
         submittedRef.current = false;
@@ -335,7 +342,7 @@ export function PlgpPage() {
                     {PLGP_MODES.map(({ mode: m, label }) => (
                         <button
                             key={m}
-                            onClick={() => { if (phase === "playing") start(m); else { setMode(m); setPhase("ready"); } }}
+                            onClick={() => { if (isDaily) return; if (phase === "playing") start(m); else { setMode(m); setPhase("ready"); } }}
                             className={cn(
                                 "flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
                                 mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",

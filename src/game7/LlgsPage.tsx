@@ -7,7 +7,8 @@
  * 榜单: 独立 API /llgs/api/rank, 排序 归位对数↓ → 用时↑ → 失误↑ → 提示↑。
  */
 import { useEffect, useRef, useState } from "react";
-import { recordPlay, boundName, loadProfile } from "@/game/playerProfile";
+import { makeSeedPicker, rngFromSeed } from "@/game/rng";
+import { recordPlay, boundName, loadProfile, setDailyLocal } from "@/game/playerProfile";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -104,12 +105,13 @@ export function LlgsPage() {
         setEntryOpen(false);
     };
 
+    const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化(普通模式)
     /* 开局 */
     const start = (m: LlgsMode) => {
         setMode(m);
         setResult(null);
         submittedRef.current = false;
-        setSt(newGame(m, isDaily ? dailyRng(dailyDate) : Math.random));
+        setSt(newGame(m, isDaily ? dailyRng(dailyDate) : rngFromSeed("llgs:" + seedPicker.next())));
         setPhase("playing");
         rankTokenRef.current = "";
         void fetchRankToken("llgs", m).then((t) => { if (t) rankTokenRef.current = t; });
@@ -148,8 +150,10 @@ export function LlgsPage() {
                     });
                     const d = await res.json().catch(() => null);
                     if (d?.ok) {
+                        setDailyLocal(dailyDate, Number(d.streak) || 0);
                         setResult({ ...info, daily: { rank: d.rank, total: d.total, streak: d.streak } });
                     } else if (d?.already) {
+                        setDailyLocal(dailyDate, Number(d.streak) || 0);
                         setResult({ ...info, daily: { rank: d.rank, total: d.total, streak: d.streak, already: true } });
                     } else {
                         setResult({ ...info, failed: true, failMsg: d?.msg ?? `提交失败(HTTP ${res.status})` });

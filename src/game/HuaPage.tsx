@@ -7,6 +7,8 @@
  *   - 全部弹窗带「✕」关闭; 非首页带「返回大厅」
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { shanghaiDate, dailyModeFor, dailyRng } from "@/game/daily";
+import { makeSeedPicker, rngFromSeed } from "@/game/rng";
 import { recordPlay, markTutorial, boundName } from "@/game/playerProfile";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -99,7 +101,11 @@ export function HuaPage() {
     /* ---- 昵称/开局 ---- */
     const [nameOpen, setNameOpen] = useState(false);
     const [started, setStarted] = useState(false);   // v2.3.17: 点开始后才开局计时
-    const [readyMode, setReadyMode] = useState<Mode>("normal");   // 开局屏里选的难度
+    /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定, 种子由日期决定) */
+    const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const isDaily = _q.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const [readyMode, setReadyMode] = useState<Mode>(() => (isDaily ? (dailyModeFor("hlgx", dailyDate) as Mode) : "normal"));   // 开局屏里选的难度
     const [nameDialogMode, setNameDialogMode] = useState<"first" | "change">("first");   // v2.2.7: 首次输入/更换昵称
     const [name, setName] = useState<string>(() => readStoredName());   // 预填上次输入
     const [headerName, setHeaderName] = useState<string>(() => readStoredName());   // 局内昵称输入框(编辑值)
@@ -213,11 +219,12 @@ export function HuaPage() {
     }, [game.trayMax]);
 
     /* ---- 开局流程(昵称校验, 与旧版契约一致) ---- */
+    const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
     const beginPlay = () => {
         setNameOpen(false);
         setNameTip("");
         setStarted(true);
-        game.newGame();
+        game.newGame(isDaily ? dailyRng(dailyDate, "hlgx") : rngFromSeed("hlgx:" + seedPicker.next()));
         startTimer();
         refreshRankToken(game.mode);   // v2.8.0: 申领本局成绩提交凭证
     };
@@ -410,7 +417,7 @@ export function HuaPage() {
     /* ---- 再来一局 / 换难度(v2.2.7: 不再弹昵称窗, 沿用已记住昵称) ---- */
     const restart = (m?: Mode) => {
         if (m) game.applyMode(m);
-        game.newGame();
+        game.newGame(isDaily ? dailyRng(dailyDate, "hlgx") : rngFromSeed("hlgx:" + seedPicker.next()));
         startTimer();
         refreshRankToken(game.mode);   // v2.8.0: 换局重新申领成绩提交凭证
         setResultInfo(null);
@@ -485,7 +492,7 @@ export function HuaPage() {
                     {MODE_TABS.map(({ mode, label }) => (
                         <button
                             key={mode}
-                            onClick={() => (started ? restart(mode) : setReadyMode(mode))}
+                            onClick={() => { if (isDaily) return; started ? restart(mode) : setReadyMode(mode); }}
                             className={cn(
                                 "flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
                                 (started ? game.mode : readyMode) === mode

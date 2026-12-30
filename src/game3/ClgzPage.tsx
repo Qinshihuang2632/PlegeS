@@ -8,6 +8,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FirstTimeGuide } from "@/game/FirstTimeGuide";
+import { randomSeed, rngFromSeed, seedFromUrl } from "@/game/rng";
+import { shanghaiDate, dailyRng } from "@/game/daily";
 import { recordPlay, boundName } from "@/game/playerProfile";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -82,6 +84,12 @@ export function ClgzPage() {
         setEntryOpen(false);
     };
     const [queue, setQueue] = useState<ClgzChar[]>([]);
+    /* v2.10.0: 每日一关 ?daily=1 用日期种子; 普通模式 ?seed= 复现(只用于本页第一局) */
+    const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const isDaily = _q.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const urlSeedRef = useRef(seedFromUrl(window.location.search));
+    const seedRef = useRef("");
     const [idx, setIdx] = useState(0);
     const [score, setScore] = useState(0);
     const [wrong, setWrong] = useState<string[]>([]);
@@ -159,11 +167,19 @@ export function ClgzPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [phase, contribPref]);
 
-    // 随机抽取 ROUNDS 个字(打乱顺序)
+    // 抽取 ROUNDS 个字(打乱顺序) —— v2.10.0 种子化: 每日一关用日期种子, 普通模式用 ?seed= 或随机种子
     const startGame = () => {
         const pool = charsOfSubjects(subjects);
         if (pool.length === 0) return;
-        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        const s = urlSeedRef.current || randomSeed();
+        urlSeedRef.current = "";
+        seedRef.current = s;
+        const rng = isDaily ? dailyRng(dailyDate, "clgz") : rngFromSeed("clgz:" + s);
+        const shuffled = [...pool];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
         setQueue(shuffled.slice(0, Math.min(ROUNDS, shuffled.length)));
         setIdx(0);
         setScore(0);

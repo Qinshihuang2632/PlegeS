@@ -24,12 +24,10 @@ export interface UpdateItem {
 export const UPDATE_SEEN_KEY = "hlgx_update_seen";
 
 export const UPDATE_ITEMS: UpdateItem[] = [
-    // 维护约定: 只列「本批」改动。v2.9.14 起另加一道保险 —— 版本对不上的条目会被过滤(见 LATEST_UPDATES),
-    // 因为此前几轮都是往数组尾部追加、忘了清旧条目, 导致弹窗里混着老更新内容。
-    { tag: "平台", version: PLATFORM_VERSION, text: "所有游戏统一成「先选难度、确认昵称和要不要上榜,再点开始」——点开卡片不再直接开局,开打前也看不到题目,但能看到这局几道题、考什么。开局屏上那个单字大字(「平」「类」)去掉了。" },
-    { tag: "平台", version: PLATFORM_VERSION, text: "大厅页脚新增「更新日志」,随时能回看每个游戏和平台最近一次更新改了什么,不用再靠记性。" },
-    { tag: "默了个写", version: MLGX_VERSION, text: "加了开局屏:先选难度、确认昵称和要不要上榜,点「开始默写」才生成题目并计时(以前打开页面就开始跑,还没选难度)。顺便修了「第一局打完必定提示成绩提交失败」的问题。" },
-    { tag: "历了个史", version: LLGS_VERSION, text: "计时精确到 0.1 秒(以前整数秒,5.1 秒和 5.9 秒会并列);「用时过短」的门槛也按真实水平重新定了。" },
+    // v2.10.0 批次: 每日一关 + 新手引导 + 种子化
+    { tag: "平台", version: PLATFORM_VERSION, text: "新增「每日一关」:每天一关,全站同一套题(由日期决定),每天只记一次成绩,连续打卡天数会累计。入口在大厅顶部。打卡需要绑定个人 ID 与昵称。" },
+    { tag: "平台", version: PLATFORM_VERSION, text: "每个游戏第一次进入时会有一次新手引导(玩法一句话 + 要点),看过或关掉之后不再弹。" },
+    { tag: "平台", version: PLATFORM_VERSION, text: "七个游戏的题目生成都做了「种子化」:同一局可以复现,也可以把地址里的 seed 发给朋友玩同一套题。" },
 ];
 function hashId(str: string): string {
     let h = 5381;

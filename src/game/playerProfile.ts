@@ -13,6 +13,8 @@
  *   - 所有读写都 try/catch(隐私模式下 localStorage 会抛异常), 读失败按「新玩家」处理, 不崩
  *   - 这是「唯一的档案入口」: 各游戏不要再自己写 localStorage(旧的 hlgx_* 键只在迁移时读一次)
  */
+import { shanghaiDate, dailyGameFor, dailyModeFor } from "./daily";
+
 export interface PlayRecord {
     g: string;      // 游戏: hlgx / ylgy / clgz / flgl / plgp / mlgx / llgs
     m: string;      // 难度或模式
@@ -45,6 +47,13 @@ const LEGACY_TUTORIAL_KEY = "hlgx_tutorial_done_v1";   // 化了个学旧的新�
 
 function emptyProfile(): PlayerProfile {
     return { v: 1, createdAt: Date.now(), updatedAt: Date.now(), games: {}, seenUpdates: {}, recent: [] };
+}
+
+/** 本地记一下每日一关打卡状态(与服务器一致: {last: 日期, streak}) */
+export function setDailyLocal(date: string, streak: number): void {
+    const p = loadProfile();
+    p.daily = { last: date, streak };
+    saveProfile(p);
 }
 
 export function loadProfile(): PlayerProfile {
@@ -81,6 +90,21 @@ export function recordPlay(game: string, mode: string, score: number, time: numb
     p.recent.unshift({ g: game, m: mode, s: score, t: time, at: Date.now() });
     if (p.recent.length > MAX_RECENT) p.recent.length = MAX_RECENT;
     saveProfile(p);
+    /* v2.10.0 D3: 每日一关 —— 页面带 ?daily=1 且今日轮到该游戏时, 结算顺带提交到每日榜
+       (历了个史另有带令牌的专属提交流程, 此处跳过避免重复提交) */
+    try {
+        if (game !== "llgs" && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("daily") === "1") {
+            const date = shanghaiDate();
+            if (dailyGameFor(date) === game && mode === dailyModeFor(game as never, date) && p.code && p.name) {
+                void fetch("/api/daily", {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "submit", date, game, mode, code: p.code, score, time }),
+                }).then((r) => r.json()).then((d) => {
+                    if (d && (d.ok || d.already)) setDailyLocal(date, Number(d.streak) || 0);
+                }).catch(() => { /* 每日榜上报失败不影响本地记录 */ });
+            }
+        }
+    } catch { /* ignore */ }
 }
 
 /** 该游戏的新手引导是否已看过(看或跳过都算) */

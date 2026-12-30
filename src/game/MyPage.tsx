@@ -229,6 +229,12 @@ export function MyPage() {
                 )}
             </section>
 
+            {profile.daily && (
+                <p className="mt-4 text-center text-xs text-muted-foreground">
+                    每日一关: 最近打卡 {profile.daily.last} · 连续 {profile.daily.streak} 天 · <Link to="/daily" className="underline">去今日一关</Link>
+                </p>
+            )}
+
             <footer className="mt-6 text-center text-xs text-muted-foreground">
                 <Link to="/" className="hover:text-foreground">返回大厅</Link>
                 <span className="mx-2">·</span>

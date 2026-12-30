@@ -15,13 +15,14 @@ import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
 import { pendingUpdates, markAllUpdatesSeen, seedUpdatesForNewPlayer } from "@/game/updateNotice";
 import { SUBJECTS } from "./subjects";
-import { dailyGameFor, dailyLlgsMode, shanghaiDate, DAILY_MODE_LABEL } from "./daily";
+import { dailyGameFor, dailyModeFor, shanghaiDate, DAILY_MODE_LABEL } from "./daily";
 import { loadProfile } from "./playerProfile";
 
 export function HubPage() {
     const _today = shanghaiDate();
-    const dailyMode = dailyLlgsMode(_today);
-    const dailyGameName = dailyGameFor(_today) === "llgs" ? "历了个史" : dailyGameFor(_today);
+    const _dailyGame = dailyGameFor(_today);
+    const dailyMode = dailyModeFor(_dailyGame, _today);
+    const dailyGameName = ({ hlgx: "化了个学", ylgy: "英了个语", clgz: "错了个字", flgl: "分了个类", plgp: "配了个平", mlgx: "默了个写", llgs: "历了个史" } as Record<string, string>)[_dailyGame] ?? _dailyGame;
     const _p = loadProfile();
     const dailyDone = _p.daily?.last === _today;
     const dailyStreak = _p.daily?.streak ?? 0;
