@@ -208,3 +208,22 @@ npx wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main   # 
 | 2026-12-04 | 新增「§十 AI 助手开工清单」+ 补充工具链坑(§八 9~14) | 上下文压缩后遗忘环境细节会重复犯错;把 make_docx 虚拟环境、`--pool=forks`、wrangler 登录 state 冲突、Pages 直传、HTML 缓存等沉淀成固定清单,开工先读 |
 | 2026-12-04 | 玩家更新日志文案由助手直接写入,不再逐次请用户确认 | 用户明确要求(会定期翻看 `src/game/updateNotice.ts`) |
 | 2026-12-04 | `git push` 前必须先问用户代理是否已开,禁止直接尝试访问后反复重试 | 代理未开时会连不上,重试白烧 token |
+
+## 十二、种子化（可复现关卡）规范（2026-12-30 用户确立）
+
+> 用户原话：「要把关卡生成逻辑像我的世界那样种子化，这是我们规范游戏开发的必由之路」。
+> 目的：①每日一关「全站同一套题」；②以后可做 fixseed 复盘 / 分享种子 / 回放；③测试可复现。
+
+1. **统一 RNG 工具** `src/game/rng.ts`（`hashSeed` / `mulberry32` / `rngFromSeed`）；
+   `daily.ts` 里的重复实现迁过去，全平台只留这一份。
+2. **核心逻辑（`core.ts` 等）不得直接调用 `Math.random`**：
+   所有影响「题目内容 / 布局 / 顺序 / 答案」的随机，必须来自传入的 `rng: () => number = Math.random` 参数；
+   工具、提示等局内随机同样走该 rng（保证同种子 + 同操作 → 同结果）。
+   - 允许的例外：函数签名的默认值 `rng = Math.random`、纯表现层（动效抖动/延迟等，不影响状态）。
+   - 检查：`grep -n "Math.random" src/game*/core*.ts` 应只出现在默认参数行。
+3. **开局接口形态**：`newGame(mode, rng?)`；页面创建 rng：
+   - 每日一关：`rng = rngFromSeed("llgs-seed:" + YYYY-MM-DD)`（日期种子，全站同题）
+   - 普通模式：`crypto` 随机 seed（预留 URL `?seed=` 复现/分享）
+4. **验收测试**（每游戏必须有）：同 seed 调两次 `newGame` → 结果深度相等；不同 seed 不同；
+   固定 seed 模拟一局操作 → 结果确定。
+5. **新游戏开发强制项**：`core` 必须接受 rng 注入，否则不算完成开发（见「九、新增游戏标准模式」）。

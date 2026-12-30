@@ -97,6 +97,7 @@
 | 2 | **绑定引导**：结算页一次性提示 + 每日页未绑定引导 | 待做 | 无 | P0 |
 | 3 | **新手引导补齐**：其余 6 个游戏各加一次性的"一句规则 + 试玩一步"，并在 `ps_player.games[g].tutorial` 记已看 | 待做 | `boundName`/档案已就绪 | P1 |
 | 4 | **每日一关 D3**：其余游戏 seed 化接入 | 待做 | 各游戏 RNG 需可注入（英了个语最麻烦）| P1 |
+| 4b | **种子化改造（全游戏）**：S0 规范工具 → S1 四款验收 → S2 化了个学 → S3 英了个语 → S4 错了个字 | 待做 | 见 §6；每日一关 D3 的前置 | P1 |
 | 5 | **错词斩 `ccz`**：卡片抽检 → 抛射/切割引擎 → 玩法 → 榜单 → 上线 | 待用户抽检 `docs/ccz_review.md` | 贡献者：明天见 | P1 |
 | 6 | **默了个写题库批注落实**：用户在 `docs/mlgx_review_priority.md` 批注 → 我改 `bank.ts` | 等用户 | — | P1 |
 | 7 | **无限飞花令**（壹颗小玖菜构想）：飞花令去时限无限接龙 | 待排期 | 复用 mlgx 题库/判定 | P2 |
@@ -119,3 +120,50 @@
 - **不强制所有玩家绑 ID**（见 §2）
 - **不做邮箱/手机号注册**（个人信息合规 + 没人维护）
 - **每日一关首版不做"多关"和实时榜**（多人同屏/实时刷新留待以后）
+
+---
+
+## 6. 种子化（可复现关卡）—— 规范 + 改造方案
+
+> 用户 2026-12-30 确立：**「关卡生成逻辑要像我的世界那样种子化，这是规范游戏开发的必由之路」**。
+> 规范已写入 `docs/CONVENTIONS.md` §十二。
+
+### 6.1 标准（四句话）
+
+1. **统一 RNG 工具**：`src/game/rng.ts`（`hashSeed` / `mulberry32` / `rngFromSeed`）；`daily.ts` 的重复实现迁入。
+2. **core 不直接调 `Math.random`**：会影响题面/布局/答案/局内结果的随机，必须来自入参 `rng`（默认值仍可是 `Math.random`）；仅纯表现层（动效抖动）可例外。
+3. **开局** `newGame(mode, rng?)`：每日一关用日期种子；普通模式用随机种子（预留 `?seed=` 可复现/分享）。
+4. **每个游戏必须有确定性测试**：同 seed 两次开局深度相等、不同 seed 不同、固定 seed 跑一局结果确定。
+
+### 6.2 现状审计（2026-12-30）
+
+| 游戏 | core 是否已有 rng 入参 | 内部残留 `Math.random` | 结论 / 工作量 |
+|---|---|---|---|
+| 历了个史 `llgs` | ✅ `newGame(mode,rng)`、`useHint(rng)` | 无 | **已种子化**（每日一关在用） |
+| 分了个类 `flgl` | ✅ `newGame(mode,rng)`、`buildDeck(rng)` | 无（只余默认值） | 基本就绪，补确定性测试 + 页面传 rng |
+| 配了个平 `plgp` | ✅ `newGame/pickRound/useHint/mcOptions` 均有 rng | 无（只余默认值） | 基本就绪，补测试即可 |
+| 默了个写 `mlgx` | ✅ 构造函数接受 rng（私有 `this.rng`） | 无（只余默认值） | 基本就绪，需确认 `newGame(mode)` 全用 this.rng |
+| 化了个学 `hlgx` | ⚠️ `buildStack`/`spreadSameSubstance` 有 rng，但 **`shuffleArr()`（洗牌道具）与「回槽随机位」直接 `Math.random`**；`HuaGame.newGame()` 无 rng 入参 | 2 处 | **中**：`shuffleArr` 加 rng、`newGame(rng)` 透传全链路 |
+| 英了个语 `ylgy` | ❌ `core.ts` 无 rng 入参 | **5 处**（洗牌、首词抽取、提示挖空等） | **中**：全部改注入 rng |
+| 错了个字 `clgz` | ❌ 抽题在页面 `[...pool].sort(() => Math.random() - 0.5)` | 1 处 | **小**：抽题改 seeded Fisher–Yates（顺带修 `sort(random)` 的非均匀偏差） |
+
+### 6.3 分步计划
+
+| 步 | 内容 | 产出 |
+|---|---|---|
+| **S0 规范与工具** | 新建 `src/game/rng.ts`；`daily.ts` 改用它；加静态检查脚本/测试断言（core 内 `Math.random` 只许出现在默认参数）| 0.5 天 |
+| **S1 就绪的四款验收** | flgl / plgp / mlgx / llgs：补"同种子同局"测试；页面开局传 rng（普通模式随机 seed，记入 state）| 0.5 天 |
+| **S2 化了个学** | `shuffleArr(rng)`、`newGame(rng)` 透传、洗牌道具与回槽随机走 rng | 0.5 天 |
+| **S3 英了个语** | 5 处 `Math.random` 全部改 rng 参数并逐层透传（含生成网格/提示） | 0.5–1 天 |
+| **S4 错了个字** | 抽题改 seeded 洗牌 | 0.5 天 |
+| **S5 每日一关 D3** | 逐款接入每日一关（依赖 S1–S4） | 1 天 |
+| **S6 可选** | `?seed=` 复现/分享；档案 recent 记 seed；"重玩本种子"按钮 | 之后 |
+
+### 6.4 验收清单（每个游戏动完都要过）
+
+- [ ] `newGame(mode, rngFromSeed("x"))` 两次 → `toEqual`
+- [ ] 同 seed 模拟完整一局(点击序列一致) → 结果一致
+- [ ] 不同 seed → 题目不同
+- [ ] `grep -n "Math.random" src/gameN/core.ts` 只剩默认参数行
+- [ ] 每日一关接入后：两台设备同一天进入 → 开局题面一致
+
