@@ -530,7 +530,7 @@ function ContribTab() {
             <p className="text-xs leading-relaxed text-muted-foreground">
                 导出的 JSONL 与「采集笔迹」同构(`char/label/device/writer/canvasSize/strokes`),可直接放进
                 <code className="mx-1 rounded bg-muted px-1">clgz-character-data/samples/</code>
-                并用 <code className="mx-1 rounded bg-muted px-1">scripts/render_clgz_samples.py</code> 渲染质检。
+                并用 <code className="mx-1 rounded bg-muted px-1">scripts/clgz/render_clgz_samples.py</code> 渲染质检。
                 <br />
                 注意:玩家样本没有人工标签,`label` 是按<strong>系统当时判定</strong>填的暂定值;
                 <code className="mx-1 rounded bg-muted px-1">sysJudge=wrong</code> 的条目带

@@ -18,4 +18,4 @@
   pulley.png <- Power pulley 2.svg
 其余条目(坩埚/镊子/蛹/菱形/棱柱/抛物线/弧长/圆心/砝码/杠杆/弹簧/透镜焦点)使用项目内手绘 SVG
 (src/game3/artifacts.tsx, 教科书线稿风格, 无外部来源)。
-检索词与下载管道: scripts/fetch_clgz_images.py。
+检索词与下载管道: scripts/clgz/fetch_clgz_images.py。

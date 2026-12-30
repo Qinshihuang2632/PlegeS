@@ -10,9 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:api": "node scripts/api_selftest.mjs",
-    "test:e2e": "node scripts/e2e_local.mjs",
-    "test:prod": "node scripts/verify_prod.mjs",
+    "test:api": "node scripts/qa/api_selftest.mjs",
+    "test:e2e": "node scripts/qa/e2e_local.mjs",
+    "test:prod": "node scripts/qa/verify_prod.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=hua-liao-ge-xue --branch=main"
   },
   "dependencies": {

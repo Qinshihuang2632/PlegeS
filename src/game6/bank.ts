@@ -13,18 +13,18 @@
 
 /** 学段: 高中课标 / 初中课标 / 小学(仅作主题语料, 不参与常规出题) */
 export type MlgxStage = "primary" | "junior" | "high";
-/** 句中**确实出现**的主题名词类别(飞花令语料; 只描写不算, 详见 docs/mlgx_motif_corpus.md) */
+/** 句中**确实出现**的主题名词类别(飞花令语料; 只描写不算, 详见 docs/mlgx/mlgx_motif_corpus.md) */
 export type MlgxMotif = "星宿" | "乐器" | "花名" | "季节" | "颜色" | "比喻" | "类比" | "互文" | "对偶" | "干支";
 
 export interface MlgxLineV2 {
     text: string;                       // 原句(含标点)
     key?: boolean;                      // 高频考点句(主旨/哲理/写景/抒情名句)
-    highFreq?: true;                    // v1.2.2: 高考真题考过(按句打签, 依据 docs/gaokao_moxie_2020_2026.md)
+    highFreq?: true;                    // v1.2.2: 高考真题考过(按句打签, 依据 docs/design/gaokao_moxie_2020_2026.md)
     cue?: string;                       // 理解性默写题干
     cont?: true;                        // 与数组中前一句在原文中紧邻且同自然段(只有标注了才能出「接下句/篇章复原」题)
     traps?: Record<string, string[]>;   // 易错字 → 干扰字(须为本句中的字, 干扰字不得在本句)
     /* v1.2.1: 飞花令标签扩到 9 类 —— 名词类(星宿/乐器/花名/季节/颜色)
-       + 修辞类(比喻/类比/互文) + 干支(天干地支纪年纪日)。判定见 docs/mlgx_motif_corpus.md */
+       + 修辞类(比喻/类比/互文) + 干支(天干地支纪年纪日)。判定见 docs/mlgx/mlgx_motif_corpus.md */
     motifs?: MlgxMotif[];
 }
 
@@ -1055,7 +1055,7 @@ export interface MlgxLine {
 /* ============================================================================
  * v1.2.0 主题语料(类飞花令): 句中必须**真的出现**该主题的名词, 只描写不算
  * ----------------------------------------------------------------------------
- * 判定规则与正反例见 docs/mlgx_motif_corpus.md:
+ * 判定规则与正反例见 docs/mlgx/mlgx_motif_corpus.md:
  *   ❌「转轴拨弦」轴/弦是部件  ❌「无边落木」句中没有「秋」  ❌「桃花潭水」是地名
  *   ✅「玉笛」「琵琶」「万里悲秋」
  * stage=primary 的篇目标 motifOnly, 只作主题/飞花令语料, 不进入常规 8 题 ——

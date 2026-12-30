@@ -1,5 +1,5 @@
 /*
- * 种子化 RNG 工具(平台 v2.10.0 / 规范见 docs/CONVENTIONS.md §十二)
+ * 种子化 RNG 工具(平台 v2.10.0 / 规范见 docs/platform/CONVENTIONS.md §十二)
  * ================================================================
  * 目标: 同一个种子 → 同一局题目(像 Minecraft 的 seed)。
  *   hashSeed(s)       字符串 → 32 位无符号种子(FNV-1a)

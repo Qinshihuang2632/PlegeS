@@ -4,7 +4,7 @@
  *   POST  {v, writer, device, credit, name?, samples[]} → {ok, n}
  *   GET   → {ok, named:[{name,n}], anon}        特别鸣谢榜用(只有昵称与条数)
  *
- * 方案依据: docs/clgz_handwriting_contribution.md
+ * 方案依据: docs/clgz/clgz_handwriting_contribution.md
  * 隐私红线(改动前必读):
  *   - 不落 IP(ip 只在本次请求内用于限频, 不写入任何 KV 值)
  *   - 不落 User-Agent / 时间戳到样本级 / 设备指纹

@@ -17,7 +17,7 @@ clgz-character-data/
 
 1. 管理后台(`/admin/clgzdata` → 数据采集)选字 → 画框手写 → 选标签(正确/潦草正确/残缺/错别字/乱画)→ 保存。样本存在**浏览器 IndexedDB**(本机),设备类型按登录设备自动判定(手机=手指 / 电脑=鼠标,可手动改触控笔),并记录书写人代号。
 2. 攒一批后点「导出 JSONL」,把下载的文件放进本目录 `samples/`。**同 uid 覆盖、幂等**,重复导入不会产生重复样本。
-3. (可选)本地渲染预览:`python scripts/render_clgz_samples.py`,会在 `images/` 下按 `字/标签` 归档 PNG。
+3. (可选)本地渲染预览:`python scripts/clgz/render_clgz_samples.py`,会在 `images/` 下按 `字/标签` 归档 PNG。
 4. 训练:把整个 `clgz-character-data/` 上传到算力平台(北邮普惠 JupyterLab),训练脚本读取 `samples/*.jsonl`。**可以反复训练**:新一批数据放进来后,既可以从上一版模型继续微调(fine-tune),也可以全量重训;每次训练都会在冻结测试集上出对比报告,择优上线(版本号 ml-v1 / ml-v2 …)。
 
 ## 样本格式(JSONL,每行一条)

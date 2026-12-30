@@ -104,7 +104,7 @@ export function ClgzPage() {
     const rankTokenRef = useRef("");   // v2.8.0: 一次性成绩提交凭证(开局申领, 提交时携带)
     const [elapsed, setElapsed] = useState(0);
 
-    /* ---------- v1.4.0 手写笔迹自愿贡献(方案见 docs/clgz_handwriting_contribution.md) ----------
+    /* ---------- v1.4.0 手写笔迹自愿贡献(方案见 docs/clgz/clgz_handwriting_contribution.md) ----------
      * 红线: 默认不勾选; 只有玩家点「提交贡献」或此前显式选择「以后自动贡献」才会上传。
      * 上传内容仅归一化笔画点序列 + 目标字 + 题型 + 系统判定 + 识别文本 + 画布尺寸 + 设备类型 + 随机代号。 */
     const padStrokesRef = useRef<RawStroke[]>([]);   // 当前题的最新笔迹(手写板回调)

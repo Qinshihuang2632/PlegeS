@@ -2,7 +2,7 @@
  * 错了个字 · 手写笔迹自愿贡献(v1.4.0)
  * ===================================
  * 目的: 把「管理员攒样本」换成「玩家顺手贡献」, 缓解 ML 计划首版需上万条样本的人力瓶颈。
- * 方案: docs/clgz_handwriting_contribution.md
+ * 方案: docs/clgz/clgz_handwriting_contribution.md
  *
  * 红线(代码层必须守住):
  *   1. 默认不勾选, 不勾 = 不上传; pref 只由玩家显式操作写入。
