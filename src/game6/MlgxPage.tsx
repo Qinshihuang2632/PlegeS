@@ -237,7 +237,12 @@ export function MlgxPage() {
             </div>
 
             {/* 难度切换 */}
-            <div className="relative z-50 mb-2 flex gap-1 rounded-full bg-muted p-1">
+            {isDaily && (
+                <div className="relative z-50 mb-2 flex items-center justify-center rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
+                    每日一关 · {MLGX_MODES.find((x) => x.mode === mode)?.label}
+                </div>
+            )}
+            <div className={cn("relative z-50 mb-2 flex gap-1 rounded-full bg-muted p-1", isDaily && "hidden")}>
                 {MLGX_MODES.map(({ mode: m, label }) => (
                     <button key={m} onClick={() => { if (isDaily) return; restart(m); }}
                         className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",

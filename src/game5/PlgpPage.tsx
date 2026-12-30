@@ -338,7 +338,12 @@ export function PlgpPage() {
 
             {/* 难度 + 玩法 */}
             <div className="mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                {isDaily && (
+                    <div className="flex flex-1 items-center justify-center rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
+                        每日一关 · {PLGP_MODES.find((x) => x.mode === mode)?.label}
+                    </div>
+                )}
+                <div className={cn("flex flex-1 justify-center gap-1 rounded-full bg-muted p-1", isDaily && "hidden")}>
                     {PLGP_MODES.map(({ mode: m, label }) => (
                         <button
                             key={m}

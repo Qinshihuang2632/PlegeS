@@ -499,7 +499,12 @@ export function YlgyPage() {
 
             {/* 难度 + 玩法入口 */}
             <div className="relative z-50 mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                {isDaily && (
+                    <div className="flex flex-1 items-center justify-center rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
+                        每日一关 · {MODE_TABS.find((x) => x.mode === curMode)?.label}
+                    </div>
+                )}
+                <div className={cn("flex flex-1 justify-center gap-1 rounded-full bg-muted p-1", isDaily && "hidden")}>
                     {MODE_TABS.map(({ mode, label }) => (
                         <button key={mode} onClick={() => { if (isDaily) return; started ? newGame(mode) : setCurMode(mode); }}
                             className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
