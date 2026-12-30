@@ -36,6 +36,7 @@ export interface PlayerProfile {
     games: Record<string, GameStat>;
     seenUpdates: Record<string, string>;
     recent: PlayRecord[];
+    daily?: { last: string; streak: number };   // 每日一关: 最近打卡日期(YYYY-MM-DD)与连续天数
 }
 
 const KEY = "ps_player";

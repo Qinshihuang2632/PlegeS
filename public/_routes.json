@@ -29,7 +29,9 @@
     "/updates",
     "/api/profile",
     "/me",
-    "/api/scores"
+    "/api/scores",
+    "/api/daily",
+    "/daily"
   ],
   "exclude": []
 }

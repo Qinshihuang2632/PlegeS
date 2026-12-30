@@ -15,8 +15,16 @@ import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
 import { pendingUpdates, markAllUpdatesSeen, seedUpdatesForNewPlayer } from "@/game/updateNotice";
 import { SUBJECTS } from "./subjects";
+import { dailyGameFor, dailyLlgsMode, shanghaiDate, DAILY_MODE_LABEL } from "./daily";
+import { loadProfile } from "./playerProfile";
 
 export function HubPage() {
+    const _today = shanghaiDate();
+    const dailyMode = dailyLlgsMode(_today);
+    const dailyGameName = dailyGameFor(_today) === "llgs" ? "历了个史" : dailyGameFor(_today);
+    const _p = loadProfile();
+    const dailyDone = _p.daily?.last === _today;
+    const dailyStreak = _p.daily?.streak ?? 0;
     /* 更新日志弹窗(v2.9.28 个性化): 只弹「该玩家没看过」的版本; 新玩家静默记账不弹历史 */
     const [updateOpen, setUpdateOpen] = useState(() => {
         try { seedUpdatesForNewPlayer(); return pendingUpdates().length > 0; } catch { return false; }
@@ -33,6 +41,15 @@ export function HubPage() {
                 <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">p了个s</h1>
                 <p className="mt-1 text-sm text-muted-foreground">高考知识主题小游戏合集 · 寓教于乐</p>
             </header>
+
+            {/* 每日一关入口(v2.9.36): 日期决定今日游戏与难度, 所有人同一套题 */}
+            <Link to="/daily" className="mb-4 flex items-center justify-between gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <div>
+                    <p className="text-sm font-bold">每日一关 · {dailyGameName} · {DAILY_MODE_LABEL[dailyMode]}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{dailyDone ? `今日已打卡${dailyStreak ? ` · 连续 ${dailyStreak} 天` : ""}` : "全站同一套题, 每天只记一次成绩"}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">去挑战 →</span>
+            </Link>
 
             {/* 八大学科卡: 手机 1 列 / 平板 3 列 / 桌面 4 列 × 2 行
                 用 flex-wrap + 定宽 basis 而非 grid —— 8 张卡在 3 列时必然剩 2 张, grid 会在右下留洞,

@@ -7,8 +7,8 @@
  * 榜单: 独立 API /llgs/api/rank, 排序 归位对数↓ → 用时↑ → 失误↑ → 提示↑。
  */
 import { useEffect, useRef, useState } from "react";
-import { recordPlay, boundName } from "@/game/playerProfile";
-import { Link, useNavigate } from "react-router";
+import { recordPlay, boundName, loadProfile } from "@/game/playerProfile";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -25,6 +25,7 @@ import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
 import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, fmtTimeFine, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
 import { LevelNav } from "@/game/LevelNav";
+import { shanghaiDate, dailyLlgsMode, dailyRng } from "@/game/daily";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(全平台共享)
 
@@ -49,11 +50,16 @@ interface ResultInfo {
     failed: boolean;
     failMsg?: string;
     skipped?: boolean;
+    daily?: { rank: number; total: number; streak: number; already?: boolean };
 }
 
 export function LlgsPage() {
     const navigate = useNavigate();
-    const [mode, setMode] = useState<LlgsMode>("easy");
+    /* 每日一关(v2.9.36): ?daily=1 → 日期决定难度 + 种子决定题目(全站同题) */
+    const [sp] = useSearchParams();
+    const isDaily = sp.get("daily") === "1";
+    const dailyDate = shanghaiDate();
+    const [mode, setMode] = useState<LlgsMode>(() => (isDaily ? dailyLlgsMode(dailyDate) : "easy"));
     const [phase, setPhase] = useState<"ready" | "playing" | "result">("ready");
     const [st, setSt] = useState<LlgsState | null>(null);
     const [result, setResult] = useState<ResultInfo | null>(null);
@@ -102,7 +108,7 @@ export function LlgsPage() {
         setMode(m);
         setResult(null);
         submittedRef.current = false;
-        setSt(newGame(m));
+        setSt(newGame(m, isDaily ? dailyRng(dailyDate) : Math.random));
         setPhase("playing");
         rankTokenRef.current = "";
         void fetchRankToken("llgs", m).then((t) => { if (t) rankTokenRef.current = t; });
@@ -124,6 +130,35 @@ export function LlgsPage() {
             hintsUsed: HINT_LIMIT - st.hintsLeft,
             skipped: false, surpassed: null, failed: false,
         };
+        /* 每日一关: 提交到 /api/daily(需个人ID+昵称), 不写普通榜单 */
+        if (isDaily) {
+            const prof = loadProfile();
+            if (!prof.code || !prof.name) {
+                setResult({ ...info, skipped: true, failMsg: "每日一关需要先在「我的档案」绑定个人 ID 与昵称" });
+                return;
+            }
+            (async () => {
+                try {
+                    let token = rankTokenRef.current;
+                    if (!token) { token = await fetchRankToken("llgs", mode); rankTokenRef.current = token; }
+                    const res = await fetch("/api/daily", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ action: "submit", date: dailyDate, game: "llgs", code: prof.code, score, time, attempts: st.attempts, token }),
+                    });
+                    const d = await res.json().catch(() => null);
+                    if (d?.ok) {
+                        setResult({ ...info, daily: { rank: d.rank, total: d.total, streak: d.streak } });
+                    } else if (d?.already) {
+                        setResult({ ...info, daily: { rank: d.rank, total: d.total, streak: d.streak, already: true } });
+                    } else {
+                        setResult({ ...info, failed: true, failMsg: d?.msg ?? `提交失败(HTTP ${res.status})` });
+                    }
+                } catch {
+                    setResult({ ...info, failed: true, failMsg: "网络异常,请检查网络后重试" });
+                }
+            })();
+            return;
+        }
         const nm = name.trim();
         if (!nm || skipRank) {
             setResult({ ...info, skipped: true });
@@ -205,6 +240,8 @@ export function LlgsPage() {
     if (phase === "ready") {
         return (
             <ReadyScreen
+                daily={isDaily}
+                dailyDate={dailyDate}
                 mode={mode}
                 setMode={setMode}
                 onStart={() => start(mode)}
@@ -359,17 +396,28 @@ export function LlgsPage() {
                         用时 {fmtTimeFine(result.time)} · 提交 {result.attempts} 次 · 提示 {result.hintsUsed} 次
                     </p>
                     <div className="mt-3 text-sm">
-                        {result.failed ? (
+                        {result.daily ? (
+                            <p className="font-semibold text-success">每日一关 · 今日第 {result.daily.rank} 名 / 共 {result.daily.total} 人 · 连续打卡 {result.daily.streak} 天{result.daily.already ? "(今日此前已记过成绩)" : ""}</p>
+                        ) : result.failed ? (
                             <p className="text-destructive">成绩提交失败: {result.failMsg ?? "未知原因"}。</p>
                         ) : result.skipped ? (
-                            <p className="text-muted-foreground">{name.trim() ? "已选择不参与排行榜,本局成绩未上榜" : "未填写昵称,成绩未上榜"}</p>
+                            <p className="text-muted-foreground">{result.failMsg ?? (name.trim() ? "已选择不参与排行榜,本局成绩未上榜" : "未填写昵称,成绩未上榜")}</p>
                         ) : result.surpassed !== null ? (
                             <p className="font-semibold text-primary">超越 {result.surpassed} 名玩家</p>
                         ) : null}
                     </div>
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
-                        <Button asChild variant="outline"><Link to="/hlgx/rank?game=llgs">查看排行榜</Link></Button>
-                        <Button onClick={() => start(mode)}>再来一局</Button>
+                        {isDaily ? (
+                            <>
+                                <Button asChild variant="outline"><Link to="/daily">查看今日榜</Link></Button>
+                                <Button asChild><Link to="/daily">返回每日一关</Link></Button>
+                            </>
+                        ) : (
+                            <>
+                                <Button asChild variant="outline"><Link to="/hlgx/rank?game=llgs">查看排行榜</Link></Button>
+                                <Button onClick={() => start(mode)}>再来一局</Button>
+                            </>
+                        )}
                     </div>
                 </div>
             )}
@@ -404,6 +452,8 @@ export function LlgsPage() {
 
 /** 开屏: 难度/玩法/昵称/排行开关 */
 function ReadyScreen(props: {
+    daily?: boolean;
+    dailyDate?: string;
     mode: LlgsMode;
     setMode: (m: LlgsMode) => void;
     onStart: () => void;
@@ -457,15 +507,21 @@ function ReadyScreen(props: {
             </div>
 
             <div className="mb-2 flex items-center gap-2">
-                <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
-                    {MODE_TABS.map(({ mode: m, label }) => (
-                        <button key={m} onClick={() => props.setMode(m)}
-                            className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
-                                props.mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
-                            {label}
-                        </button>
-                    ))}
-                </div>
+                {props.daily ? (
+                    <div className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
+                        每日一关 · {props.dailyDate} · {MODE_TABS.find((x) => x.mode === props.mode)?.label}
+                    </div>
+                ) : (
+                    <div className="flex flex-1 justify-center gap-1 rounded-full bg-muted p-1">
+                        {MODE_TABS.map(({ mode: m, label }) => (
+                            <button key={m} onClick={() => props.setMode(m)}
+                                className={cn("flex-1 rounded-full px-2 py-1.5 text-sm font-semibold transition",
+                                    props.mode === m ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground")}>
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                )}
                 <Button variant="ghost" size="sm" onClick={props.onRules} className="shrink-0">玩法</Button>
             </div>
 
