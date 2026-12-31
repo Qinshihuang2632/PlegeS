@@ -37,6 +37,12 @@ export const SUBJECTS: SubjectDef[] = [
                 to: "/mlgx",
             },
             clgz("chinese", "语文", "手写考察易错字词与古诗文名句(原文挖空填字),AI 识别判定——写对且可辨认即得分,写错会告诉你实际写成了哪个字。"),
+            {
+                title: "无限飞花令",
+                desc: "不限时接龙背古诗文名句:给定令字不断接句,比谁累计接得最多;复用默了个写的飞花令题库与判定。(暂定名)",
+                to: "",
+                comingSoon: true,
+            },
         ],
     },
     {
@@ -50,6 +56,12 @@ export const SUBJECTS: SubjectDef[] = [
                 title: "英了个语",
                 desc: "横竖单词交叉成不规则拼图,课标词库三档难度。拿不准的字母可先打草稿;填出与答案不同的真实单词时,AI 会提示释义并允许换答案,不再死锁。",
                 to: "/ylgy",
+            },
+            {
+                title: "错词斩",
+                desc: "切水果式英文拼写辨析:在正确拼写与词缀错拼之间快速判断,专攻 -tion/-sion、-er/-or 等易混词缀与高频易错拼写。",
+                to: "",
+                comingSoon: true,
             },
         ],
     },

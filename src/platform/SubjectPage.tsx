@@ -24,11 +24,22 @@ export function SubjectPage() {
                 <LevelNav />
                 {/* v2.9.12: 标题只留两字学科名 —— 「数 数学」读起来是重复, 单字只在主界面卡片做大字标识 */}
                 <h1 className="text-xl font-bold">{subject.name}</h1>
-                <span className="ml-auto text-xs text-muted-foreground">{subject.games.length} 款</span>
+                <span className="ml-auto text-xs text-muted-foreground">{subject.games.filter((g) => !g.comingSoon).length} 款可玩</span>
             </header>
 
             <main className="grid gap-4 sm:grid-cols-2">
-                {subject.games.map((g) => (
+                {subject.games.map((g) => g.comingSoon ? (
+                    /* 敬请期待占位卡: 不可点击、主体灰色(错词斩 / 无限飞花令) */
+                    <div
+                        key={g.title}
+                        aria-disabled="true"
+                        className="relative cursor-not-allowed overflow-hidden rounded-2xl border border-dashed border-muted-foreground/30 bg-muted/50 p-5 text-muted-foreground select-none"
+                    >
+                        <h2 className="text-lg font-bold text-muted-foreground">{g.title}</h2>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground/85">{g.desc}</p>
+                        <span className="mt-4 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">敬请期待</span>
+                    </div>
+                ) : (
                     <Link
                         key={g.title}
                         to={g.to}
@@ -36,15 +47,7 @@ export function SubjectPage() {
                     >
                         <h2 className="text-lg font-bold">{g.title}</h2>
                         <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{g.desc}</p>
-                        <span
-                            className={
-                                g.comingSoon
-                                    ? "mt-4 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
-                                    : "mt-4 inline-block rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success"
-                            }
-                        >
-                            {g.comingSoon ? "敬请期待" : "● 可玩"}
-                        </span>
+                        <span className="mt-4 inline-block rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success">● 可玩</span>
                     </Link>
                 ))}
             </main>

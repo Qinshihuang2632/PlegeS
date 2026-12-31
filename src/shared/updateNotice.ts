@@ -31,6 +31,7 @@ export const UPDATE_ITEMS: UpdateItem[] = [
     { tag: "平台", version: PLATFORM_VERSION, text: "「我的成绩」现在按手游榜 / 端游榜分别显示名次与用时（例如：手游排名1/27，25s；没有上榜显示「排名无」）。" },
     { tag: "平台", version: PLATFORM_VERSION, text: "新增「认领其他昵称的记录」：在「我的档案」里从「尚未被申领的昵称」列表中逐个勾选申请（可取消选取），管理员审核通过后这些记录会归入你的账号。" },
     { tag: "平台", version: PLATFORM_VERSION, text: "排行榜地址改为 /rank/<游戏缩写>（如 /rank/hlgx、/rank/ylgy），旧链接会自动跳转。" },
+    { tag: "平台", version: PLATFORM_VERSION, text: "英语学科页新增「错词斩」敬请期待卡片，语文学科页新增「无限飞花令（暂定名）」敬请期待卡片（暂不可进入）。" },
     { tag: "平台", version: PLATFORM_VERSION, text: "修复排行榜页面打不开的问题。" },
     { tag: "英了个语", version: YLGY_VERSION, text: "词库新增长单词与复合词；三档难度重做：简单以常用短词为主，标准混入长词，困难改为 6 个长词为主的挑战。" },
     { tag: "默了个写", version: MLGX_VERSION, text: "题库补齐 124 条理解性题干，并按审校意见修订了《论语》《劝学》等部分题干与紧邻关系。" },
