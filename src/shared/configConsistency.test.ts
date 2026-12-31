@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DAILY_GAMES, DAILY_MODES } from "./daily";
-import { UPDATE_ITEMS, LATEST_UPDATES, CURRENT_VERSION } from "./updateNotice";
+import { UPDATE_HISTORY, LATEST_UPDATES, CURRENT_VERSION } from "./updateNotice";
 import { maxLettersFor, HINT_LIMIT as YLGY_HINT, MEANING_HINT_LIMIT } from "@/games/ylgy/core";
 import { ROUND_CARDS_OF, HINT_LIMIT as LLGS_HINT } from "@/games/llgs/core";
 import { ROUND_TOTAL as FLGL_ROUND } from "@/games/flgl/core";
@@ -129,19 +129,36 @@ describe("排行榜通用限值七款游戏一致", () => {
     });
 });
 
-describe("玩家更新日志版本映射完整", () => {
-    it("每条 version 必须等于该 tag 当前版本(发布号写死; 升版本忘重写/残留旧条目会在此拦截)", () => {
-        expect(UPDATE_ITEMS.length).toBeGreaterThan(0);
-        for (const it of UPDATE_ITEMS) {
+describe("玩家更新日志(历史累积 + 按玩家已阅版本增量)", () => {
+    it("历史条目版本合法: tag 已知、version ≤ 当前版本、且为发布号字面量(不得引用常量)", () => {
+        expect(UPDATE_HISTORY.length).toBeGreaterThan(0);
+        for (const it of UPDATE_HISTORY) {
             expect(CURRENT_VERSION[it.tag], `未知 tag: ${it.tag}`).toBeTruthy();
-            expect(it.version, `${it.tag}: ${it.text.slice(0, 20)}`).toBe(CURRENT_VERSION[it.tag]);
+            expect(/^v\d+\.\d+\.\d+$/.test(it.version), `${it.tag} 版本格式: ${it.version}`).toBe(true);
+            expect(cmpVersionForTest(it.version, CURRENT_VERSION[it.tag]), `${it.tag} ${it.version} > 当前 ${CURRENT_VERSION[it.tag]}`).toBeLessThanOrEqual(0);
         }
-        expect(LATEST_UPDATES.length).toBe(UPDATE_ITEMS.length);
+        // version 字段必须是字面量字符串(出现 PLATFORM_VERSION 等常量会让旧条目随升版自动变版本号、重复弹出)
+        const src = read("src/shared/updateNotice.ts");
+        const start = src.indexOf("export const UPDATE_HISTORY");
+        const end = src.indexOf("];", start);
+        expect(src.slice(start, end)).not.toMatch(/version:\s*[A-Za-z_]/);
     });
 
-    it("本批更新条目文案非空且不重复", () => {
-        const texts = UPDATE_ITEMS.map((i) => i.text.trim());
+    it("存在当前版本的最新条目; 新批次文案非空且不重复", () => {
+        expect(LATEST_UPDATES.length).toBeGreaterThan(0);
+        for (const it of LATEST_UPDATES) expect(it.version).toBe(CURRENT_VERSION[it.tag]);
+        const texts = UPDATE_HISTORY.map((i) => i.text.trim());
         expect(texts.every((t) => t.length > 0)).toBe(true);
         expect(new Set(texts).size).toBe(texts.length);
     });
 });
+
+function cmpVersionForTest(a: string, b: string): number {
+    const na = a.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    const nb = b.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
+    for (let i = 0; i < Math.max(na.length, nb.length); i++) {
+        const d = (na[i] ?? 0) - (nb[i] ?? 0);
+        if (d !== 0) return d;
+    }
+    return 0;
+}

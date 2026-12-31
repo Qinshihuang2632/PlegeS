@@ -1,18 +1,15 @@
 /*
- * 平台更新日志(玩家弹窗数据源) (src/shared/updateNotice.ts)
- * ========================================================
- * 约定(2026-09-05 确立, 见 docs/platform/CONVENTIONS.md「常规更新路径」):
- *   每次更新(平台或任意游戏)在 git 同步前, 由模型生成本文件的「玩家视角」更新条目
- *   交用户检查确认; 玩家打开平台时若 UPDATE_ID 变化则弹一次更新日志, 关闭后不再弹。
- * UPDATE_ID(v2.9.5 修复) = 「日志内容哈希」—— 条目不变则不重复弹(旧版按版本拼接,
- *   版本一变就重弹, 即使日志内容与上次完全相同)。
- * 维护方式: 每次更新重写 UPDATE_ITEMS 为「本批」改动(玩家视角, 不写内部术语), 旧条目清除。
- * ⚠ v2.11.4 修复「旧更新日志反复弹出」:
- *   ① 条目里的 version 必须是**发布时写死的版本号字面量**(如 "v2.11.4"), 绝不能用 PLATFORM_VERSION 这类
- *      会随版本递增的常量 —— 否则版本一升, 旧条目全被自动改成新版本号, 每次小版本更新都会把历史条目重新弹一遍;
- *   ② UPDATE_ITEMS 只放本批改动: 发版时先清空旧条目, 再写本次的新条目;
- *   ③ configConsistency.test.ts 强制断言「每条 version === 该 tag 当前版本」: 升了版本号却忘了重写本文件,
- *      或残留了旧版本条目, 测试都会红, 发不出去。
+ * p了个s · 玩家更新日志(登录弹窗 + /updates 页数据源)
+ * ====================================================
+ * v2.11.5 起改为「历史累积 + 按玩家上次已阅版本增量展示」:
+ *   - UPDATE_HISTORY 保存历次面向玩家的更新条目(每条 version 写死为当时的发布号字面量, 不再引用常量);
+ *   - 玩家档案 seenUpdates[tag] 记录该玩家上次看过该 tag 的版本(关闭弹窗时写入);
+ *   - 登录打开发大厅时 pendingUpdates() 返回「该玩家没看过的所有条目」:
+ *     不同玩家看到的列表不同 —— 上次登录越早, 这次补发的更新越多(例如很久没来的老玩家
+ *     会一次看到「我的档案」「每日一关」「我的成绩」和最近所有改动); 刚看过的玩家只看到这次新增的几条。
+ *   - 新玩家(无任何游玩记录且无 seenUpdates) 首次进入静默记为已看, 不弹历史。
+ * 注意: 条目 version 必须写发布号字面量(如 "v2.11.5"), 绝不引用会递增的 PLATFORM_VERSION/YLGY_VERSION 等常量 ——
+ *   否则旧条目会被自动改版本号导致重复弹出(v2.11.4 修复的教训); configConsistency.test.ts 会检查源码中的字面量约束。
  */
 import { CLGZ_VERSION } from "@/games/clgz/version";
 import { MLGX_VERSION } from "@/games/mlgx/version";
@@ -25,23 +22,39 @@ import { getSeenUpdate, setSeenUpdate, loadProfile } from "@/shared/playerProfil
 
 export interface UpdateItem {
     tag: string;      // 游戏/平台名
-    version: string;
+    version: string;  // 发布号字面量(写死)
     text: string;     // 玩家视角的一句话说明
 }
 
 export const UPDATE_SEEN_KEY = "hlgx_update_seen";
 
-export const UPDATE_ITEMS: UpdateItem[] = [
-    // v2.11.4 批次(仅本批; 版本号写死, 勿用常量): 修复更新日志重复弹出
-    { tag: "平台", version: "v2.11.4", text: "更新日志修复：从本版起，每次版本更新只弹出「本次更新」的内容，不再重复显示以前的更新。" },
+/* 历次更新(按时间从旧到新; 只增不删, 版本号写死) */
+export const UPDATE_HISTORY: UpdateItem[] = [
+    // ===== 平台 v2.9.x 账号体系 =====
+    { tag: "平台", version: "v2.9.29", text: "新增「我的档案」：生成个人 ID（12 位恢复码）后，换设备或清缓存也能用它恢复游玩记录与设置。入口在大厅页脚「我的档案」。" },
+    { tag: "平台", version: "v2.9.30", text: "新增昵称绑定：昵称全站唯一、与个人 ID 绑定；绑定后排行榜成绩会记在你名下。改名 7 天只能改一次。" },
+    { tag: "平台", version: "v2.9.33", text: "「我的档案」新增「我的成绩」：可查看各游戏在榜上的最好名次（含按昵称认领的历史记录）。" },
+    // ===== 平台 v2.10.0 批次: 每日一关 + 新手引导 + 种子化 =====
+    { tag: "平台", version: "v2.10.0", text: "新增「每日一关」：每天一关，全站同一套题（由日期决定），每天只记一次成绩，连续打卡天数会累计。入口在大厅顶部。打卡需要绑定个人 ID 与昵称。" },
+    { tag: "平台", version: "v2.10.0", text: "每个游戏第一次进入时会有一次新手引导（玩法一句话 + 要点），看过或关掉之后不再弹。" },
+    { tag: "平台", version: "v2.10.0", text: "七个游戏的题目生成都做了「种子化」：同一局可以复现，也可以把地址里的 seed 发给朋友玩同一套题。" },
+    // ===== 平台 v2.11.0 批次: 账号互通增强 =====
+    { tag: "平台", version: "v2.11.0", text: "结算后会提示一次「多端可登录互通的账号」：生成个人 ID 后，换设备或清缓存也能找回记录；已绑定或点「以后再说」后不再提示。" },
+    { tag: "平台", version: "v2.11.0", text: "「我的成绩」现在按手游榜 / 端游榜分别显示名次与用时（例如：手游排名1/27，25s；没有上榜显示「排名无」）。" },
+    { tag: "平台", version: "v2.11.0", text: "新增「认领其他昵称的记录」：在「我的档案」里从「尚未被申领的昵称」列表中逐个勾选申请（可取消选取），管理员审核通过后这些记录会归入你的账号。" },
+    // ===== 平台 v2.11.1 ~ v2.11.4 =====
+    { tag: "平台", version: "v2.11.1", text: "修复排行榜页面打不开的问题；认领申请改为从「尚未被申领的昵称」列表中勾选提交。" },
+    { tag: "平台", version: "v2.11.2", text: "排行榜地址改为 /rank/<游戏缩写>（如 /rank/hlgx、/rank/ylgy），旧链接会自动跳转。" },
+    { tag: "平台", version: "v2.11.3", text: "英语学科页新增「错词斩」敬请期待卡片，语文学科页新增「无限飞花令（暂定名）」敬请期待卡片（暂不可进入）。" },
+    { tag: "平台", version: "v2.11.4", text: "修复更新日志在连续小版本更新时重复弹出旧内容的问题。" },
+    // ===== 平台 v2.11.5(本批): 更新日志按上次登录补齐 =====
+    { tag: "平台", version: "v2.11.5", text: "更新日志改为按你上次已阅的版本补齐：这次会显示你上次看更新日志之后的所有新内容（包括之前没看过的「每日一关」「我的档案」等更新）。" },
+    // ===== 游戏更新 =====
+    { tag: "英了个语", version: "v1.7.0", text: "词库新增长单词与复合词；三档难度重做：简单以常用短词为主，标准混入长词，困难改为 6 个长词为主的挑战。" },
+    { tag: "默了个写", version: "v1.4.0", text: "题库补齐 124 条理解性题干，并按审校意见修订了《论语》《劝学》等部分题干与紧邻关系。" },
 ];
-function hashId(str: string): string {
-    let h = 5381;
-    for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
-    return "u" + h.toString(36);
-}
 
-/* 各游戏当前版本(v2.9.14): 版本对不上的条目视为"旧批次", 不弹也不进更新日志页 */
+/* 各游戏当前版本: 用来过滤历史里版本号超出当前版本的异常条目 */
 export const CURRENT_VERSION: Record<string, string> = {
     "平台": PLATFORM_VERSION,
     "化了个学": APP_VERSION,
@@ -52,13 +65,19 @@ export const CURRENT_VERSION: Record<string, string> = {
     "分了个类": FLGL_VERSION,
     "历了个史": LLGS_VERSION,
 };
-export const LATEST_UPDATES: UpdateItem[] = UPDATE_ITEMS.filter((i) => CURRENT_VERSION[i.tag] === i.version);
 
-export const UPDATE_ID = hashId(JSON.stringify(LATEST_UPDATES));
+/* /updates 页与一致性检查用: 各 tag 当前最新版本的条目 */
+export const LATEST_UPDATES: UpdateItem[] = UPDATE_HISTORY.filter((i) => CURRENT_VERSION[i.tag] === i.version);
 
-/* ---------------- v2.9.28 更新弹窗个性化 ----------------
- * 以前是「全局哈希变了就弹」, 所有人看到同一批。
- * 现在按玩家档案里的 seenUpdates[tag] 过滤: 只弹该玩家没看过的版本。
+function hashId(str: string): string {
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return "u" + h.toString(36);
+}
+export const UPDATE_ID = hashId(JSON.stringify(UPDATE_HISTORY));
+
+/* ---------------- v2.9.28 更新弹窗个性化; v2.11.5 改为历史增量 ----------------
+ * 按玩家档案里的 seenUpdates[tag] 过滤: 只弹该玩家没看过的版本。
  * 新玩家首次进来不弹(已静默记账), 免得把历史全灌给他。 */
 export function cmpVersion(a: string, b: string): number {
     const na = a.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
@@ -70,15 +89,22 @@ export function cmpVersion(a: string, b: string): number {
     return 0;
 }
 
-/** 该玩家还没看过的更新条目(按 seenUpdates 里的版本比较) */
+/** 该玩家还没看过的更新条目(全部历史里 version > 该玩家 seenUpdates[tag] 的; 按时间从旧到新) */
 export function pendingUpdates(): UpdateItem[] {
-    return LATEST_UPDATES.filter((it) => cmpVersion(it.version, getSeenUpdate(it.tag)) > 0);
+    return UPDATE_HISTORY.filter((it) => {
+        const cur = CURRENT_VERSION[it.tag];
+        if (!cur) return false;
+        if (cmpVersion(it.version, cur) > 0) return false;      // 异常/未来版本不展示
+        return cmpVersion(it.version, getSeenUpdate(it.tag)) > 0;
+    });
 }
 
-/** 关闭弹窗/发给新玩家时: 把当前所有 tag 记为已看到(同 tag 多条取最高版本) */
+/** 关闭弹窗/发给新玩家时: 把每个 tag 记为已看到它当前最新版本 */
 export function markAllUpdatesSeen(): void {
     const maxByTag: Record<string, string> = {};
-    for (const it of LATEST_UPDATES) {
+    for (const it of UPDATE_HISTORY) {
+        const cur = CURRENT_VERSION[it.tag];
+        if (!cur || cmpVersion(it.version, cur) > 0) continue;
         if (!maxByTag[it.tag] || cmpVersion(it.version, maxByTag[it.tag]) > 0) maxByTag[it.tag] = it.version;
     }
     for (const [tag, ver] of Object.entries(maxByTag)) setSeenUpdate(tag, ver);
