@@ -228,7 +228,7 @@ clgz-character-data/          # 手写笔迹训练数据(samples/images 已 giti
 
 > **唯一待办来源：`docs/platform/TODO_PLAN.md`（2026-12-31 更新，只列未完成事项）**。
 > 摘要：
-> 1. 错词斩 `ccz`（等用户抽检 `docs/ccz_review.md` → 引擎 → 玩法 → 榜单；贡献者：明天见）
+> 1. 错词斩 `ccz`（等用户抽检 `docs/ccz/ccz_bank_review.docx` → 引擎 → 玩法 → 榜单；贡献者：明天见）
 > 2. 默了个写题库批注落实（等用户在 `docs/mlgx/mlgx_review_priority.md` 批注）
 > 3. 绑定引导剩余部分（结算页一次性提示「生成个人 ID」）
 > 4. 每日一关防作弊加固（远期：非历了个史每日成绩免令牌上报，补会话令牌校验）

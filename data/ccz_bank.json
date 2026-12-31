@@ -1,8 +1,32 @@
 {
  "v": 1,
  "updated": "2026-12-31",
- "source": "docs/ccz/ccz_bank_review.docx 用户批注",
+ "source": "docs/ccz/ccz_bank_review.docx 用户批注(第1批 35 条 OK; 第2批 错拼库+形近对)",
  "wrongCards": [
+  {
+   "id": 146,
+   "word": "education",
+   "zh": "教育",
+   "wrong": "educasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 147,
+   "word": "organization",
+   "zh": "组织",
+   "wrong": "organisasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 148,
+   "word": "communication",
+   "zh": "交流",
+   "wrong": "communicasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
   {
    "id": 149,
    "word": "competition",
@@ -12,10 +36,82 @@
    "type": "suffix"
   },
   {
+   "id": 150,
+   "word": "invitation",
+   "zh": "邀请",
+   "wrong": "invitasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 151,
+   "word": "application",
+   "zh": "申请",
+   "wrong": "applicasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 152,
+   "word": "celebration",
+   "zh": "庆祝",
+   "wrong": "celebrasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 153,
+   "word": "translation",
+   "zh": "翻译",
+   "wrong": "translasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 154,
+   "word": "examination",
+   "zh": "考试",
+   "wrong": "examinasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 155,
+   "word": "imagination",
+   "zh": "想象",
+   "wrong": "imaginasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 156,
+   "word": "determination",
+   "zh": "决心",
+   "wrong": "determinasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 157,
+   "word": "consideration",
+   "zh": "考虑",
+   "wrong": "considerasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
    "id": 158,
    "word": "expectation",
    "zh": "期待",
    "wrong": "expectasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 159,
+   "word": "recommendation",
+   "zh": "推荐",
+   "wrong": "recommendasion",
    "group": "2.1 -tion → -sion",
    "type": "suffix"
   },
@@ -36,6 +132,14 @@
    "type": "suffix"
   },
   {
+   "id": 162,
+   "word": "invention",
+   "zh": "发明",
+   "wrong": "invension",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
    "id": 165,
    "word": "suggestion",
    "zh": "建议",
@@ -52,10 +156,26 @@
    "type": "suffix"
   },
   {
+   "id": 167,
+   "word": "information",
+   "zh": "信息",
+   "wrong": "informasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
    "id": 168,
    "word": "conversation",
    "zh": "对话",
    "wrong": "conversasion",
+   "group": "2.1 -tion → -sion",
+   "type": "suffix"
+  },
+  {
+   "id": 171,
+   "word": "situation",
+   "zh": "情况",
+   "wrong": "situasion",
    "group": "2.1 -tion → -sion",
    "type": "suffix"
   },
@@ -282,8 +402,1188 @@
    "wrong": "suger",
    "group": "2.5 -ar → -er（是 ar 不是 er）",
    "type": "suffix"
+  },
+  {
+   "id": 223,
+   "word": "importance",
+   "zh": "重要性",
+   "wrong": "importence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 224,
+   "word": "distance",
+   "zh": "距离",
+   "wrong": "distence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 225,
+   "word": "entrance",
+   "zh": "入口",
+   "wrong": "entrence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 226,
+   "word": "guidance",
+   "zh": "指导",
+   "wrong": "guidence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 227,
+   "word": "appearance",
+   "zh": "外貌；出现",
+   "wrong": "appearence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 228,
+   "word": "performance",
+   "zh": "表演；表现",
+   "wrong": "performence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 229,
+   "word": "assistance",
+   "zh": "帮助",
+   "wrong": "assistence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 230,
+   "word": "resistance",
+   "zh": "抵抗",
+   "wrong": "resistence",
+   "group": "2.6 -ance → -ence",
+   "type": "suffix"
+  },
+  {
+   "id": 231,
+   "word": "difference",
+   "zh": "不同",
+   "wrong": "differance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 232,
+   "word": "experience",
+   "zh": "经历；经验",
+   "wrong": "experiance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 233,
+   "word": "independence",
+   "zh": "独立",
+   "wrong": "independance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 234,
+   "word": "confidence",
+   "zh": "信心",
+   "wrong": "confidance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 235,
+   "word": "patience",
+   "zh": "耐心",
+   "wrong": "patiance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 236,
+   "word": "evidence",
+   "zh": "证据",
+   "wrong": "evidance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 237,
+   "word": "audience",
+   "zh": "观众",
+   "wrong": "audiance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 238,
+   "word": "sentence",
+   "zh": "句子",
+   "wrong": "sentance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 239,
+   "word": "influence",
+   "zh": "影响",
+   "wrong": "influance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 240,
+   "word": "intelligence",
+   "zh": "智力",
+   "wrong": "intelligance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 241,
+   "word": "silence",
+   "zh": "沉默",
+   "wrong": "silance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 242,
+   "word": "convenience",
+   "zh": "方便",
+   "wrong": "conveniance",
+   "group": "2.7 -ence → -ance",
+   "type": "suffix"
+  },
+  {
+   "id": 244,
+   "word": "assistant",
+   "zh": "助手",
+   "wrong": "assistent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 245,
+   "word": "distant",
+   "zh": "遥远的",
+   "wrong": "distent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 246,
+   "word": "significant",
+   "zh": "重要的",
+   "wrong": "significent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 247,
+   "word": "applicant",
+   "zh": "申请人",
+   "wrong": "applicent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 248,
+   "word": "consultant",
+   "zh": "顾问",
+   "wrong": "consultent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 249,
+   "word": "participant",
+   "zh": "参与者",
+   "wrong": "participent",
+   "group": "2.8 -ant → -ent",
+   "type": "suffix"
+  },
+  {
+   "id": 250,
+   "word": "different",
+   "zh": "不同的",
+   "wrong": "differant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 251,
+   "word": "convenient",
+   "zh": "方便的",
+   "wrong": "conveniant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 252,
+   "word": "efficient",
+   "zh": "高效的",
+   "wrong": "efficiant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 253,
+   "word": "absent",
+   "zh": "缺席的",
+   "wrong": "absant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 254,
+   "word": "present",
+   "zh": "当前的；礼物",
+   "wrong": "presant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 257,
+   "word": "excellent",
+   "zh": "优秀的",
+   "wrong": "excellant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 258,
+   "word": "independent",
+   "zh": "独立的",
+   "wrong": "independant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 259,
+   "word": "permanent",
+   "zh": "永久的",
+   "wrong": "permanant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 260,
+   "word": "ancient",
+   "zh": "古代的",
+   "wrong": "anciant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 261,
+   "word": "urgent",
+   "zh": "紧急的",
+   "wrong": "urgant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 262,
+   "word": "frequent",
+   "zh": "频繁的",
+   "wrong": "frequant",
+   "group": "2.9 -ent → -ant",
+   "type": "suffix"
+  },
+  {
+   "id": 269,
+   "word": "visible",
+   "zh": "可见的",
+   "wrong": "visable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 270,
+   "word": "responsible",
+   "zh": "负责任的",
+   "wrong": "responsable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 271,
+   "word": "terrible",
+   "zh": "可怕的",
+   "wrong": "terrable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 272,
+   "word": "flexible",
+   "zh": "灵活的",
+   "wrong": "flexable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 273,
+   "word": "sensible",
+   "zh": "明智的",
+   "wrong": "sensable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 274,
+   "word": "accessible",
+   "zh": "可到达的",
+   "wrong": "accessable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 275,
+   "word": "incredible",
+   "zh": "难以置信的",
+   "wrong": "incredable",
+   "group": "2.11 -ible → -able",
+   "type": "suffix"
+  },
+  {
+   "id": 277,
+   "word": "careful",
+   "zh": "仔细的",
+   "wrong": "carefull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 278,
+   "word": "helpful",
+   "zh": "有帮助的",
+   "wrong": "helpfull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 279,
+   "word": "useful",
+   "zh": "有用的",
+   "wrong": "usefull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 280,
+   "word": "wonderful",
+   "zh": "精彩的",
+   "wrong": "wonderfull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 281,
+   "word": "successful",
+   "zh": "成功的",
+   "wrong": "successfull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 282,
+   "word": "peaceful",
+   "zh": "和平的",
+   "wrong": "peacefull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 283,
+   "word": "thankful",
+   "zh": "感激的",
+   "wrong": "thankfull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 284,
+   "word": "meaningful",
+   "zh": "有意义的",
+   "wrong": "meaningfull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 285,
+   "word": "hopeful",
+   "zh": "有希望的",
+   "wrong": "hopefull",
+   "group": "2.12 -ful → -full",
+   "type": "suffix"
+  },
+  {
+   "id": 286,
+   "word": "finally",
+   "zh": "最后",
+   "wrong": "finaly",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 287,
+   "word": "usually",
+   "zh": "通常",
+   "wrong": "usualy",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 288,
+   "word": "really",
+   "zh": "真正地",
+   "wrong": "realy",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 289,
+   "word": "carefully",
+   "zh": "仔细地",
+   "wrong": "carefuly",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 290,
+   "word": "truly",
+   "zh": "真正地",
+   "wrong": "truely",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 291,
+   "word": "especially",
+   "zh": "尤其",
+   "wrong": "especialy",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 292,
+   "word": "naturally",
+   "zh": "自然地",
+   "wrong": "naturaly",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 293,
+   "word": "immediately",
+   "zh": "立即",
+   "wrong": "immediatly",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 294,
+   "word": "probably",
+   "zh": "可能",
+   "wrong": "probaly",
+   "group": "2.13 -ly 类常见错拼",
+   "type": "suffix"
+  },
+  {
+   "id": 295,
+   "word": "receive",
+   "zh": "收到",
+   "wrong": "recieve",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 296,
+   "word": "believe",
+   "zh": "相信",
+   "wrong": "beleive",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 297,
+   "word": "achieve",
+   "zh": "实现",
+   "wrong": "acheive",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 298,
+   "word": "friend",
+   "zh": "朋友",
+   "wrong": "freind",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 299,
+   "word": "foreign",
+   "zh": "外国的",
+   "wrong": "foriegn",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 300,
+   "word": "true",
+   "zh": "真实的",
+   "wrong": "ture",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 301,
+   "word": "first",
+   "zh": "第一",
+   "wrong": "frist",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 302,
+   "word": "destroy",
+   "zh": "摧毁",
+   "wrong": "destory",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 303,
+   "word": "Friday",
+   "zh": "星期五",
+   "wrong": "Firday",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 304,
+   "word": "amateur",
+   "zh": "业余的",
+   "wrong": "amature",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 305,
+   "word": "government",
+   "zh": "政府",
+   "wrong": "goverment",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 306,
+   "word": "environment",
+   "zh": "环境",
+   "wrong": "enviroment",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 307,
+   "word": "environmental",
+   "zh": "环境的",
+   "wrong": "enviromental",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 308,
+   "word": "February",
+   "zh": "二月",
+   "wrong": "Febuary",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 309,
+   "word": "Wednesday",
+   "zh": "星期三",
+   "wrong": "Wensday",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 310,
+   "word": "committee",
+   "zh": "委员会",
+   "wrong": "comittee",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 311,
+   "word": "guarantee",
+   "zh": "保证",
+   "wrong": "guarentee",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 312,
+   "word": "dilemma",
+   "zh": "困境",
+   "wrong": "dilema",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 313,
+   "word": "opportunity",
+   "zh": "机会",
+   "wrong": "oppurtunity",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 314,
+   "word": "succeed",
+   "zh": "成功",
+   "wrong": "suceed",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 315,
+   "word": "develop",
+   "zh": "发展",
+   "wrong": "develope",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 316,
+   "word": "habit",
+   "zh": "习惯",
+   "wrong": "habbit",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 317,
+   "word": "proud",
+   "zh": "自豪的",
+   "wrong": "pround",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 318,
+   "word": "modern",
+   "zh": "现代的",
+   "wrong": "mordern",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 319,
+   "word": "until",
+   "zh": "直到",
+   "wrong": "untill",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 320,
+   "word": "souvenir",
+   "zh": "纪念品",
+   "wrong": "souvenire",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 321,
+   "word": "similar",
+   "zh": "相似的",
+   "wrong": "similiar",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 322,
+   "word": "necessary",
+   "zh": "必要的",
+   "wrong": "neccessary",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 323,
+   "word": "accommodate",
+   "zh": "容纳",
+   "wrong": "accomodate",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 324,
+   "word": "recommend",
+   "zh": "推荐",
+   "wrong": "recomend",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 325,
+   "word": "separate",
+   "zh": "分开",
+   "wrong": "seperate",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 326,
+   "word": "definitely",
+   "zh": "肯定地",
+   "wrong": "definately",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 327,
+   "word": "because",
+   "zh": "因为",
+   "wrong": "becuase",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 328,
+   "word": "beautiful",
+   "zh": "美丽的",
+   "wrong": "beatiful",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 329,
+   "word": "restaurant",
+   "zh": "餐馆",
+   "wrong": "restarant",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 330,
+   "word": "tomorrow",
+   "zh": "明天",
+   "wrong": "tommorow",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 331,
+   "word": "library",
+   "zh": "图书馆",
+   "wrong": "libary",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 332,
+   "word": "familiar",
+   "zh": "熟悉的",
+   "wrong": "familar",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
+  },
+  {
+   "id": 333,
+   "word": "explanation",
+   "zh": "解释",
+   "wrong": "explaination",
+   "group": "2.14 高频经典拼错",
+   "type": "classic"
   }
  ],
  "correctWords": [],
- "confusables": []
+ "confusables": [
+  {
+   "id": 334,
+   "wordA": "aboard",
+   "zhA": "在船/飞机上",
+   "wordB": "abroad",
+   "zhB": "在国外"
+  },
+  {
+   "id": 335,
+   "wordA": "adapt",
+   "zhA": "适应；改编",
+   "wordB": "adopt",
+   "zhB": "采纳；收养"
+  },
+  {
+   "id": 336,
+   "wordA": "affect",
+   "zhA": "影响(v.)",
+   "wordB": "effect",
+   "zhB": "效果(n.)"
+  },
+  {
+   "id": 337,
+   "wordA": "altitude",
+   "zhA": "高度；海拔",
+   "wordB": "attitude",
+   "zhB": "态度"
+  },
+  {
+   "id": 338,
+   "wordA": "along",
+   "zhA": "沿着",
+   "wordB": "alone",
+   "zhB": "独自的"
+  },
+  {
+   "id": 339,
+   "wordA": "ambiguous",
+   "zhA": "模棱两可的",
+   "wordB": "ambitious",
+   "zhB": "有雄心的"
+  },
+  {
+   "id": 340,
+   "wordA": "angle",
+   "zhA": "角度",
+   "wordB": "angel",
+   "zhB": "天使"
+  },
+  {
+   "id": 341,
+   "wordA": "ankle",
+   "zhA": "脚踝",
+   "wordB": "angle",
+   "zhB": "角度"
+  },
+  {
+   "id": 342,
+   "wordA": "appeal",
+   "zhA": "呼吁；吸引",
+   "wordB": "appear",
+   "zhB": "出现"
+  },
+  {
+   "id": 343,
+   "wordA": "attach",
+   "zhA": "附属；贴",
+   "wordB": "attack",
+   "zhB": "攻击"
+  },
+  {
+   "id": 344,
+   "wordA": "board",
+   "zhA": "板；上船",
+   "wordB": "broad",
+   "zhB": "宽阔的"
+  },
+  {
+   "id": 345,
+   "wordA": "bought",
+   "zhA": "buy 的过去式",
+   "wordB": "brought",
+   "zhB": "bring 的过去式"
+  },
+  {
+   "id": 346,
+   "wordA": "breath",
+   "zhA": "呼吸(n.)",
+   "wordB": "breathe",
+   "zhB": "呼吸(v.)"
+  },
+  {
+   "id": 347,
+   "wordA": "capital",
+   "zhA": "首都；资本",
+   "wordB": "captain",
+   "zhB": "船长；队长"
+  },
+  {
+   "id": 348,
+   "wordA": "change",
+   "zhA": "改变；零钱",
+   "wordB": "charge",
+   "zhB": "收费；充电"
+  },
+  {
+   "id": 349,
+   "wordA": "clean",
+   "zhA": "干净的",
+   "wordB": "clear",
+   "zhB": "清楚的"
+  },
+  {
+   "id": 350,
+   "wordA": "colleague",
+   "zhA": "同事",
+   "wordB": "college",
+   "zhB": "大学"
+  },
+  {
+   "id": 351,
+   "wordA": "compete",
+   "zhA": "竞争",
+   "wordB": "complete",
+   "zhB": "完成"
+  },
+  {
+   "id": 352,
+   "wordA": "conservation",
+   "zhA": "保护；保存",
+   "wordB": "conversation",
+   "zhB": "对话"
+  },
+  {
+   "id": 353,
+   "wordA": "circle",
+   "zhA": "圆圈",
+   "wordB": "cycle",
+   "zhB": "骑自行车；循环"
+  },
+  {
+   "id": 354,
+   "wordA": "couch",
+   "zhA": "长沙发",
+   "wordB": "coach",
+   "zhB": "教练；长途车"
+  },
+  {
+   "id": 355,
+   "wordA": "dessert",
+   "zhA": "甜点",
+   "wordB": "desert",
+   "zhB": "沙漠；抛弃"
+  },
+  {
+   "id": 356,
+   "wordA": "drive",
+   "zhA": "驾驶",
+   "wordB": "dive",
+   "zhB": "跳水"
+  },
+  {
+   "id": 357,
+   "wordA": "dust",
+   "zhA": "灰尘",
+   "wordB": "dusk",
+   "zhB": "黄昏"
+  },
+  {
+   "id": 358,
+   "wordA": "expect",
+   "zhA": "期望",
+   "wordB": "except",
+   "zhB": "除…之外"
+  },
+  {
+   "id": 359,
+   "wordA": "expand",
+   "zhA": "扩大",
+   "wordB": "expend",
+   "zhB": "花费"
+  },
+  {
+   "id": 360,
+   "wordA": "quiet",
+   "zhA": "安静的",
+   "wordB": "quite",
+   "zhB": "相当；非常"
+  },
+  {
+   "id": 361,
+   "wordA": "through",
+   "zhA": "穿过",
+   "wordB": "thorough",
+   "zhB": "彻底的"
+  },
+  {
+   "id": 362,
+   "wordA": "price",
+   "zhA": "价格",
+   "wordB": "prize",
+   "zhB": "奖品"
+  },
+  {
+   "id": 363,
+   "wordA": "quality",
+   "zhA": "质量",
+   "wordB": "quantity",
+   "zhB": "数量"
+  },
+  {
+   "id": 364,
+   "wordA": "beside",
+   "zhA": "在…旁边",
+   "wordB": "besides",
+   "zhB": "除…之外还有"
+  },
+  {
+   "id": 365,
+   "wordA": "cook",
+   "zhA": "做饭；厨师",
+   "wordB": "cooker",
+   "zhB": "厨具"
+  },
+  {
+   "id": 366,
+   "wordA": "physicist",
+   "zhA": "物理学家",
+   "wordB": "physician",
+   "zhB": "内科医生"
+  },
+  {
+   "id": 367,
+   "wordA": "seize",
+   "zhA": "抓住",
+   "wordB": "size",
+   "zhB": "尺寸"
+  },
+  {
+   "id": 368,
+   "wordA": "sweet",
+   "zhA": "甜的",
+   "wordB": "sweat",
+   "zhB": "汗水"
+  },
+  {
+   "id": 369,
+   "wordA": "sigh",
+   "zhA": "叹息",
+   "wordB": "sign",
+   "zhB": "标志；签名"
+  },
+  {
+   "id": 370,
+   "wordA": "rise",
+   "zhA": "上升(vi.)",
+   "wordB": "raise",
+   "zhB": "举起(vt.)"
+  },
+  {
+   "id": 371,
+   "wordA": "lose",
+   "zhA": "失去",
+   "wordB": "loose",
+   "zhB": "松的"
+  },
+  {
+   "id": 372,
+   "wordA": "weather",
+   "zhA": "天气",
+   "wordB": "whether",
+   "zhB": "是否"
+  },
+  {
+   "id": 373,
+   "wordA": "principal",
+   "zhA": "校长；主要的",
+   "wordB": "principle",
+   "zhB": "原则"
+  },
+  {
+   "id": 374,
+   "wordA": "personal",
+   "zhA": "个人的",
+   "wordB": "personnel",
+   "zhB": "全体人员"
+  },
+  {
+   "id": 375,
+   "wordA": "succeed",
+   "zhA": "成功",
+   "wordB": "success",
+   "zhB": "成功(n.)"
+  },
+  {
+   "id": 376,
+   "wordA": "wonder",
+   "zhA": "想知道；奇迹",
+   "wordB": "wander",
+   "zhB": "漫步"
+  },
+  {
+   "id": 377,
+   "wordA": "contract",
+   "zhA": "合同",
+   "wordB": "contrast",
+   "zhB": "对比"
+  },
+  {
+   "id": 378,
+   "wordA": "mental",
+   "zhA": "精神的",
+   "wordB": "metal",
+   "zhB": "金属"
+  },
+  {
+   "id": 379,
+   "wordA": "form",
+   "zhA": "形式；表格",
+   "wordB": "from",
+   "zhB": "从"
+  },
+  {
+   "id": 380,
+   "wordA": "though",
+   "zhA": "虽然",
+   "wordB": "thought",
+   "zhB": "想法"
+  },
+  {
+   "id": 381,
+   "wordA": "cloth",
+   "zhA": "布料",
+   "wordB": "clothes",
+   "zhB": "衣服"
+  },
+  {
+   "id": 382,
+   "wordA": "later",
+   "zhA": "后来",
+   "wordB": "latter",
+   "zhB": "后者"
+  },
+  {
+   "id": 383,
+   "wordA": "hard",
+   "zhA": "努力地；硬的",
+   "wordB": "hardly",
+   "zhB": "几乎不"
+  },
+  {
+   "id": 384,
+   "wordA": "near",
+   "zhA": "近的",
+   "wordB": "nearly",
+   "zhB": "几乎"
+  },
+  {
+   "id": 385,
+   "wordA": "most",
+   "zhA": "最多",
+   "wordB": "mostly",
+   "zhB": "主要地"
+  },
+  {
+   "id": 386,
+   "wordA": "cloth",
+   "zhA": "布料",
+   "wordB": "clothing",
+   "zhB": "衣物"
+  }
+ ]
 }
