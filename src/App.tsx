@@ -10,7 +10,7 @@ import { UpdatesPage } from "@/platform/UpdatesPage";
 import { MyPage } from "@/platform/MyPage";
 import { DailyPage } from "@/platform/DailyPage";
 import { HuaPage } from "@/games/hlgx/HuaPage";
-import { RankPage } from "@/platform/RankPage";
+import { LegacyRankRedirect, RankPage } from "@/platform/RankPage";
 import { YlgyPage } from "@/games/ylgy/YlgyPage";
 import { FlglPage } from "@/games/flgl/FlglPage";
 import { PlgpPage } from "@/games/plgp/PlgpPage";
@@ -34,7 +34,9 @@ export default function App() {
                 <Route path="/feedback" element={<FeedbackPage />} />
                 <Route path="/thanks" element={<ThanksPage />} />
                 <Route path="/hlgx/hua" element={<HuaPage />} />
-                <Route path="/hlgx/rank" element={<RankPage />} />
+                <Route path="/rank" element={<RankPage />} />
+                <Route path="/rank/:game" element={<RankPage />} />
+                <Route path="/hlgx/rank" element={<LegacyRankRedirect />} />
                 <Route path="/ylgy" element={<YlgyPage />} />
                 {/* v1.4.9: 缩写改名 ws→ylgy, 旧链接 /ws 重定向兼容 */}
                 <Route path="/ws" element={<Navigate to="/ylgy" replace />} />

@@ -1,10 +1,10 @@
 /*
- * 化了个学 · 排行榜 (/hlgx/rank)
+ * 排行榜页面 (/rank/:game, 如 /rank/hlgx、/rank/ylgy; 旧 /hlgx/rank?game=xxx 自动跳转)
  * 只读展示: 难度切换 / 排序规则说明(可折叠)/ 桌面表格 + 移动端卡片
  * 管理功能(清榜/删除)已全部移入 /admin, 本页不提供任何管理入口
  */
 import { useEffect, useState } from "react";
-import { useSearchParams , Link } from "react-router";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { LevelNav } from "./LevelNav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -70,15 +70,26 @@ const PLGP_MODES = FLGL_MODES;
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
-export function RankPage() {
+/** 旧排行榜地址 /hlgx/rank[?game=xxx] → 新地址 /rank/<游戏缩写> 的兼容跳转 */
+export function LegacyRankRedirect() {
     const [searchParams] = useSearchParams();
-    // v2.4.2+: 支持 ?game=ylgy|hlgx|clgz|flgl|plgp 直达对应游戏榜单(结算页「查看排行榜」直达)
-    // v1.4.9: 缩写 ws→ylgy 改名, 旧参数 ?game=ws 兼容映射到 ylgy
-    const [game, setGame] = useState<GameKey>(() => {
-        const g = searchParams.get("game");
-        return g === "ylgy" || g === "ws" ? "ylgy" : g === "clgz" ? "clgz" : g === "flgl" ? "flgl" : g === "plgp" ? "plgp" : g === "llgs" ? "llgs" : g === "mlgx" ? "mlgx" : "hlgx";
-    });
-    const [curMode, setCurMode] = useState<string>("normal");
+    const raw = searchParams.get("game") ?? "hlgx";
+    const g = raw === "ws" ? "ylgy" : raw;
+    const key = GAMES.some((x) => x.key === g) ? g : "hlgx";
+    return <Navigate to={`/rank/${key}`} replace />;
+}
+
+export function RankPage() {
+    const { game: gameParam } = useParams<{ game?: string }>();
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+    // v2.11.2: 排行榜地址改为 /rank/<游戏缩写> (ps.lingben.top/rank/ylgy);
+    // 旧 /hlgx/rank?game=xxx 走 LegacyRankRedirect 兼容跳转; /rank 无参数默认 hlgx
+    const rawGame = gameParam ?? searchParams.get("game") ?? "hlgx";
+    const g0 = rawGame === "ws" ? "ylgy" : rawGame;
+    const game: GameKey = GAMES.some((x) => x.key === g0) ? (g0 as GameKey) : "hlgx";
+    const [curMode, setCurMode] = useState<string>(() => (game === "clgz" ? "all" : "normal"));
+    useEffect(() => { setCurMode(game === "clgz" ? "all" : "normal"); }, [game]);
     const [curPlatform, setCurPlatform] = useState<Platform>(() => detectPlatform());
     const [entries, setEntries] = useState<RankEntry[] | null>(null);
     const [showRules, setShowRules] = useState(false);
@@ -99,8 +110,7 @@ export function RankPage() {
     }, [game, curMode, curPlatform]);
 
     const switchGame = (g: GameKey) => {
-        setGame(g);
-        setCurMode(g === "clgz" ? "all" : "normal");
+        if (g !== game) navigate(`/rank/${g}`);
     };
 
     const rule = game === "ylgy"

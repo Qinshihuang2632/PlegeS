@@ -54,7 +54,7 @@ check("GET /admin/api/auth me → 200", me.status === 200 && me.data?.actor === 
 
 console.log("\n== 页面与静态资源 ==");
 {
-    for (const p of ["/", "/hlgx/hua", "/hlgx/rank", "/admin/login"]) {
+    for (const p of ["/", "/hlgx/hua", "/rank/hlgx", "/rank/ylgy", "/admin/login"]) {
         const r = await get(p);
         check(`GET ${p} → 200`, r.status === 200, `(实际 ${r.status})`);
     }

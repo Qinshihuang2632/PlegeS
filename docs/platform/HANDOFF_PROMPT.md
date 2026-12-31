@@ -44,7 +44,7 @@ Vitest(当前 186 项测试全绿;Windows 下必须加 --pool=forks)
 
 ```
 src/
-├── App.tsx                   # 游戏路由(/ /hlgx/hua /hlgx/rank /ylgy /clgz /flgl /plgp /llgs /mlgx; /ws 重定向)
+├── App.tsx                   # 游戏路由(/ /hlgx/hua /rank/:game(旧 /hlgx/rank 跳转) /ylgy /clgz /flgl /plgp /llgs /mlgx; /ws 重定向)
 ├── version.ts                # APP_VERSION + PLATFORM_VERSION
 ├── games/                    # 七款游戏(各自 core 纯逻辑 + 页面 + Rules + version.ts)
 │   ├── hlgx/                 # 化了个学: core.ts 棋盘/消除; HuaPage / GameRules / useGame /

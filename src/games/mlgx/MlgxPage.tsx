@@ -290,7 +290,7 @@ export function MlgxPage() {
                     )}
                     <IdBindHint />
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
-                        <Button asChild variant="outline"><Link to="/hlgx/rank?game=mlgx">查看排行榜</Link></Button>
+                        <Button asChild variant="outline"><Link to="/rank/mlgx">查看排行榜</Link></Button>
                         <Button onClick={() => restart()}>再来一局</Button>
                     </div>
                 </div>

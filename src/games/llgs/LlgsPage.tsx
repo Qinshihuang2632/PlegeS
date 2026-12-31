@@ -434,7 +434,7 @@ export function LlgsPage() {
                             </>
                         ) : (
                             <>
-                                <Button asChild variant="outline"><Link to="/hlgx/rank?game=llgs">查看排行榜</Link></Button>
+                                <Button asChild variant="outline"><Link to="/rank/llgs">查看排行榜</Link></Button>
                                 <Button onClick={() => start(mode)}>再来一局</Button>
                             </>
                         )}

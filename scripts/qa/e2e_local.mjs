@@ -68,8 +68,8 @@ check("页面 / 为 React 大厅(root 挂载点)", r.text.includes("id=\"root\""
 r = await get("/hlgx/hua");
 check("页面 /hlgx/hua 返回 200 (SPA 路由)", r.status === 200, "status " + r.status);
 
-r = await get("/hlgx/rank");
-check("页面 /hlgx/rank 返回 200 (SPA 路由)", r.status === 200, "status " + r.status);
+r = await get("/rank/hlgx");
+check("页面 /rank/hlgx 返回 200 (SPA 路由)", r.status === 200, "status " + r.status);
 
 r = await get("/admin/dashboard");
 check("页面 /admin/dashboard 返回 200 (管理 SPA 路由)", r.status === 200, "status " + r.status);

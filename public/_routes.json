@@ -4,6 +4,8 @@
     "/hlgx/api/*",
     "/hlgx/hua",
     "/hlgx/rank",
+    "/rank",
+    "/rank/*",
     "/ylgy/api/*",
     "/ylgy",
     "/ws",

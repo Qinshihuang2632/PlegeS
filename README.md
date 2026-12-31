@@ -87,13 +87,13 @@ npm run deploy       # = npm run build && wrangler pages deploy dist --branch=ma
 
 | 路径 | 处理方式 |
 |---|---|
-| `/`、`/hlgx/hua`、`/hlgx/rank` | 游戏 SPA(React Router;深层链接由 `functions/[[path]].js` 回退) |
+| `/`、`/hlgx/hua`、`/rank/:game`(旧 `/hlgx/rank` 自动跳转) | 游戏 SPA(React Router;深层链接由 `functions/[[path]].js` 回退) |
 | `/admin/*` | 管理后台 SPA(登录保护) |
 | `/hlgx/api/*`、`/admin/api/*` | Pages Functions(见 `public/_routes.json`) |
 | 未知 API 路径 | 404(不落入 SPA) |
 | 其他未知路径 | 404 页 |
 
-`public/_routes.json` 只把 `/hlgx/api/*`、`/hlgx/hua`、`/hlgx/rank`、`/admin/*` 交给 Functions,
+`public/_routes.json` 只把 `/hlgx/api/*`、`/hlgx/hua`、`/rank`、`/rank/*`、`/hlgx/rank`(兼容跳转)、`/admin/*` 交给 Functions,
 静态资源零函数开销。
 
 ## 管理后台

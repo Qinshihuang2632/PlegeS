@@ -375,7 +375,7 @@ export function PlgpPage() {
                     </div>
                     <div className="flex items-center justify-center gap-2">
                         <Button variant="outline" size="sm" onClick={() => setRulesOpen(true)}>玩法介绍</Button>
-                        <Button asChild variant="ghost" size="sm"><Link to="/hlgx/rank?game=plgp">查看排行榜</Link></Button>
+                        <Button asChild variant="ghost" size="sm"><Link to="/rank/plgp">查看排行榜</Link></Button>
                     </div>
                 </div>
             )}
@@ -551,7 +551,7 @@ export function PlgpPage() {
                     )}
                     <IdBindHint />
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
-                        <Button asChild variant="outline"><Link to="/hlgx/rank?game=plgp">查看排行榜</Link></Button>
+                        <Button asChild variant="outline"><Link to="/rank/plgp">查看排行榜</Link></Button>
                         <Button onClick={() => start(mode)}>再来一局</Button>
                     </div>
                 </div>

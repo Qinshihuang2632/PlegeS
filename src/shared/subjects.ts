@@ -59,7 +59,7 @@ export const SUBJECTS: SubjectDef[] = [
     },
     {
         key: "chemistry", name: "化学", blurb: "物质消除 · 配平 · 分类",
-        links: [{ title: "物质图鉴", to: "/hlgx/atlas" }, { title: "查看排行榜", to: "/hlgx/rank" }],
+        links: [{ title: "物质图鉴", to: "/hlgx/atlas" }, { title: "查看排行榜", to: "/rank/hlgx" }],
         games: [
             {
                 title: "化了个学",

@@ -755,7 +755,7 @@ export function YlgyPage() {
                                     <Button variant="secondary" onClick={() => void submitScore(game, result.time)}>重试提交</Button>
                                 )}
                                 <Button asChild variant="outline" onClick={() => setResult(null)}>
-                                    <Link to="/hlgx/rank?game=ylgy">查看排行榜</Link>
+                                    <Link to="/rank/ylgy">查看排行榜</Link>
                                 </Button>
                                 <Button onClick={() => newGame(curMode)}>再来一局</Button>
                             </div>

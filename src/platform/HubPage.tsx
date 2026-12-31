@@ -79,7 +79,7 @@ export function HubPage() {
             */}
             <nav className="mt-5 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                 <Button asChild variant="secondary" size="lg">
-                    <Link to="/hlgx/rank">排行榜</Link>
+                    <Link to="/rank/hlgx">排行榜</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
                     <Link to="/rules">玩法介绍</Link>
