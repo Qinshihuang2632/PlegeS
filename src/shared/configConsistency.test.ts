@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DAILY_GAMES, DAILY_MODES } from "./daily";
-import { UPDATE_ITEMS, LATEST_UPDATES } from "./updateNotice";
+import { UPDATE_ITEMS, LATEST_UPDATES, CURRENT_VERSION } from "./updateNotice";
 import { maxLettersFor, HINT_LIMIT as YLGY_HINT, MEANING_HINT_LIMIT } from "@/games/ylgy/core";
 import { ROUND_CARDS_OF, HINT_LIMIT as LLGS_HINT } from "@/games/llgs/core";
 import { ROUND_TOTAL as FLGL_ROUND } from "@/games/flgl/core";
@@ -130,7 +130,18 @@ describe("排行榜通用限值七款游戏一致", () => {
 });
 
 describe("玩家更新日志版本映射完整", () => {
-    it("UPDATE_ITEMS 的每条都能通过版本过滤(否则新条目会被静默丢弃)", () => {
+    it("每条 version 必须等于该 tag 当前版本(发布号写死; 升版本忘重写/残留旧条目会在此拦截)", () => {
+        expect(UPDATE_ITEMS.length).toBeGreaterThan(0);
+        for (const it of UPDATE_ITEMS) {
+            expect(CURRENT_VERSION[it.tag], `未知 tag: ${it.tag}`).toBeTruthy();
+            expect(it.version, `${it.tag}: ${it.text.slice(0, 20)}`).toBe(CURRENT_VERSION[it.tag]);
+        }
         expect(LATEST_UPDATES.length).toBe(UPDATE_ITEMS.length);
+    });
+
+    it("本批更新条目文案非空且不重复", () => {
+        const texts = UPDATE_ITEMS.map((i) => i.text.trim());
+        expect(texts.every((t) => t.length > 0)).toBe(true);
+        expect(new Set(texts).size).toBe(texts.length);
     });
 });
