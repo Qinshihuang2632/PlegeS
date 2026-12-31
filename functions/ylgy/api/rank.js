@@ -17,7 +17,7 @@ const SUBMIT_TTL = 3;             // v2.9.18: 统一 3 秒 —— 只防连点/�
 const RANK_LIMIT = 200;     // 单难度榜单条目上限
 const KEY_PREFIX = "ylgy:";   // KV 键前缀(与化了个学榜单分离)
 /* 成绩物理上限(v2.8.0): fills ≤ 总字母数(词数×词长); tools ≤ 填空提示2 + 含义提示1 */
-const FILLS_MAX = { easy: 32, normal: 60, hard: 78 };   // v1.7.0: 词数×该难度最长词(简单 4×8 / 标准 6×10 / 困难 6×13), 与 core.ts maxLettersFor 一致
+const FILLS_MAX = { easy: 32, normal: 60, hard: 72 };   // v1.7.0: 词数×该难度最长词(简单 4×8 / 标准 6×10 / 困难 6×12), 与 core.ts maxLettersFor 一致
 const TOOLS_MAX = 3;
 
 async function loadMode(env, mode) {

@@ -7,7 +7,7 @@
  *   生成器自算标准答案, 挖空后经回溯求解器验证「唯一解」, 无逻辑漏洞。
  *   校验按横行纵列: 每个词(水平/垂直)填满时校验是否为词库单词, 非法扣血。
  *   生成保证: 每个词都与已放词交叉共享至少 1 格(全图连通), 且边界框受各难度
- *   maxDim 约束(简单 8 / 标准 10 / 困难 13), 图形紧凑不撑爆界面。
+ *   maxDim 约束(简单 8 / 标准 10 / 困难 12), 图形紧凑不撑爆界面。
  *   v1.7.0: 词库扩充到 6–13 字母派生词/复合词, 难度按「词长 × 词频 × 提示量」分层,
  *   生成用加权选词控制各难度词长构成(见 wordWeightFor), 仍完全由注入的 rng 驱动。
  *   生成只用「有释义的词」, 保证对局内每个词都能在结算页查看词性与释义。
@@ -17,8 +17,7 @@
  *       简单 4 词(4 字母高频为主 + 少量 5 字母/简单长词; 首词全提示 known=99, 其余留 2–3 字母;
  *                至少 1 交叉格被挖且总空 ≥4)/ maxDim 8
  *       标准 6 词(5 字母 + 约 1/3 的 6–9 字母派生/复合词; 2 全提示 + 2 留 3 字母 + 2 留 2 字母)/ maxDim 10
- *       困难 6 词(7–13 字母长词派生/复合词 ≥60% + 抽象 5 字母难词; 只留 1–2 个已知字母)/ maxDim 13
- *       (v1.7.0 词库含 international 13 字母, 困难 maxDim 随之提到 13; 原有唯一解保证不变)
+ *       困难 6 词(7–12 字母长词派生/复合词 ≥60% + 抽象 5 字母难词; 只留 1–2 个已知字母)/ maxDim 12
  */
 import { YLGY_WORDS, YLGY_WORDS_HARD, YLGY_LONG_WORDS } from "./words";
 import { YLGY_MEANINGS } from "./meanings";
@@ -29,7 +28,7 @@ export const YLGY_DIFFICULTIES = {
     // known = 每词已知字母下限; 超过词长时由 min(known, word.length) 处理 → 99 表示该词全提示不挖
     easy:   { label: "简单", words: 4, known: [99, 3, 2, 2], maxDim: 8 },
     normal: { label: "标准", words: 6, known: [5, 5, 3, 3, 2, 2], maxDim: 10 },
-    hard:   { label: "困难", words: 6, known: [2, 2, 2, 1, 1, 1], maxDim: 13 },
+    hard:   { label: "困难", words: 6, known: [2, 2, 2, 1, 1, 1], maxDim: 12 },
 } as const;
 export type YlgyMode = keyof typeof YLGY_DIFFICULTIES;
 
@@ -86,7 +85,7 @@ export function wordWeightFor(mode: YlgyMode, word: string): number {
         if (LONG_POOL_SETS.normal.has(word)) return 12;  // 46 长词 ×12 抵消长词交叉位少 → 实测约 1/3
         return 1;
     }
-    if (LONG_POOL_SETS.hard.has(word)) return 75;        // 47 长词 ×75 抵消长词交叉位少 → 实测 ≥60%
+    if (LONG_POOL_SETS.hard.has(word)) return 75;        // 46 长词 ×75 抵消长词交叉位少 → 实测 ≥60%
     return 1;
 }
 

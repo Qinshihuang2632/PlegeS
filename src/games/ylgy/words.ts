@@ -339,7 +339,8 @@ export const YLGY_WORDS_HARD: string[] = [
  * 长词 / 复合词词池(v1.7.0, 2026-12-31 按 docs/ylgy/ylgy_bank_review.docx 用户批注新增)
  * 来源: 用户批注通过的新增长单词候选(派生词 76 个) + 重新挑选的复合词:
  *   - 旧 10 个简单复合词仅保留 weekend / keyboard / birthday 于简单池;
- *   - 其余替换为 outcome/earthquake/headquarters/nevertheless 等更有难度的复合词。
+ *   - 其余替换为 outcome/earthquake/headquarters/nevertheless 等更有难度的复合词;
+ *   - international(13 字母)按用户 2026-12-31 指示删除 —— 避免破坏网格布局/移动端可读性。
  * 注意: 已删除 supermarket / unhappy(用户批注【删】)。
  */
 export const YLGY_LONG_WORDS: { easy: string[]; normal: string[]; hard: string[] } = {
@@ -360,7 +361,7 @@ export const YLGY_LONG_WORDS: { easy: string[]; normal: string[]; hard: string[]
     "celebration", "translation", "organization", "imagination", "introduction", "description", "discussion",
     "expression", "permission", "conclusion", "television", "protection", "development", "government",
     "environment", "achievement", "improvement", "arrangement", "management", "successful", "meaningful",
-    "comfortable", "reasonable", "responsible", "disadvantage", "impossible", "understand", "international",
+    "comfortable", "reasonable", "responsible", "disadvantage", "impossible", "understand",
     "immediately", "especially", "wheelchair", "motherland", "throughout", "countryside", "sightseeing",
     "underground", "breakthrough", "headquarters", "thunderstorm", "nevertheless",
     ],

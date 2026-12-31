@@ -69,8 +69,8 @@ describe("词库(课标及衍生)", () => {
         expect(YLGY_LONG_WORDS.easy).toContain("unable");
         expect(YLGY_LONG_WORDS.normal).toContain("education");
         expect(YLGY_LONG_WORDS.hard).toContain("information");
-        expect(YLGY_LONG_WORDS.hard).toContain("international");
-        expect(YLGY_LONG_WORDS.hard).toContain("headquarters"); // 新复合词
+                expect(YLGY_LONG_WORDS.hard).toContain("headquarters"); // 新复合词
+        expect(all).not.toContain("international");           // 13 字母破坏布局, 已删
     });
 });
 
@@ -199,7 +199,7 @@ describe("游戏流程", () => {
         expect(YLGY_DIFFICULTIES.hard.known).toEqual([2, 2, 2, 1, 1, 1]);
         expect(YLGY_DIFFICULTIES.easy.maxDim).toBe(8);
         expect(YLGY_DIFFICULTIES.normal.maxDim).toBe(10);
-        expect(YLGY_DIFFICULTIES.hard.maxDim).toBe(13);     // 含 13 字母 international
+        expect(YLGY_DIFFICULTIES.hard.maxDim).toBe(12);     // 最长词 12 字母(13 字母 international 已按用户指示删除)
         for (const mode of ["easy", "normal", "hard"] as const)
             expect(YLGY_DIFFICULTIES[mode].known.every(k => k >= 1)).toBe(true);
     });

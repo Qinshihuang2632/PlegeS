@@ -57,7 +57,6 @@ export const YLGY_MEANINGS_LONG: Record<string, { pos: string; zh: string }[]> =
     "impossible": [{ pos: "adj.", zh: "不可能的" }],
     "improvement": [{ pos: "n.", zh: "改善" }],
     "information": [{ pos: "n.", zh: "信息" }],
-    "international": [{ pos: "adj.", zh: "国际的" }],
     "interrupt": [{ pos: "v.", zh: "打断" }],
     "interview": [{ pos: "n.", zh: "面试;采访" }, { pos: "v.", zh: "面试;采访" }],
     "introduction": [{ pos: "n.", zh: "介绍" }],
