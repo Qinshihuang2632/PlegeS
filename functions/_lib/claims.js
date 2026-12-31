@@ -130,6 +130,34 @@ export async function scanNameRecords(env, slug, uid) {
     return out;
 }
 
+/**
+ * 列出「尚未被申领」的昵称选项(挂机/认领界面展示用):
+ *   条件: 该昵称在任意榜单里还有无 uid 的记录(未归属任何人), 且未被绑定(pname)到任何账号,
+ *          且不在 excludeSlugs(自己的主昵称 / 自己已有待审核申请的目标)里。
+ * 返回 [{ name, count }] —— count 为该昵称尚未被申领的记录条数, 按条数降序/昵称排序。
+ */
+export async function listClaimableNames(env, boundSlugs, excludeSlugs) {
+    const map = new Map();
+    for (const slot of RANK_SLOTS) {
+        const raw = await env.RANKINGS.get(slot.k);
+        if (!raw) continue;
+        let arr = null;
+        try { arr = JSON.parse(raw); } catch { continue; }
+        if (!Array.isArray(arr)) continue;
+        for (const e of arr) {
+            if (!e || e.uid) continue;                       // 已有 uid 的记录已被申领
+            const nm = String(e.name ?? "").trim();
+            if (!nm) continue;
+            const slug = nameSlug(nm);
+            if (!slug || boundSlugs.has(slug) || excludeSlugs.has(slug)) continue;
+            const cur = map.get(slug) ?? { name: nm, count: 0 };
+            cur.count += 1;
+            map.set(slug, cur);
+        }
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh"));
+}
+
 /** 校验审批提交的记录标识是否在允许的榜单键内 */
 export function validSlot(k) {
     return SLOT_BY_KEY.get(String(k ?? ""));

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PLATFORM_VERSION } from "@/version";
+import { cn } from "@/lib/utils";
 import { LevelNav } from "./LevelNav";
 import { useEffect } from "react";
 import {
@@ -26,6 +27,7 @@ interface ClaimRequest {
     status: "pending" | "approved" | "rejected";
     createdAt: number; reviewedAt: number | null; msg: string; boundCount: number;
 }
+interface ClaimOption { name: string; count: number }
 const MODE_NAME: Record<string, string> = { easy: "简单", normal: "标准", challenge: "困难", hard: "困难", extreme: "挑战", all: "全部" };
 /** 我的成绩单行文案: 如「手游排名1/27，25s」「端游排名无」(两榜分开排名, 分别显示) */
 function fmtPlatformRank(label: "手游" | "端游", r: PlatformScore | null): string {
@@ -44,7 +46,8 @@ export function MyPage() {
     const [scores, setScores] = useState<MyScore[] | null>(null);
     const [scoresBusy, setScoresBusy] = useState(false);
     const [claims, setClaims] = useState<ClaimRequest[] | null>(null);
-    const [claimTarget, setClaimTarget] = useState("");
+    const [claimOptions, setClaimOptions] = useState<ClaimOption[] | null>(null);
+    const [selectedClaims, setSelectedClaims] = useState<Set<string>>(new Set());
     const [claimNote, setClaimNote] = useState("");
     const [claimBusy, setClaimBusy] = useState(false);
     const [claimMsg, setClaimMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -98,25 +101,35 @@ export function MyPage() {
 
     /* 认领申请(多昵称记录, 审核制) */
     const loadClaims = async (p: PlayerProfile) => {
-        if (!p.code) { setClaims([]); return; }
+        if (!p.code) { setClaims([]); setClaimOptions([]); setSelectedClaims(new Set()); return; }
         try {
             const res = await fetch(`/api/claims?code=${encodeURIComponent(p.code)}`);
             const d = await res.json().catch(() => null);
             setClaims((d?.requests ?? []) as ClaimRequest[]);
-        } catch { setClaims([]); }
+            setClaimOptions((d?.options ?? []) as ClaimOption[]);
+        } catch { setClaims([]); setClaimOptions([]); }
+        setSelectedClaims(new Set());
+    };
+
+    const toggleClaim = (name: string) => {
+        setSelectedClaims((prev) => {
+            const next = new Set(prev);
+            if (next.has(name)) next.delete(name); else next.add(name);
+            return next;
+        });
     };
 
     const doClaimRequest = async () => {
-        if (!profile.code || !claimTarget.trim()) return;
+        if (!profile.code || selectedClaims.size === 0) return;
         setClaimBusy(true); setClaimMsg(null);
         try {
             const res = await fetch("/api/claims", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ action: "request", code: profile.code, target: claimTarget.trim(), note: claimNote.trim() }),
+                body: JSON.stringify({ action: "request", code: profile.code, targets: [...selectedClaims], note: claimNote.trim() }),
             });
             const d = await res.json().catch(() => null);
             if (!res.ok || !d?.ok) { setClaimMsg({ ok: false, text: d?.msg ?? "提交失败,请稍后再试" }); return; }
-            setClaimTarget(""); setClaimNote("");
+            setClaimNote("");
             setClaimMsg({ ok: true, text: d.msg ?? "认领申请已提交, 等待管理员审核" });
             void loadClaims(profile);
         } catch {
@@ -225,10 +238,39 @@ export function MyPage() {
                                 已认领昵称: {[...new Set(claims.filter((r) => r.status === "approved").map((r) => r.target))].join("、")}
                             </p>
                         )}
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <Input value={claimTarget} onChange={(e) => setClaimTarget(e.target.value)} placeholder="其他昵称(≤10 字)" maxLength={10} className="w-40" />
-                            <Input value={claimNote} onChange={(e) => setClaimNote(e.target.value)} placeholder="备注(可选, 如曾用昵称/何时玩过)" maxLength={60} className="min-w-40 flex-1" />
-                            <Button size="sm" onClick={() => void doClaimRequest()} disabled={claimBusy || !claimTarget.trim()}>提交认领申请</Button>
+                        <div className="mt-3">
+                            <div className="flex items-center justify-between gap-2">
+                                <p className="text-xs font-semibold text-muted-foreground">尚未被申领的昵称（点一下选取，再点取消；可多选）</p>
+                                {selectedClaims.size > 0 && (
+                                    <button type="button" className="shrink-0 text-xs text-muted-foreground underline" onClick={() => setSelectedClaims(new Set())}>清空选择</button>
+                                )}
+                            </div>
+                            {claims === null ? (
+                                <p className="mt-2 text-xs text-muted-foreground">正在查询可申请的昵称…</p>
+                            ) : !claimOptions || claimOptions.length === 0 ? (
+                                <p className="mt-2 text-xs text-muted-foreground">目前没有可申请的未认领昵称</p>
+                            ) : (
+                                <div className="mt-2 flex max-h-48 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-dashed p-2">
+                                    {claimOptions.map((opt) => {
+                                        const on = selectedClaims.has(opt.name);
+                                        return (
+                                            <button key={opt.name} type="button" onClick={() => toggleClaim(opt.name)}
+                                                className={cn(
+                                                    "rounded-full border px-2.5 py-1 text-xs transition",
+                                                    on ? "border-primary bg-primary/15 font-semibold text-primary" : "border-border bg-muted/30 text-foreground/85 hover:border-primary/50",
+                                                )}>
+                                                {on ? "✓ " : ""}{opt.name}<span className="ml-1 text-[10px] text-muted-foreground">{opt.count} 条</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <Input value={claimNote} onChange={(e) => setClaimNote(e.target.value)} placeholder="备注（可选，如曾用昵称/何时玩过）" maxLength={60} className="min-w-40 flex-1" />
+                            <Button size="sm" onClick={() => void doClaimRequest()} disabled={claimBusy || selectedClaims.size === 0}>
+                                提交认领申请{selectedClaims.size > 0 ? `（已选 ${selectedClaims.size} 个）` : ""}
+                            </Button>
                         </div>
                         {claimMsg && (
                             <p className={claimMsg.ok ? "mt-2 text-xs font-semibold text-success" : "mt-2 text-xs font-semibold text-destructive"}>{claimMsg.text}</p>

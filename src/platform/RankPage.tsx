@@ -5,7 +5,6 @@
  */
 import { useEffect, useState } from "react";
 import { useSearchParams , Link } from "react-router";
-import { Button } from "@/components/ui/button";
 import { LevelNav } from "./LevelNav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -121,12 +120,9 @@ export function RankPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             <header className="mb-3 flex items-center gap-2">
-                <Button asChild variant="ghost" size="sm" className="-ml-2">
-                    <LevelNav />
-                <Link to="/daily" className="ml-auto whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">每日一关榜 →</Link>
-                </Button>
+                <LevelNav />
                 <h1 className="flex-1 text-center text-lg font-extrabold">排行榜</h1>
-                <div className="w-16" aria-hidden />
+                <Link to="/daily" className="shrink-0 whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">每日一关榜 →</Link>
             </header>
 
             {/* 游戏切换(化了个学 / 英了个语) */}
