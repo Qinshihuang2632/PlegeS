@@ -13,7 +13,7 @@ import { Link } from "react-router";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
-import { pendingUpdates, markAllUpdatesSeen, seedUpdatesForNewPlayer } from "@/shared/updateNotice";
+import { pendingUpdates, markAllUpdatesSeen } from "@/shared/updateNotice";
 import { SUBJECTS } from "@/shared/subjects";
 import { dailyGameFor, dailyModeFor, shanghaiDate, DAILY_MODE_LABEL } from "@/shared/daily";
 import { loadProfile } from "@/shared/playerProfile";
@@ -28,7 +28,7 @@ export function HubPage() {
     const dailyStreak = _p.daily?.streak ?? 0;
     /* 更新日志弹窗(v2.9.28 个性化): 只弹「该玩家没看过」的版本; 新玩家静默记账不弹历史 */
     const [updateOpen, setUpdateOpen] = useState(() => {
-        try { seedUpdatesForNewPlayer(); return pendingUpdates().length > 0; } catch { return false; }
+        try { return pendingUpdates().length > 0; } catch { return false; }
     });
     const [pending] = useState(() => pendingUpdates());
     const closeUpdate = () => {

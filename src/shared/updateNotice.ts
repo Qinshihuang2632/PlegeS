@@ -7,7 +7,9 @@
  *   - 登录打开发大厅时 pendingUpdates() 返回「该玩家没看过的所有条目」:
  *     不同玩家看到的列表不同 —— 上次登录越早, 这次补发的更新越多(例如很久没来的老玩家
  *     会一次看到「我的档案」「每日一关」「我的成绩」和最近所有改动); 刚看过的玩家只看到这次新增的几条。
- *   - 新玩家(无任何游玩记录且无 seenUpdates) 首次进入静默记为已看, 不弹历史。
+ *   - 新玩家(seenUpdates 为空) 首次进入也会看到全部历史条目(包含「我的档案」「每日一关」等),
+ *     不再静默跳过 —— 老玩家如果没有 ps_player 档案(旧版本只存 hlgx_name 等)也同样按空 seenUpdates 处理,
+ *     会一次看到全部更新, 从而知道「我的档案」等新功能; 关闭后写入当前版本, 之后只补新内容。
  * 注意: 条目 version 必须写发布号字面量(如 "v2.11.5"), 绝不引用会递增的 PLATFORM_VERSION/YLGY_VERSION 等常量 ——
  *   否则旧条目会被自动改版本号导致重复弹出(v2.11.4 修复的教训); configConsistency.test.ts 会检查源码中的字面量约束。
  */
@@ -18,7 +20,7 @@ import { LLGS_VERSION } from "@/games/llgs/version";
 import { YLGY_VERSION } from "@/games/ylgy/version";
 import { PLGP_VERSION } from "@/games/plgp/version";
 import { APP_VERSION, PLATFORM_VERSION } from "@/version";
-import { getSeenUpdate, setSeenUpdate, loadProfile } from "@/shared/playerProfile";
+import { getSeenUpdate, setSeenUpdate } from "@/shared/playerProfile";
 
 export interface UpdateItem {
     tag: string;      // 游戏/平台名
@@ -49,6 +51,7 @@ export const UPDATE_HISTORY: UpdateItem[] = [
     { tag: "平台", version: "v2.11.4", text: "修复更新日志在连续小版本更新时重复弹出旧内容的问题。" },
     // ===== 平台 v2.11.5(本批): 更新日志按上次登录补齐 =====
     { tag: "平台", version: "v2.11.5", text: "更新日志改为按你上次已阅的版本补齐：这次会显示你上次看更新日志之后的所有新内容（包括之前没看过的「每日一关」「我的档案」等更新）。" },
+    { tag: "平台", version: "v2.11.6", text: "调整更新日志弹窗：新玩家首次进入也会看到完整的更新内容；之后按你上次看过的版本只补没看过的更新。" },
     // ===== 游戏更新 =====
     { tag: "英了个语", version: "v1.7.0", text: "词库新增长单词与复合词；三档难度重做：简单以常用短词为主，标准混入长词，困难改为 6 个长词为主的挑战。" },
     { tag: "默了个写", version: "v1.4.0", text: "题库补齐 124 条理解性题干，并按审校意见修订了《论语》《劝学》等部分题干与紧邻关系。" },
@@ -110,12 +113,4 @@ export function markAllUpdatesSeen(): void {
     for (const [tag, ver] of Object.entries(maxByTag)) setSeenUpdate(tag, ver);
 }
 
-/** 全新玩家(没有任何游玩/任何 seen 记录) → 静默记为已看, 不弹历史 */
-export function seedUpdatesForNewPlayer(): void {
-    try {
-        const p = loadProfile();
-        const opened = Object.keys(p.seenUpdates).length > 0;
-        const played = Object.keys(p.games).length > 0;
-        if (!opened && !played) markAllUpdatesSeen();
-    } catch { /* ignore */ }
-}
+
