@@ -26,10 +26,12 @@ export interface UpdateItem {
 export const UPDATE_SEEN_KEY = "hlgx_update_seen";
 
 export const UPDATE_ITEMS: UpdateItem[] = [
-    // v2.10.0 批次: 每日一关 + 新手引导 + 种子化
-    { tag: "平台", version: PLATFORM_VERSION, text: "新增「每日一关」:每天一关,全站同一套题(由日期决定),每天只记一次成绩,连续打卡天数会累计。入口在大厅顶部。打卡需要绑定个人 ID 与昵称。" },
-    { tag: "平台", version: PLATFORM_VERSION, text: "每个游戏第一次进入时会有一次新手引导(玩法一句话 + 要点),看过或关掉之后不再弹。" },
-    { tag: "平台", version: PLATFORM_VERSION, text: "七个游戏的题目生成都做了「种子化」:同一局可以复现,也可以把地址里的 seed 发给朋友玩同一套题。" },
+    // v2.11.0 / ylgy v1.7.0 / mlgx v1.4.0 批次: 账号互通 + 认领审核 + 英了个语/默了个写题库更新
+    { tag: "平台", version: PLATFORM_VERSION, text: "结算后会提示一次「多端可登录互通的账号」：生成个人 ID 后，换设备或清缓存也能找回记录；已绑定或点「以后再说」后不再提示。" },
+    { tag: "平台", version: PLATFORM_VERSION, text: "「我的成绩」现在按手游榜 / 端游榜分别显示名次与用时（例如：手游排名1/27，25s；没有上榜显示「排名无」）。" },
+    { tag: "平台", version: PLATFORM_VERSION, text: "新增「认领其他昵称的记录」：在「我的档案」提交申请，管理员审核通过后，以前其他昵称的榜上记录会归入你的账号。" },
+    { tag: "英了个语", version: YLGY_VERSION, text: "词库新增长单词与复合词；三档难度重做：简单以常用短词为主，标准混入长词，困难改为 6 个长词为主的挑战。" },
+    { tag: "默了个写", version: MLGX_VERSION, text: "题库补齐 124 条理解性题干，并按审校意见修订了《论语》《劝学》等部分题干与紧邻关系。" },
 ];
 function hashId(str: string): string {
     let h = 5381;
