@@ -30,6 +30,7 @@
     "/api/profile",
     "/me",
     "/api/scores",
+    "/api/claims",
     "/api/daily",
     "/daily"
   ],

@@ -115,7 +115,9 @@ function uidOf(code) {
 
 /**
  * v2.9.35: 把「无 uid 但昵称匹配」的老榜单记录打上 uid, 让归属永久化。
- * 目的: 认领的老记录以前只靠「当前昵称」匹配, 改名后就找不回来了; 绑定/改名时顺手回填 uid, 之后按 uid 稳定归属。
+ * 目的: 认领的老记录以前只靠「当前昵称」匹配, 改名后就找不回来了; 首次绑定主昵称时顺手回填 uid, 之后按 uid 稳定归属。
+ * 注意(2026-12-31): 仅首次绑定主昵称时自动认领; 改名不自动认领新昵称的旧记录 ——
+ *   其他昵称的旧记录须走「认领审核」申请, 由管理员逐条勾选批准(见 functions/api/claims.js)。
  * 只处理没有 uid 的条目(新记录本来就带), 返回改动的榜单个数。
  */
 async function claimLegacyEntries(env, slugs, uid) {
@@ -221,12 +223,12 @@ export async function onRequestPost({ request, env }) {
                 if ((await env.RANKINGS.get(NAME_KEY(oldSlug))) === code) await env.RANKINGS.delete(NAME_KEY(oldSlug));
             }
         }
+        const isFirstBind = !prevName;
         let legacy = false;
-        if (!owner) legacy = await existsInLegacyRank(env, name);   // 首次绑定且在旧榜里出现过 → 认领
+        if (isFirstBind && !owner) legacy = await existsInLegacyRank(env, name);   // 首次绑定且在旧榜里出现过 → 自动认领
         await env.RANKINGS.put(NAME_KEY(slug), code);
-        /* v2.9.35: 把当前昵称与旧昵称下「无 uid 的老记录」回填上 uid, 改名后归属不丢 */
-        const slugs = [slug];
-        if (prevName) slugs.push(nameSlug(prevName));
+        /* v2.9.35: 首次绑定主昵称时把无 uid 老记录回填 uid; 改名只回填旧昵称(新昵称旧记录需走审核认领) */
+        const slugs = isFirstBind ? [slug] : [nameSlug(prevName)];
         try { await claimLegacyEntries(env, slugs, uidOf(code)); } catch { /* 回填失败不影响绑定 */ }
         stored.name = name;
         if (!prevName || prevName !== name) stored.nameChangedAt = Date.now();   // 首次绑定也起算, 否则 7 天内可无限改名
@@ -253,6 +255,7 @@ export async function onRequestPost({ request, env }) {
         }
         const profile = sanitizeProfile(body.profile);
         if (stored.name) profile.name = stored.name;   // 昵称只能经 bindName 改, 防绕过唯一性
+        if (Array.isArray(stored.aliases) && stored.aliases.length) profile.aliases = stored.aliases;   // 认领别名只能经审核写入
         profile.createdAt = stored.createdAt ?? profile.createdAt;
         profile.updatedAt = Date.now();
         await env.RANKINGS.put(KEY(code), JSON.stringify(profile));
