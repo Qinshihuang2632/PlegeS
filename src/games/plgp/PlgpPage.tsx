@@ -1,3 +1,5 @@
+import { GameMark } from "@/platform/GameMark";
+import { Volume2, VolumeX, RotateCcw } from "lucide-react";
 /*
  * 配了个平 · 游戏页 (/plgp)
  * ========================
@@ -9,9 +11,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { shanghaiDate, dailyModeFor, dailyRng } from "@/shared/daily";
 import { makeSeedPicker, rngFromSeed } from "@/shared/rng";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { recordPlay, boundName } from "@/shared/playerProfile";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -26,7 +27,7 @@ import { PlgpRules } from "./PlgpRules";
 import { HLGX_Audio } from "@/shared/audio";
 import { PLGP_VERSION } from "./version";
 import type { PlgpWrongEntry } from "./core";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 import {
     HINT_LIMIT, PLGP_MODES, ROUND_TOTAL,
@@ -76,6 +77,7 @@ function Arrow({ condition, reversible }: { condition: string; reversible?: bool
 }
 
 export function PlgpPage() {
+    const goBack = usePageBack();
     const [phase, setPhase] = useState<"ready" | "playing" | "result">("ready");
     /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定, 种子由日期决定) */
     const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
@@ -103,7 +105,6 @@ export function PlgpPage() {
     const [skipRank, setSkipRank] = useState(() => readSkipRank());
     const rankActive = !!name.trim() && !skipRank;
     /* 首次进入昵称弹窗(v1.0.2): 本机从未填过昵称且未勾选不参与时弹出(手游/端游一致) */
-    const navigate = useNavigate();
     const [entryOpen, setEntryOpen] = useState(() => !storedIdentity());
 
     const submittedRef = useRef(false);
@@ -297,7 +298,7 @@ export function PlgpPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏 */}
             <header className="mb-2 flex items-center gap-2">
-                <LevelNav parent="/subject/chemistry" className="-ml-2" />
+                <LevelNav parent="/subject/chemistry" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">配了个平</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button
@@ -308,9 +309,9 @@ export function PlgpPage() {
                         aria-label="静音开关"
                         title={muted ? "已静音" : "音效"}
                     >
-                        {muted ? "🔇" : "🔊"}
+                        {muted ? <VolumeX /> : <Volume2 />}
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始">⟳</Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始"><RotateCcw /></Button>
                 </div>
             </header>
 
@@ -363,13 +364,13 @@ export function PlgpPage() {
 
             {phase === "ready" && (
                 <div className="space-y-4">
-                    <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-                        
-                        <h2 className="text-lg font-bold">开始配平</h2>
+                    <div className="launch-pad rounded-2xl border bg-card text-center">
+                        <GameMark />
+                        <h2 className="text-lg font-bold">配平方程式</h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                            每局 {ROUND_TOTAL} 道方程式,{mode === "easy" ? "点选正确的系数组合。" : "把每个物质前的系数补齐。"}<br />
-                            系数为 1 也要填;比例解(如 4/2/4 对 3/2/1)同样判错——必须最简整数比。<br />
-                            归错扣血(共 3 点),「提示」每局 {HINT_LIMIT} 次并计入排名。
+                            每局 {ROUND_TOTAL} 道方程式，{mode === "easy" ? "点选正确的系数组合。" : "把每个物质前的系数补齐。"}<br />
+                            系数为 1 也要填，答案要用最简整数比。<br />
+                            答错扣 1 点血。每局有 3 点血和 {HINT_LIMIT} 次提示，使用提示会影响排名。
                         </p>
                         <Button className="mt-5" size="lg" onClick={() => start(mode)}>开始配平({ROUND_TOTAL} 题)</Button>
                     </div>
@@ -561,23 +562,13 @@ export function PlgpPage() {
                 <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>三分钟看懂怎么玩,新手不迷路</DialogDescription>
+                        <DialogDescription>玩法与计分规则</DialogDescription>
                     </DialogHeader>
                     <PlgpRules />
                 </DialogContent>
             </Dialog>
 
             {/* 改名二次确认 */}
-            <FirstTimeGuide
-                game="plgp"
-                title="配了个平 · 新手引导"
-                rule="给化学方程式配平系数。"
-                points={[
-                    "简单难度点选正确的系数组合; 标准/困难自己填写每个系数",
-                    "每局 8 道方程式, 配错会扣血",
-                    "卡住时可以用提示(计入排名)",
-                ]}
-            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}
@@ -589,9 +580,14 @@ export function PlgpPage() {
 
             {/* 首次进入昵称弹窗(✕/返回大厅 = 放弃进入) */}
             <NameEntryDialog
+                guide={{ game: "plgp", rule: "给化学方程式配平系数。", points: [
+                    "简单难度点选正确的系数组合; 标准/困难自己填写每个系数",
+                    "每局 8 道方程式, 配错会扣血",
+                    "卡住时可以用提示(计入排名)",
+                ] }}
                 open={entryOpen}
                 gameName="配了个平"
-                onDismiss={() => navigate("/")}
+                onDismiss={goBack}
                 onConfirm={confirmEntry}
             />
 

@@ -8,9 +8,8 @@
 import { useEffect, useRef, useState } from "react";
 import { shanghaiDate, dailyModeFor, dailyRng } from "@/shared/daily";
 import { makeSeedPicker, rngFromSeed } from "@/shared/rng";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { recordPlay, boundName } from "@/shared/playerProfile";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { HLGX_Audio } from "@/shared/audio";
@@ -22,7 +21,7 @@ import { reportPlayLog } from "@/shared/playlog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { MLGX_VERSION } from "./version";
 import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
@@ -44,7 +43,7 @@ interface Feedback {
 }
 
 export function MlgxPage() {
-    const navigate = useNavigate();
+    const goBack = usePageBack();
     const gameRef = useRef<MlgxGame>(new MlgxGame("easy"));
     const [, setTick] = useState(0);
     const refresh = () => setTick((t) => t + 1);
@@ -253,6 +252,19 @@ export function MlgxPage() {
                 ))}
             </div>
 
+            {!started && (
+                <ReadyOverlay
+                    title="默了个写"
+                    lines={[
+                        "每局 8 题，选字或选句补全古诗文。",
+                        "难度越高，提示越少，干扰项越多。",
+                        "答错会直接换题，使用提示会影响排名。",
+                    ]}
+                    buttonLabel="开始默写"
+                    onStart={() => { restart(mode); setStarted(true); }}
+                />
+            )}
+            <div className={started ? "contents" : "hidden"}>
             {g.done && result ? (
                 /* 结算 */
                 <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
@@ -328,13 +340,19 @@ export function MlgxPage() {
                 全程点选, 无需打字 —— 先记住写什么, 写法去「错了个字」练
             </p>
 
+            </div>
             <footer className="mt-6 text-center text-xs text-muted-foreground">默了个写 · {MLGX_VERSION}(仅供个人娱乐)</footer>
 
             {/* 首次进入昵称弹窗(未设置昵称时先设置, 放弃则回大厅) */}
             <NameEntryDialog
+                guide={{ game: "mlgx", rule: "四类题型考古诗文默写, 全程点选不用打字。", points: [
+                    "一局 8 题, 共 3 点血, 提示 2 次",
+                    "题型: 句对匹配 / 字池拼句 / 篇章复原 / 缺字飞花令",
+                    "结算会列出错题和正确答案, 方便复习",
+                ] }}
                 open={entryOpen}
                 gameName="默了个写"
-                onDismiss={() => navigate("/")}
+                onDismiss={goBack}
                 onConfirm={(nm, skip) => {
                     setName(nm);
                     setNameDraft(nm);
@@ -347,29 +365,6 @@ export function MlgxPage() {
 
             {/* 改名二次确认(确认后保存并重开本局) */}
             {/* v1.2.4: 开局屏 —— 选好难度/昵称/排行后点开始, 才生成题目并计时 */}
-            {!started && (
-                <ReadyOverlay
-                    title="默了个写"
-                    lines={[
-                        "每局 8 题, 按提示把古诗文名句默写出来。",
-                        "简单/标准/困难: 难度越高, 提示越少、干扰越多。",
-                        "写错不重来, 直接换下一题; 提示道具计入排名。",
-                    ]}
-                    buttonLabel="开始默写(8 题)"
-                    onStart={() => { restart(mode); setStarted(true); }}
-                />
-            )}
-
-            <FirstTimeGuide
-                game="mlgx"
-                title="默了个写 · 新手引导"
-                rule="四类题型考古诗文默写, 全程点选不用打字。"
-                points={[
-                    "一局 8 题, 共 3 点血, 提示 2 次",
-                    "题型: 句对匹配 / 字池拼句 / 篇章复原 / 缺字飞花令",
-                    "结算会列出错题和正确答案, 方便复习",
-                ]}
-            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}

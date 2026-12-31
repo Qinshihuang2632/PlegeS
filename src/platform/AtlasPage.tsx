@@ -30,7 +30,7 @@ export function AtlasPage() {
     const total = groups.reduce((a, g) => a + g.items.length, 0);
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
+        <div className="atlas-page mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
             <header className="mb-4 flex items-center gap-3">
                 <LevelNav parent="/subject/chemistry" />
                 <h1 className="text-xl font-bold">物质图鉴</h1>
@@ -38,9 +38,9 @@ export function AtlasPage() {
             </header>
 
             <div className="mb-4">
-                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索中文名或化学式,如「硫酸」「NaCl」" />
+                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜中文名或化学式，如硫酸、NaCl" />
                 <p className="mt-1.5 text-[11px] text-muted-foreground">
-                    长按棋盘上的卡牌也能临时看简介;这里是完整清单,按分类排列。
+                    游戏中长按卡牌，也可以查看物质简介。
                 </p>
             </div>
 

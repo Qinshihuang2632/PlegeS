@@ -1,3 +1,5 @@
+import { GameMark } from "@/platform/GameMark";
+import { Volume2, VolumeX, RotateCcw } from "lucide-react";
 /*
  * 历了个史 · 游戏页 (/llgs, src/games/llgs/LlgsPage.tsx)
  * ==================================================
@@ -9,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { makeSeedPicker, rngFromSeed } from "@/shared/rng";
 import { recordPlay, boundName, loadProfile, setDailyLocal } from "@/shared/playerProfile";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -25,9 +27,8 @@ import { LlgsRules } from "./LlgsRules";
 import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
 import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, fmtTimeFine, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { shanghaiDate, dailyLlgsMode, dailyRng } from "@/shared/daily";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(全平台共享)
@@ -57,7 +58,7 @@ interface ResultInfo {
 }
 
 export function LlgsPage() {
-    const navigate = useNavigate();
+    const goBack = usePageBack();
     /* 每日一关(v2.9.36): ?daily=1 → 日期决定难度 + 种子决定题目(全站同题) */
     const [sp] = useSearchParams();
     const isDaily = sp.get("daily") === "1";
@@ -243,9 +244,41 @@ export function LlgsPage() {
 
     const [rulesOpen, setRulesOpen] = useState(false);
 
+    const dialogs = (<>
+            <Dialog open={rulesOpen} onOpenChange={setRulesOpen}>
+                <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle>玩法介绍</DialogTitle>
+                        <DialogDescription>把事件按时间先后排好,一次通关</DialogDescription>
+                    </DialogHeader>
+                    <LlgsRules />
+                </DialogContent>
+            </Dialog>
+
+            <NameConfirmDialog
+                open={nameConfirmOpen}
+                pending={nameDraft}
+                current={name}
+                onOpenChange={setNameConfirmOpen}
+                onConfirm={confirmName}
+            />
+            <NameEntryDialog
+                guide={{ game: "llgs", rule: "把打乱的历史事件卡按时间先后排好。", points: [
+                    "先点一张卡, 再用方向键移动: 左右与邻卡交换, 上下移到相邻列顶/底部",
+                    "同一年的事件上下并列, 顺序不限",
+                    "点「提交判定」: 对的卡变绿锁定, 错的红一下继续调",
+                    "每局 5 张(困难 6 张), 提示 2 次",
+                ] }}
+                open={entryOpen}
+                gameName="历了个史"
+                onDismiss={goBack}
+                onConfirm={confirmEntry}
+            />
+    </>);
     if (phase === "ready") {
         return (
             <>
+            {dialogs}
             <ReadyScreen
                 daily={isDaily}
                 dailyDate={dailyDate}
@@ -262,17 +295,7 @@ export function LlgsPage() {
                 muted={muted}
                 setMuted={setMuted}
             />
-            <FirstTimeGuide
-                game="llgs"
-                title="历了个史 · 新手引导"
-                rule="把打乱的历史事件卡按时间先后排好。"
-                points={[
-                    "先点一张卡, 再用方向键移动: 左右与邻卡交换, 上下移到相邻列顶/底部",
-                    "同一年的事件上下并列, 顺序不限",
-                    "点「提交判定」: 对的卡变绿锁定, 错的红一下继续调",
-                    "每局 5 张(困难 6 张), 提示 2 次",
-                ]}
-            />
+
             </>
         );
     }
@@ -281,7 +304,7 @@ export function LlgsPage() {
         <div className="mx-auto min-h-dvh w-full max-w-xl px-2 pb-10 pt-3">
             {/* 顶栏 */}
             <header className="mb-2 flex items-center gap-2">
-                <LevelNav parent="/subject/history" className="-ml-2" />
+                <LevelNav parent="/subject/history" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">历了个史</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button
@@ -292,9 +315,9 @@ export function LlgsPage() {
                         aria-label="静音开关"
                         title={muted ? "已静音" : "音效"}
                     >
-                        {muted ? "🔇" : "🔊"}
+                        {muted ? <VolumeX /> : <Volume2 />}
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始" title="重新开始本局">⟳</Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始" title="重新开始本局"><RotateCcw /></Button>
                 </div>
             </header>
 
@@ -442,29 +465,7 @@ export function LlgsPage() {
                 </div>
             )}
 
-            <Dialog open={rulesOpen} onOpenChange={setRulesOpen}>
-                <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
-                    <DialogHeader>
-                        <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>把事件按时间先后排好,一次通关</DialogDescription>
-                    </DialogHeader>
-                    <LlgsRules />
-                </DialogContent>
-            </Dialog>
-
-            <NameConfirmDialog
-                open={nameConfirmOpen}
-                pending={nameDraft}
-                current={name}
-                onOpenChange={setNameConfirmOpen}
-                onConfirm={confirmName}
-            />
-            <NameEntryDialog
-                open={entryOpen}
-                gameName="历了个史"
-                onDismiss={() => navigate("/")}
-                onConfirm={confirmEntry}
-            />
+            {dialogs}
             <footer className="mt-8 text-center text-xs text-muted-foreground">历了个史 · {LLGS_VERSION}(仅供个人娱乐)</footer>
         </div>
     );
@@ -490,7 +491,7 @@ function ReadyScreen(props: {
     return (
         <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-3 pb-10 pt-3">
             <header className="flex items-center gap-2">
-                <LevelNav parent="/subject/history" className="-ml-2" />
+                <LevelNav parent="/subject/history" />
                 <h1 className="flex-1 text-center text-lg font-extrabold">历了个史</h1>
                 <Button
                     variant="ghost"
@@ -500,7 +501,7 @@ function ReadyScreen(props: {
                     aria-label="静音开关"
                     title={props.muted ? "已静音" : "音效"}
                 >
-                    {props.muted ? "🔇" : "🔊"}
+                    {props.muted ? <VolumeX /> : <Volume2 />}
                 </Button>
             </header>
 
@@ -545,11 +546,11 @@ function ReadyScreen(props: {
                 <Button variant="ghost" size="sm" onClick={props.onRules} className="shrink-0">玩法</Button>
             </div>
 
-            <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-                <p className="text-3xl" aria-hidden>⏳</p>
-                <h2 className="mt-2 text-lg font-bold">把 {ROUND_CARDS_OF[props.mode]} 张事件卡按时间先后排好</h2>
+            <div className="launch-pad rounded-2xl border bg-card text-center">
+                        <GameMark />
+                        <h2 className="mt-2 text-lg font-bold">把 {ROUND_CARDS_OF[props.mode]} 张事件卡按时间先后排好</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    拖动卡片调整顺序,点「提交判定」——正确的卡变绿锁定,错位卡标红继续调整;全部归位即通关,不设扣血,多试几次也能赢。
+                    选中卡片，用方向键调整位置，再点「提交判定」。绿色的卡已归位，红色的卡还可以继续调整。
                 </p>
                 <Button className="mt-5" size="lg" onClick={props.onStart}>开始排序({ROUND_CARDS_OF[props.mode]} 张)</Button>
             </div>

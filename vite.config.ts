@@ -7,8 +7,9 @@ import { codePathPlugin } from "./plugins/vite-code-path";
 /*
  * 化了个学 · Vite 构建配置
  * ========================
- * 多页应用(MPA)双入口:
+ * 多页应用(MPA):
  *   - index.html          游戏 SPA(大厅 / 游戏 / 榜单)  → dist/index.html
+ *   - 2027/index.html     跨年短片
  *   - admin/index.html    管理后台 SPA(basename=/admin) → dist/admin/index.html
  * 输出到 dist/(wrangler pages 的 pages_build_output_dir), 部署前 npm run build。
  * 开发模式额外注入 code-path 插件(每个 JSX 元素带 data-code-path="文件:行:列")。
@@ -29,6 +30,7 @@ export default defineConfig(({ command }) => ({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
+        film: path.resolve(import.meta.dirname, "2027/index.html"),
         admin: path.resolve(import.meta.dirname, "admin/index.html"),
       },
       output: {

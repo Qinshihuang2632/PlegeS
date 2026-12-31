@@ -1,3 +1,4 @@
+import { GameMark } from "./GameMark";
 /*
  * 新手引导弹窗(新手指引补齐 / 平台 v2.10.0 批次)
  * ==============================================
@@ -20,15 +21,16 @@ export function FirstTimeGuide({ game, title, rule, points }: {
     const close = () => { markTutorial(game); setOpen(false); };
     return (
         <Dialog open={open} onOpenChange={(v) => { if (!v) close(); }}>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent className="game-guide sm:max-w-md">
                 <DialogHeader>
+                    <GameMark />
                     <DialogTitle>{title}</DialogTitle>
                     <DialogDescription>{rule}</DialogDescription>
                 </DialogHeader>
                 <ul className="space-y-2 text-sm leading-relaxed text-foreground/90">
-                    {points.map((p, i) => <li key={i}>· {p}</li>)}
+                    {points.map((p, i) => <li key={i}>{p}</li>)}
                 </ul>
-                <Button className="w-full" onClick={close}>知道了, 开始玩</Button>
+                <Button className="w-full" onClick={close}>知道了</Button>
             </DialogContent>
         </Dialog>
     );

@@ -1,3 +1,4 @@
+import { Volume2, VolumeX } from "lucide-react";
 /*
  * p了个s · 英了个语 页面 (src/games/ylgy/YlgyPage.tsx)
  * =============================================
@@ -10,9 +11,8 @@
 import { useEffect, useRef, useState } from "react";
 import { shanghaiDate, dailyModeFor, dailyRng } from "@/shared/daily";
 import { makeSeedPicker, rngFromSeed } from "@/shared/rng";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { recordPlay, boundName } from "@/shared/playerProfile";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ import { NameEntryDialog, storedIdentity } from "@/platform/NameEntryDialog";
 import { HLGX_Audio } from "@/shared/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/shared/playlog";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
@@ -59,6 +59,7 @@ const MODE_TABS: { mode: YlgyMode; label: string }[] = [
 const KB_ROWS = ["qwertyuiop".split(""), "asdfghjkl".split(""), "zxcvbnm".split("")];
 
 export function YlgyPage() {
+    const goBack = usePageBack();
     const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
     const [game, setGame] = useState(() => new YlgyGame("easy", rngFromSeed("ylgy:easy:" + seedPicker.next())));
     /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定当日难度, 题目由日期种子决定) */
@@ -75,7 +76,6 @@ export function YlgyPage() {
     const [skipRank, setSkipRank] = useState(() => readSkipRank());
     const rankActive = !!name.trim() && !skipRank;
     /* 首次进入昵称弹窗(v1.5.2): 本机从未填过昵称且未勾选不参与时弹出; 弹窗期间暂停计时(见 startTimer) */
-    const navigate = useNavigate();
     const [entryOpen, setEntryOpen] = useState(() => !storedIdentity());
     const entryOpenRef = useRef(entryOpen);
     const [elapsed, setElapsed] = useState(0);
@@ -459,7 +459,7 @@ export function YlgyPage() {
     return (
         <div className="mx-auto min-h-dvh w-full max-w-lg px-3 pb-10 pt-3">
             <header className="relative z-50 mb-3 flex items-center gap-2">
-                <LevelNav parent="/subject/english" className="-ml-2" />
+                <LevelNav parent="/subject/english" />
                 <h1 className="flex-1 text-center text-lg font-extrabold">英了个语</h1>
                 <div className="flex shrink-0 items-center gap-1">
                 <Button
@@ -470,9 +470,9 @@ export function YlgyPage() {
                     aria-label="静音开关"
                     title={muted ? "已静音" : "音效"}
                 >
-                    {muted ? "🔇" : "🔊"}
+                    {muted ? <VolumeX /> : <Volume2 />}
                 </Button>
-                <div className="w-12" aria-hidden />
+
             </div>
             </header>
 
@@ -522,6 +522,19 @@ export function YlgyPage() {
                 <p className="mb-2 text-center text-xs font-semibold text-destructive">{nameTip}</p>
             )}
 
+            {!started && (
+                <ReadyOverlay
+                    title="英了个语"
+                    lines={[
+                        "点选空格，填入字母。交叉处的字母要同时拼对两个单词。",
+                        "简单模式 4 个词，标准和困难模式各 6 个词。",
+                        "共有 3 点血，填对所有单词就过关。",
+                    ]}
+                    buttonLabel="开始填字"
+                    onStart={() => { newGame(curMode); setStarted(true); }}
+                />
+            )}
+            <div className={started ? "contents" : "hidden"}>
             {/* 状态栏: 爱心血量 + 用时 + 待填 */}
             <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="text-base leading-none" aria-label={`血量 ${game.hp}/3`}>
@@ -677,6 +690,7 @@ export function YlgyPage() {
                 {game.win ? "已通关" : game.gameOver ? "已失败" : "点击格子后输入字母(支持物理键盘)"}
             </p>
 
+            </div>
             {/* 结算: 公布正确答案 + 逐词释义(玩家可查看, 不直接弹退出/再来一局) */}
             <Dialog open={result !== null} onOpenChange={(o) => { if (!o) setResult(null); }}>
                 {result && (
@@ -769,7 +783,7 @@ export function YlgyPage() {
                 <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>三分钟看懂怎么玩,新手不迷路</DialogDescription>
+                        <DialogDescription>玩法与计分规则</DialogDescription>
                     </DialogHeader>
                     <YlgyRules />
                 </DialogContent>
@@ -777,29 +791,6 @@ export function YlgyPage() {
 
             {/* 改名二次确认(确认后保存并重开本局) */}
             {/* v1.6.4: 开局屏 */}
-            {!started && (
-                <ReadyOverlay
-                    title="英了个语"
-                    lines={[
-                        "每局给出若干英文单词, 在格子里把它们填完。",
-                        "简单 4 个词 / 标准 6 个词 / 困难 6 个词, 词越来越长、格子越来越大。",
-                        "填错扣血(共 3 点), 全部填对即通关。",
-                    ]}
-                    buttonLabel="开始填字"
-                    onStart={() => { newGame(curMode); setStarted(true); }}
-                />
-            )}
-
-            <FirstTimeGuide
-                game="ylgy"
-                title="英了个语 · 新手引导"
-                rule="把网格里交叉的英文单词全部填出来。"
-                points={[
-                    "填对一个词就锁定, 交叉的字母会一起填上",
-                    "填满但和参考答案不同时: 是真实单词的只提示不扣血, 不是单词才扣 1 点血",
-                    "共 3 点血, 血空即失败; 提示道具会记入排名",
-                ]}
-            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}
@@ -811,9 +802,14 @@ export function YlgyPage() {
 
             {/* 首次进入昵称弹窗(✕/返回大厅 = 放弃进入; 确认后直接开始当前局) */}
             <NameEntryDialog
+                guide={{ game: "ylgy", rule: "把网格里交叉的英文单词全部填出来。", points: [
+                    "填对一个词就锁定, 交叉的字母会一起填上",
+                    "填满但和参考答案不同时: 是真实单词的只提示不扣血, 不是单词才扣 1 点血",
+                    "共 3 点血, 血空即失败; 提示道具会记入排名",
+                ] }}
                 open={entryOpen}
                 gameName="英了个语"
-                onDismiss={() => navigate("/")}
+                onDismiss={goBack}
                 onConfirm={confirmEntry}
             />
 

@@ -1,3 +1,4 @@
+import { LevelNav } from "./LevelNav";
 /*
  * p了个s · 主界面四个导航功能的子页面(v2.9.11)
  * ================================================
@@ -5,7 +6,6 @@
  * 与「排行榜」并列为四个导航按钮。
  */
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -22,9 +22,9 @@ import { PLATFORM_VERSION } from "@/version";
 /** 子页面外壳: 标题 + 返回 + 版本页脚 */
 function Shell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
+        <div className="platform-view mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             <header className="mb-5 flex items-center gap-3">
-                <Button asChild variant="ghost" size="sm"><Link to="/">← 返回</Link></Button>
+                <LevelNav />
                 <h1 className="text-xl font-bold">{title}</h1>
             </header>
             <p className="mb-4 text-sm text-muted-foreground">{sub}</p>
@@ -53,11 +53,11 @@ type RulesTab = (typeof RULES_TABS)[number]["key"];
 export function RulesPage() {
     const [tab, setTab] = useState<RulesTab>("hlgx");
     return (
-        <Shell title="玩法介绍" sub="三分钟看懂怎么玩,新手不迷路">
-            <div className="mb-3 flex flex-wrap gap-1 rounded-full bg-muted p-1">
+        <Shell title="玩法介绍" sub="选择游戏，查看玩法和计分规则。">
+            <div className="game-picker mb-3">
                 {RULES_TABS.map(({ key, label }) => (
                     <button
-                        key={key}
+                        key={key} aria-pressed={tab === key}
                         onClick={() => setTab(key)}
                         className={cn(
                             "flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition",
@@ -120,7 +120,7 @@ export function FeedbackPage() {
     };
 
     return (
-        <Shell title="建议反馈" sub="你的每一条建议都会被认真查看,感谢支持!">
+        <Shell title="建议反馈" sub="遇到问题时，写下游戏名和刚才的操作，方便我们复现。">
             {fbOk ? (
                 <div className="rounded-2xl border bg-card p-8 text-center shadow-sm">
                     <p className="font-semibold text-success">反馈已提交,感谢你的建议!</p>

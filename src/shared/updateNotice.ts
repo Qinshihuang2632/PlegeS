@@ -55,6 +55,7 @@ export const UPDATE_HISTORY: UpdateItem[] = [
     // ===== 游戏更新 =====
     { tag: "英了个语", version: "v1.7.0", text: "词库新增长单词与复合词；三档难度重做：简单以常用短词为主，标准混入长词，困难改为 6 个长词为主的挑战。" },
     { tag: "默了个写", version: "v1.4.0", text: "题库补齐 124 条理解性题干，并按审校意见修订了《论语》《劝学》等部分题干与紧邻关系。" },
+    { tag: "平台", version: "v2.12.0", text: "2026 年 12 月 31 日 · 大厅加了跨年短片。七款游戏换了新界面，返回时能回到刚才的页面。首次设置昵称时点「怎么玩」就能看规则，两个弹窗不会再挤在一起。" },
 ];
 
 /* 各游戏当前版本: 用来过滤历史里版本号超出当前版本的异常条目 */
@@ -81,7 +82,7 @@ export const UPDATE_ID = hashId(JSON.stringify(UPDATE_HISTORY));
 
 /* ---------------- v2.9.28 更新弹窗个性化; v2.11.5 改为历史增量 ----------------
  * 按玩家档案里的 seenUpdates[tag] 过滤: 只弹该玩家没看过的版本。
- * 新玩家首次进来不弹(已静默记账), 免得把历史全灌给他。 */
+ * 大厅铃铛展示未读提醒，点开可查看完整记录。 */
 export function cmpVersion(a: string, b: string): number {
     const na = a.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
     const nb = b.replace(/^v/i, "").split(".").map((x) => parseInt(x, 10) || 0);
@@ -112,5 +113,3 @@ export function markAllUpdatesSeen(): void {
     }
     for (const [tag, ver] of Object.entries(maxByTag)) setSeenUpdate(tag, ver);
 }
-
-
