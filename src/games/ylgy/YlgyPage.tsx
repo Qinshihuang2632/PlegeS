@@ -28,6 +28,7 @@ import { HLGX_Audio } from "@/shared/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/shared/playlog";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与化了个学共享)
@@ -705,6 +706,8 @@ export function YlgyPage() {
                                 <p className="mt-1.5 text-xs text-destructive">已选择不参与排行榜,成绩未上榜</p>
                             )}
                         </div>
+
+                        <IdBindHint />
 
                         {/* 正确答案网格 */}
                         <div>

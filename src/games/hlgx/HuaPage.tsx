@@ -35,6 +35,7 @@ import { GameRules } from "@/shared/GameRules";
 import { HLGX_DESC } from "./substances";
 import { useGame } from "./useGame";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
 const TUTORIAL_KEY = "hlgx_tutorial_done_v1";
@@ -775,6 +776,7 @@ export function HuaPage() {
                                 )
                             )}
                         </div>
+                        <IdBindHint />
                         <div className="flex justify-between gap-2">
                             <Button variant="ghost" onClick={() => navigate("/")}>← 返回大厅</Button>
                             <div className="flex gap-2">

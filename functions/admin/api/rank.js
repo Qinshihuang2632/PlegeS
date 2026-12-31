@@ -19,9 +19,9 @@ const FLGL_MODES = ["easy", "normal", "hard"];
 const PLGP_MODES = ["easy", "normal", "hard"];
 const MLGX_MODES = ["easy", "normal", "hard"];
 
-/** 得分制排序(错了个字/分了个类): 得分↓ → 用时↑ */
+/** 得分制排序(错了个字/分了个类): (一次写对)↓ → 得分↓ → 用时↑ */
 function clgzCmpKey(e) {
-    return [-(e.score | 0), e.time | 0];
+    return [-(e.perfect | 0), -(e.score | 0), e.time | 0];
 }
 function clgzSort(entries) {
     return [...entries].sort((a, b) => {

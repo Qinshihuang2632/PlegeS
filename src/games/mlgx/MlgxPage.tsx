@@ -23,6 +23,7 @@ import { fetchRankToken } from "@/lib/rankToken";
 import { MLGX_VERSION } from "./version";
 import { HINT_LIMIT, MLGX_MODES, MlgxGame, ROUND_TOTAL, nextOpenSegment, type MlgxQuestion } from "./core";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
 const NAME_KEY = "hlgx_name";   // 平台昵称(与其他游戏共享)
@@ -287,6 +288,7 @@ export function MlgxPage() {
                             重试提交
                         </Button>
                     )}
+                    <IdBindHint />
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
                         <Button asChild variant="outline"><Link to="/hlgx/rank?game=mlgx">查看排行榜</Link></Button>
                         <Button onClick={() => restart()}>再来一局</Button>

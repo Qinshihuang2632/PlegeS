@@ -27,6 +27,7 @@ import { HLGX_Audio } from "@/shared/audio";
 import { PLGP_VERSION } from "./version";
 import type { PlgpWrongEntry } from "./core";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import {
     HINT_LIMIT, PLGP_MODES, ROUND_TOTAL,
     appendDigit, backspace, clearBlank, currentEquation, mcOptions, newGame, setBlank, submit, tick, useHint,
@@ -548,6 +549,7 @@ export function PlgpPage() {
                             </ul>
                         </div>
                     )}
+                    <IdBindHint />
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
                         <Button asChild variant="outline"><Link to="/hlgx/rank?game=plgp">查看排行榜</Link></Button>
                         <Button onClick={() => start(mode)}>再来一局</Button>

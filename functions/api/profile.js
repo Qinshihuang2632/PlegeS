@@ -48,6 +48,7 @@ export function sanitizeProfile(p) {
         seenUpdates: {},
         recent: [],
     };
+    if (src.idHinted) out.idHinted = true;
     if (src.games && typeof src.games === "object") {
         for (const g of GAME_KEYS) {
             const s = src.games[g];

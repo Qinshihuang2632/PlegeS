@@ -33,6 +33,7 @@ import { HLGX_Audio } from "@/shared/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { CLGZ_VERSION } from "./version";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 
 const ROUNDS = 8;      // 每局题数
 const PAD_SIZE = 280;  // 手写板逻辑尺寸(归一化笔迹坐标时用, 必须与 HandwritingPad 的 size 一致)
@@ -604,6 +605,7 @@ export function ClgzPage() {
                             )}
                         </div>
                     )}
+                    <IdBindHint />
                     <div className="mt-5 flex justify-center gap-2">
                         <Button asChild variant="outline"><Link to="/hlgx/rank?game=clgz">查看排行榜</Link></Button>
                         <Button variant="secondary" onClick={() => setPhase("select")}>更换昵称,重新开始</Button>

@@ -39,6 +39,7 @@ export interface PlayerProfile {
     seenUpdates: Record<string, string>;
     recent: PlayRecord[];
     daily?: { last: string; streak: number };   // 每日一关: 最近打卡日期(YYYY-MM-DD)与连续天数
+    idHinted?: boolean;                          // 结算页「生成个人 ID」引导是否已关闭(一次性提示, 全站只弹一次)
 }
 
 const KEY = "ps_player";
@@ -107,6 +108,22 @@ export function recordPlay(game: string, mode: string, score: number, time: numb
     } catch { /* ignore */ }
 }
 
+/** 结算页「生成个人 ID」引导: 未绑定个人 ID 且没关过这条提示、且不是每日一关页面时才显示 */
+export function shouldShowIdHint(): boolean {
+    try {
+        const p = loadProfile();
+        if (p.code || p.idHinted) return false;
+        if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("daily") === "1") return false;
+        return true;
+    } catch { return false; }
+}
+
+/** 关闭结算页的绑定引导(「去生成」与「以后再说」都算, 之后不再弹) */
+export function markIdHinted(): void {
+    const p = loadProfile();
+    if (!p.idHinted) { p.idHinted = true; saveProfile(p); }
+}
+
 /** 该游戏的新手引导是否已看过(看或跳过都算) */
 export function tutorialDone(game: string): boolean {
     return !!loadProfile().games[game]?.tutorial;
@@ -158,6 +175,7 @@ export function mergeProfiles(local: PlayerProfile, remote: PlayerProfile): Play
     const out: PlayerProfile = {
         v: 1,
         code: local.code || remote.code,
+        idHinted: !!(local.idHinted || remote.idHinted),
         createdAt: Math.min(local.createdAt || remote.createdAt, remote.createdAt || local.createdAt),
         updatedAt: Math.max(local.updatedAt, remote.updatedAt),
         games: {},

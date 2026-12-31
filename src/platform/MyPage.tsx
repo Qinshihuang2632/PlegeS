@@ -19,8 +19,14 @@ import {
 } from "@/shared/playerProfile";
 
 const GAME_NAME: Record<string, string> = { hlgx: "化了个学", ylgy: "英了个语", clgz: "错了个字", flgl: "分了个类", plgp: "配了个平", mlgx: "默了个写", llgs: "历了个史" };
-interface MyScore { game: string; mode: string; rank: number; total: number; score: number | null; time: number | null }
+interface PlatformScore { rank: number; total: number; score: number | null; time: number | null }
+interface MyScore { game: string; mode: string; mobile: PlatformScore | null; desktop: PlatformScore | null }
 const MODE_NAME: Record<string, string> = { easy: "简单", normal: "标准", challenge: "困难", hard: "困难", extreme: "挑战", all: "全部" };
+/** 我的成绩单行文案: 如「手游排名1/27，25s」「端游排名无」(两榜分开排名, 分别显示) */
+function fmtPlatformRank(label: "手游" | "端游", r: PlatformScore | null): string {
+    if (!r) return `${label}排名无`;
+    return `${label}排名${r.rank}/${r.total}${r.time != null ? `，${r.time}s` : ""}`;
+}
 
 export function MyPage() {
     const [profile, setProfile] = useState<PlayerProfile>(() => loadProfile());
@@ -180,7 +186,7 @@ export function MyPage() {
             {/* 我的成绩 */}
             <section className="mt-4 rounded-2xl border bg-card p-5 shadow-sm">
                 <h2 className="text-sm font-semibold">我的成绩{scores && scores.length > 0 ? `（${scores.length} 条上榜记录）` : ""}</h2>
-                <p className="mt-1 text-xs text-muted-foreground">各游戏在榜上的最好名次(含按昵称认领的历史记录)。</p>
+                <p className="mt-1 text-xs text-muted-foreground">各游戏在榜上的最好名次, <b>手游榜 / 端游榜分开排名</b>(含按昵称认领的历史记录)。</p>
                 {scoresBusy ? (
                     <p className="mt-3 text-xs text-muted-foreground">正在查询排行榜…</p>
                 ) : !scores ? (
@@ -190,9 +196,12 @@ export function MyPage() {
                 ) : (
                     <ul className="mt-3 space-y-1.5">
                         {scores.map((sc) => (
-                            <li key={sc.game + sc.mode} className="flex items-center justify-between text-xs">
+                            <li key={sc.game + sc.mode} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-lg bg-muted/30 px-2.5 py-1.5 text-xs">
                                 <span className="text-foreground/85">{GAME_NAME[sc.game] ?? sc.game} · {MODE_NAME[sc.mode] ?? sc.mode}</span>
-                                <span className="tabular-nums text-muted-foreground">第 {sc.rank} 名 / 共 {sc.total} 条{sc.time != null ? ` · ${sc.time}s` : ""}</span>
+                                <span className="flex flex-wrap gap-x-3 tabular-nums text-muted-foreground">
+                                    <span>{fmtPlatformRank("手游", sc.mobile)}</span>
+                                    <span>{fmtPlatformRank("端游", sc.desktop)}</span>
+                                </span>
                             </li>
                         ))}
                     </ul>

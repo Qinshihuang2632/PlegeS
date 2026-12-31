@@ -26,6 +26,7 @@ import { LLGS_VERSION } from "./version";
 import type { LlgsMode } from "./bank";
 import { HINT_LIMIT, ROUND_CARDS_OF, flatCols, fmtTimeFine, judge, locate, moveSide, newGame, select, swapAdjacent, tick, useHint, type LlgsState } from "./core";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { shanghaiDate, dailyLlgsMode, dailyRng } from "@/shared/daily";
 
@@ -424,6 +425,7 @@ export function LlgsPage() {
                             <p className="font-semibold text-primary">超越 {result.surpassed} 名玩家</p>
                         ) : null}
                     </div>
+                    <IdBindHint />
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
                         {isDaily ? (
                             <>

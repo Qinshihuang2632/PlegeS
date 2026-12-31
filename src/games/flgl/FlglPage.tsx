@@ -28,6 +28,7 @@ import { NameEntryDialog, storedIdentity } from "@/platform/NameEntryDialog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/shared/playlog";
 import { LevelNav } from "@/platform/LevelNav";
+import { IdBindHint } from "@/platform/IdBindHint";
 import {
     BELT_CAPACITY_OF, CATS_OF, FLGL_INTERVAL, ROUND_TOTAL, judge, newGame, spawnNow, tick, wrongHint,
     type FlglCard, type FlglMode, type FlglState,
@@ -528,6 +529,7 @@ export function FlglPage() {
                             <p className="font-semibold text-primary">超越 {result.surpassed} 名玩家</p>
                         ) : null}
                     </div>
+                    <IdBindHint />
                     <div className="mt-5 flex flex-wrap justify-center gap-2">
                         <Button asChild variant="outline"><Link to="/hlgx/rank?game=flgl">查看排行榜</Link></Button>
                         <Button onClick={() => start(mode)}>再来一局</Button>
