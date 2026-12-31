@@ -1,3 +1,4 @@
+import { PublicFrame } from "@/platform/PublicFrame";
 import { Navigate, Route, Routes } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -22,6 +23,7 @@ import { NotFoundPage } from "@/platform/NotFoundPage";
 export default function App() {
     return (
         <TooltipProvider delayDuration={200}>
+            <PublicFrame>
             <Routes>
                 <Route path="/" element={<HubPage />} />
                 <Route path="/subject/:key" element={<SubjectPage />} />
@@ -52,6 +54,7 @@ export default function App() {
                 <Route path="/admin" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </PublicFrame>
             <Toaster position="top-center" richColors />
         </TooltipProvider>
     );

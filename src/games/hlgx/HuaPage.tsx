@@ -1,3 +1,5 @@
+import { GameMark } from "@/platform/GameMark";
+import { Volume2, VolumeX, RotateCcw } from "lucide-react";
 /*
  * 化了个学 · 消除小游戏页面 (/hlgx/hua)
  * ======================================
@@ -34,7 +36,7 @@ import { BoardTile, TrayCell } from "./game-ui";
 import { GameRules } from "@/shared/GameRules";
 import { HLGX_DESC } from "./substances";
 import { useGame } from "./useGame";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 import { ReadyOverlay } from "@/platform/ReadyOverlay";
 
@@ -78,6 +80,7 @@ interface ResultInfo {
 }
 
 export function HuaPage() {
+    const goBack = usePageBack();
     const navigate = useNavigate();
     const { game, elapsed, stopTimer, startTimer } = useGame();
     const platform = detectPlatform();   // 手游/端游: 提交与展示用
@@ -442,20 +445,20 @@ export function HuaPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏: 返回大厅 / 标题 / 静音+重开(v2.3.10: 标题独占一行, 玩法/昵称移到下方行, 移动端不再挤压成竖排 —— 与英了个语同构) */}
             <header className="relative z-50 mb-2 flex items-center gap-2">
-                <LevelNav parent="/subject/chemistry" className="-ml-2" />
+                <LevelNav parent="/subject/chemistry" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">化了个学</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => { setMuted(!muted); HLGX_Audio.setMuted(!muted); }} aria-label="静音开关">
-                                {muted ? "🔇" : "🔊"}
+                                {muted ? <VolumeX /> : <Volume2 />}
                             </Button>
                         </TooltipTrigger>
                         <TooltipContent>{muted ? "已静音" : "音效"}</TooltipContent>
                     </Tooltip>
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => restart()} aria-label="重新开始">⟳</Button>
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => restart()} aria-label="重新开始"><RotateCcw /></Button>
                         </TooltipTrigger>
                         <TooltipContent>重新开始</TooltipContent>
                     </Tooltip>
@@ -515,6 +518,19 @@ export function HuaPage() {
                 </Button>
             </div>
 
+            {!started && (
+                <ReadyOverlay
+                    title="化了个学"
+                    lines={[
+                        `本局 ${HLGX_DIFFICULTIES[readyMode].layers.reduce((a, b) => a + b * b, 0)} 张牌，长按卡牌可查看物质简介。`,
+                        "点选露出的牌。同类凑齐 3 张就会消除，手牌槽装满还没消掉就输了。",
+                        "被压住的牌会变暗，更深一层只显示问号。",
+                    ]}
+                    buttonLabel="开始消牌"
+                    onStart={() => { game.applyMode(readyMode); beginPlay(); }}
+                />
+            )}
+            <div className={started ? "contents" : "hidden"}>
             {/* 状态栏: 平台 / 血量 / 计时 / 剩余 */}
             <div className="mb-3 flex items-center justify-center gap-4 text-sm">
                 <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground" title="榜单按平台分开,成绩只与本平台比较">
@@ -531,20 +547,6 @@ export function HuaPage() {
 
             {/* 棋盘(小屏自动缩放; 净宽居中, 卡面左右对称) */}
             <div ref={boardRef} className="relative mx-auto w-full" style={{ height: started ? netBoard.h * scale + 4 : 360 }}>
-                {!started && (
-                    <ReadyOverlay
-                        inline
-                        title="化了个学"
-                        lines={[
-                            `本局 ${HLGX_DIFFICULTIES[readyMode].layers.reduce((a, b) => a + b * b, 0)} 张牌,难度以上面选中的为准。`,
-                            "点未被压住的牌进手牌槽,凑齐 3 张同类消除;槽满且无三消则失败。",
-                            "能点的牌看得到物质名,下一层只能看个大概,更深的显示「?」。",
-                            "长按卡牌可查看它的性质简介。",
-                        ]}
-                        buttonLabel="开始消牌"
-                        onStart={() => { game.applyMode(readyMode); beginPlay(); }}
-                    />
-                )}
                 <div className="absolute inset-x-0 top-0 flex justify-center">
                     <div
                         className="relative"
@@ -649,6 +651,7 @@ export function HuaPage() {
                 </Tooltip>
             </div>
 
+            </div>
             <footer className="mt-8 text-center text-xs text-muted-foreground">化了个学 · {APP_VERSION}(仅供个人娱乐)</footer>
 
             {/* ---------- 弹窗 ---------- */}
@@ -696,11 +699,12 @@ export function HuaPage() {
             </Dialog>
 
             {/* 昵称窗(✕ = 首次未开局则返回大厅; 更换昵称则仅关闭, 保留当前局) */}
-            <Dialog open={nameOpen} onOpenChange={(o) => { if (!o) { if (nameDialogMode === "change") setNameOpen(false); else navigate("/"); } }}>
+            <Dialog open={nameOpen} onOpenChange={(o) => { if (!o) { if (nameDialogMode === "change") setNameOpen(false); else goBack(); } }}>
                 <DialogContent className="sm:max-w-sm">
                     <DialogHeader>
-                        <DialogTitle>{nameDialogMode === "change" ? "更换昵称" : "开始游戏"}</DialogTitle>
-                        <DialogDescription>{nameDialogMode === "change" ? "更换后将用新昵称继续游戏" : "设置昵称后成绩将计入排行榜"}</DialogDescription>
+                        <GameMark />
+                        <DialogTitle>{nameDialogMode === "change" ? "更换昵称" : "化了个学"}</DialogTitle>
+                        <DialogDescription>{nameDialogMode === "change" ? "更换后将用新昵称继续游戏" : "上榜用哪个昵称？也可以选择不上榜。"}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1.5">
@@ -734,8 +738,8 @@ export function HuaPage() {
                         {nameTip && <p className="text-xs text-destructive">{nameTip}</p>}
                     </div>
                     <div className="flex justify-between gap-2">
-                        <Button variant="ghost" onClick={() => { if (nameDialogMode === "change") setNameOpen(false); else navigate("/"); }}>
-                            {nameDialogMode === "change" ? "取消" : "← 返回大厅"}
+                        <Button variant="ghost" onClick={() => { if (nameDialogMode === "change") setNameOpen(false); else goBack(); }}>
+                            {nameDialogMode === "change" ? "取消" : "返回"}
                         </Button>
                         <Button onClick={confirmName} disabled={nameTooLong || nameBad}>
                             {nameDialogMode === "change" ? "确认修改" : "确认开始"}
@@ -801,7 +805,7 @@ export function HuaPage() {
                 <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>三分钟看懂怎么玩,新手不迷路</DialogDescription>
+                        <DialogDescription>玩法与计分规则</DialogDescription>
                     </DialogHeader>
                     <GameRules />
                 </DialogContent>
@@ -822,19 +826,7 @@ export function HuaPage() {
             )}
 
             {/* v2.3.17: 开局屏 —— 之前记住昵称就自动开局, 玩家没机会重选难度/排行 */}
-            {!started && (
-                <ReadyOverlay
-                    title="化了个学"
-                    lines={[
-                        `本局 ${HLGX_DIFFICULTIES[readyMode].layers.reduce((a, b) => a + b * b, 0)} 张牌,难度以面板里选中的为准。`,
-                        "点未被压住的牌进手牌槽, 凑齐 3 张同类消除; 槽满且无三消则失败。",
-                        "能点的牌看得到物质名, 下一层只能看个大概, 更深的显示「?」。",
-                        "长按卡牌可查看它的性质简介。",
-                    ]}
-                    buttonLabel="开始消牌"
-                    onStart={() => { game.applyMode(readyMode); beginPlay(); }}
-                />
-            )}
+
 
             <NameConfirmDialog
                 open={nameConfirmOpen}

@@ -1,3 +1,5 @@
+import { GameMark } from "@/platform/GameMark";
+import { Volume2, VolumeX, RotateCcw } from "lucide-react";
 /*
  * 分了个类 · 游戏页 (/flgl)
  * ========================
@@ -10,9 +12,8 @@
 import { useEffect, useRef, useState } from "react";
 import { shanghaiDate, dailyModeFor, dailyRng } from "@/shared/daily";
 import { makeSeedPicker, rngFromSeed } from "@/shared/rng";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { recordPlay, boundName } from "@/shared/playerProfile";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,7 @@ import { RankPartToggle, readSkipRank, storeSkipRank } from "@/platform/RankPart
 import { NameEntryDialog, storedIdentity } from "@/platform/NameEntryDialog";
 import { fetchRankToken } from "@/lib/rankToken";
 import { reportPlayLog } from "@/shared/playlog";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 import {
     BELT_CAPACITY_OF, CATS_OF, FLGL_INTERVAL, ROUND_TOTAL, judge, newGame, spawnNow, tick, wrongHint,
@@ -70,6 +71,7 @@ function Formula({ sub }: { sub: Substance }) {
 }
 
 export function FlglPage() {
+    const goBack = usePageBack();
     const [phase, setPhase] = useState<"ready" | "playing" | "result">("ready");
     /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定, 种子由日期决定) */
     const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
@@ -91,7 +93,6 @@ export function FlglPage() {
     const [skipRank, setSkipRank] = useState(() => readSkipRank());
     const rankActive = !!name.trim() && !skipRank;
     /* 首次进入昵称弹窗(v1.1.2): 本机从未填过昵称且未勾选不参与时弹出(手游/端游一致) */
-    const navigate = useNavigate();
     const [entryOpen, setEntryOpen] = useState(() => !storedIdentity());
     const confirmEntry = (n: string, skip: boolean) => {
         if (n) {
@@ -307,7 +308,7 @@ export function FlglPage() {
         <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
             {/* 顶栏: 返回 / 标题 / 重开(标题独占一行, v2.3.10 同构) */}
             <header className="mb-2 flex items-center gap-2">
-                <LevelNav parent="/subject/chemistry" className="-ml-2" />
+                <LevelNav parent="/subject/chemistry" />
                 <h1 className="flex-1 whitespace-nowrap text-center text-lg font-extrabold">分了个类</h1>
                 <div className="flex shrink-0 items-center gap-1">
                     <Button
@@ -318,9 +319,9 @@ export function FlglPage() {
                         aria-label="静音开关"
                         title={muted ? "已静音" : "音效"}
                     >
-                        {muted ? "🔇" : "🔊"}
+                        {muted ? <VolumeX /> : <Volume2 />}
                     </Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始" title="重新开始本局">⟳</Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => start(mode)} aria-label="重新开始" title="重新开始本局"><RotateCcw /></Button>
                 </div>
             </header>
 
@@ -373,12 +374,12 @@ export function FlglPage() {
 
             {phase === "ready" && (
                 <div className="space-y-4">
-                    <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-                        
-                        <h2 className="text-lg font-bold">开始分类</h2>
+                    <div className="launch-pad rounded-2xl border bg-card text-center">
+                        <GameMark />
+                        <h2 className="text-lg font-bold">给物质分类</h2>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                            每局 {ROUND_TOTAL} 张物质卡,传送带容量 {BELT_CAPACITY_OF[mode]} 张(出牌间隔 {FLGL_INTERVAL[mode]} 秒)。<br />
-                            拖动物质卡放入下方类别按钮;归错扣血(共 3 点),新卡出现时传送带满载则直接落败。
+                            每局 {ROUND_TOTAL} 张牌，每 {FLGL_INTERVAL[mode]} 秒出一张，带上最多放 {BELT_CAPACITY_OF[mode]} 张。<br />
+                            把卡片拖到对应类别。分错扣 1 点血，共 3 点。新卡出现时传送带已满，本局就结束了。
                         </p>
                         <Button className="mt-5" size="lg" onClick={() => start(mode)}>开始分类({ROUND_TOTAL} 张)</Button>
                     </div>
@@ -553,23 +554,13 @@ export function FlglPage() {
                 <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>三分钟看懂怎么玩,新手不迷路</DialogDescription>
+                        <DialogDescription>玩法与计分规则</DialogDescription>
                     </DialogHeader>
                     <FlglRules />
                 </DialogContent>
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
-            <FirstTimeGuide
-                game="flgl"
-                title="分了个类 · 新手引导"
-                rule="传送带送来物质卡, 把它们拖进正确的类别。"
-                points={[
-                    "把卡拖到屏幕中间的类别按钮上, 拖对得分、拖错扣血",
-                    "类别按钮数量随难度变化: 简单 6 / 标准 8 / 困难 9",
-                    "共 3 点血, 血空即失败",
-                ]}
-            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}
@@ -581,9 +572,14 @@ export function FlglPage() {
 
             {/* 首次进入昵称弹窗(✕/返回大厅 = 放弃进入) */}
             <NameEntryDialog
+                guide={{ game: "flgl", rule: "传送带送来物质卡, 把它们拖进正确的类别。", points: [
+                    "把卡拖到屏幕中间的类别按钮上, 拖对得分、拖错扣血",
+                    "类别按钮数量随难度变化: 简单 6 / 标准 8 / 困难 9",
+                    "共 3 点血, 血空即失败",
+                ] }}
                 open={entryOpen}
                 gameName="分了个类"
-                onDismiss={() => navigate("/")}
+                onDismiss={goBack}
                 onConfirm={confirmEntry}
             />
 

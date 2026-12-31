@@ -1,3 +1,6 @@
+import { FirstTimeGuide } from "./FirstTimeGuide";
+import { markTutorial, tutorialDone } from "@/shared/playerProfile";
+import { GameMark } from "./GameMark";
 /*
  * p了个s · 首次进入昵称弹窗(四游戏共用, 参照化了个学 v2.2.7/v2.4.2 昵称窗)
  * ======================================================================
@@ -28,6 +31,7 @@ export function storedIdentity(): boolean {
 }
 
 interface Props {
+    guide: { game: string; rule: string; points: string[] };
     open: boolean;
     /** 游戏名(标题文案): 英了个语 / 错了个字 / 分了个类 / 配了个平 */
     gameName: string;
@@ -37,11 +41,20 @@ interface Props {
     onConfirm: (name: string, skip: boolean) => void;
 }
 
-export function NameEntryDialog({ open, gameName, onDismiss, onConfirm }: Props) {
+export function NameEntryDialog({ open, gameName, guide, onDismiss, onConfirm }: Props) {
     const [name, setName] = useState(() => {
         try { return localStorage.getItem(NAME_KEY)?.trim() || ""; } catch { return ""; }
     });
     const [skip, setSkip] = useState(false);
+
+    const [newPlayer] = useState(() => open);
+    // For a new identity, show the rules inside the name form. Never mount two dialogs.
+    if (!open) return newPlayer ? null : <FirstTimeGuide {...guide} title={gameName + " · 新手引导"} />;
+    const showGuide = !tutorialDone(guide.game);
+    const submit = () => {
+        if (showGuide) markTutorial(guide.game);
+        onConfirm(skip ? "" : name.trim(), skip);
+    };
 
     const nameCount = [...name].length;
     const nameTooLong = nameCount > 10;
@@ -50,26 +63,33 @@ export function NameEntryDialog({ open, gameName, onDismiss, onConfirm }: Props)
 
     return (
         <Dialog open={open} onOpenChange={(o) => { if (!o) onDismiss(); }}>
-            <DialogContent className="sm:max-w-sm">
+            <DialogContent className="name-sheet sm:max-w-sm" onOpenAutoFocus={e => { if (matchMedia("(pointer: coarse)").matches) e.preventDefault(); }}>
                 <DialogHeader>
-                    <DialogTitle>开始游戏</DialogTitle>
-                    <DialogDescription>{gameName}:设置昵称后成绩将计入排行榜</DialogDescription>
+                    <GameMark />
+                    <DialogTitle>{gameName}</DialogTitle>
+                    <DialogDescription>上榜用哪个昵称？也可以选择不上榜。</DialogDescription>
                 </DialogHeader>
+                {showGuide && (
+                    <details className="entry-help">
+                        <summary>怎么玩</summary>
+                        <p>{guide.rule}</p>
+                        <ul>{guide.points.map(point => <li key={point}>{point}</li>)}</ul>
+                    </details>
+                )}
                 <div className="space-y-3">
                     <div className="space-y-1.5">
                         <Label htmlFor="entry-name">昵称</Label>
                         <Input
                             id="entry-name"
                             value={name}
-                            placeholder="输入昵称(最多 10 个字)"
-                            autoFocus
+                            placeholder="最多 10 个字"
                             disabled={skip}
                             onChange={(e) => setName(e.target.value)}
-                            onKeyDown={(e) => { if (e.key === "Enter" && canConfirm) onConfirm(name.trim(), false); }}
+                            onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing && canConfirm) submit(); }}
                         />
                         <div className="flex items-center justify-between text-xs">
                             <span className={nameBad || nameTooLong ? "font-semibold text-destructive" : "text-muted-foreground"}>
-                                {nameBad ? "⚠ 昵称包含违禁词,请更换" : nameTooLong ? "⚠ 昵称最多 10 个字" : "昵称长度"}
+                                {nameBad ? "⚠ 昵称包含违禁词,请更换" : nameTooLong ? "⚠ 昵称最多 10 个字" : "已输入"}
                             </span>
                             <span className={cn("tabular-nums", nameTooLong ? "font-semibold text-destructive" : "text-muted-foreground")}>
                                 {nameCount}/10
@@ -82,9 +102,9 @@ export function NameEntryDialog({ open, gameName, onDismiss, onConfirm }: Props)
                     </label>
                 </div>
                 <div className="flex justify-between gap-2">
-                    <Button variant="ghost" onClick={onDismiss}>← 返回大厅</Button>
+                    <Button variant="ghost" onClick={onDismiss}>返回</Button>
                     <Button
-                        onClick={() => onConfirm(skip ? "" : name.trim(), skip)}
+                        onClick={submit}
                         disabled={!skip && !canConfirm}
                     >
                         确认开始

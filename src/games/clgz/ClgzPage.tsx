@@ -1,3 +1,5 @@
+import { GameMark } from "@/platform/GameMark";
+import { Volume2, VolumeX } from "lucide-react";
 /*
  * 错了个字 · 游戏页 (/clgz)
  * ========================
@@ -7,11 +9,10 @@
  * 榜单: 独立 API /clgz/api/rank, 排序 得分↓ → 用时↑ → 提交早者优先。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FirstTimeGuide } from "@/platform/FirstTimeGuide";
 import { randomSeed, rngFromSeed, seedFromUrl } from "@/shared/rng";
 import { shanghaiDate, dailyRng } from "@/shared/daily";
 import { recordPlay, boundName } from "@/shared/playerProfile";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ import { NameEntryDialog, storedIdentity } from "@/platform/NameEntryDialog";
 import { HLGX_Audio } from "@/shared/audio";
 import { fetchRankToken } from "@/lib/rankToken";
 import { CLGZ_VERSION } from "./version";
-import { LevelNav } from "@/platform/LevelNav";
+import { LevelNav, usePageBack } from "@/platform/LevelNav";
 import { IdBindHint } from "@/platform/IdBindHint";
 
 const ROUNDS = 8;      // 每局题数
@@ -49,6 +50,7 @@ interface ResultInfo {
 }
 
 export function ClgzPage() {
+    const goBack = usePageBack();
     /* v1.4.2 单科版: 学科子页用 /clgz?subject=xxx 进入, 该科目预选且锁定(不可多选) */
     const [searchParams] = useSearchParams();
     const lockedSubject = (() => {
@@ -72,7 +74,6 @@ export function ClgzPage() {
     const [skipRank, setSkipRank] = useState(() => readSkipRank());
     const rankActive = !!name.trim() && !skipRank;
     /* 首次进入昵称弹窗(v1.0.8): 本机从未填过昵称且未勾选不参与时弹出; 关闭后仍在选题屏(错了个字需要先选科目) */
-    const navigate = useNavigate();
     const [entryOpen, setEntryOpen] = useState(() => !storedIdentity());
     const confirmEntry = (n: string, skip: boolean) => {
         if (n) {
@@ -363,7 +364,7 @@ export function ClgzPage() {
                         aria-label="静音开关"
                         title={muted ? "已静音" : "音效"}
                     >
-                        {muted ? "🔇" : "🔊"}
+                        {muted ? <VolumeX /> : <Volume2 />}
                     </Button>
                 </div>
             </header>
@@ -394,14 +395,15 @@ export function ClgzPage() {
 
             {phase === "select" && (
                 <div className="space-y-5">
-                    <div className="rounded-2xl border bg-card p-5 shadow-sm">
-                        <h2 className="mb-1 text-lg font-bold">{lockedSubject ? "本局科目" : "选择考察科目"}</h2>
+                    <div className="launch-pad handwriting rounded-2xl border bg-card p-5 shadow-sm">
+                        <GameMark />
+                        <h2 className="mb-1 text-lg font-bold">{lockedSubject ? "本局科目" : "选择科目"}</h2>
                         <p className="mb-4 text-sm text-muted-foreground">
                             {lockedSubject
                                 ? `当前为「${lockedLabel}」单科版,共 ${total} 字,每局随机抽 ${Math.min(ROUNDS, total)} 字。`
                                 : `可单选或多选,所选科目共 ${total} 字,每局随机抽 ${Math.min(ROUNDS, total)} 字。`}
                         </p>
-                        <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="grid gap-2 sm:grid-cols-2 sm:[&>:only-child]:col-span-2">
                             {CLGZ_SUBJECTS.map((s) => {
                                 const on = subjects.includes(s.key);
                                 if (lockedSubject && !on) return null;   // 单科版: 只显示锁定的那一科
@@ -618,23 +620,13 @@ export function ClgzPage() {
                 <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>玩法介绍</DialogTitle>
-                        <DialogDescription>三分钟看懂怎么玩,新手不迷路</DialogDescription>
+                        <DialogDescription>玩法与计分规则</DialogDescription>
                     </DialogHeader>
                     <ClgzRules />
                 </DialogContent>
             </Dialog>
 
             {/* 改名二次确认(确认后保存并重开本局) */}
-            <FirstTimeGuide
-                game="clgz"
-                title="错了个字 · 新手引导"
-                rule="看题目在画框里手写要求的字, AI 识别判定。"
-                points={[
-                    "写对且能辨认就得分, 写错会告诉你 AI 认成了什么",
-                    "第一次写错会提示这个名称一共几个字; 写不出来可以点「跳过本题」",
-                    "一局 8 题, 用时越短排名越靠前",
-                ]}
-            />
 
             <NameConfirmDialog
                 open={nameConfirmOpen}
@@ -646,9 +638,14 @@ export function ClgzPage() {
 
             {/* 首次进入昵称弹窗(✕/返回大厅 = 放弃进入; 确认后回到选题屏) */}
             <NameEntryDialog
+                guide={{ game: "clgz", rule: "看题目在画框里手写要求的字, AI 识别判定。", points: [
+                    "写对且能辨认就得分, 写错会告诉你 AI 认成了什么",
+                    "第一次写错会提示这个名称一共几个字; 写不出来可以点「跳过本题」",
+                    "一局 8 题, 用时越短排名越靠前",
+                ] }}
                 open={entryOpen}
                 gameName="错了个字"
-                onDismiss={() => navigate("/")}
+                onDismiss={goBack}
                 onConfirm={confirmEntry}
             />
 

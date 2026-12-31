@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
 import { LevelNav } from "./LevelNav";
 import { loadProfile } from "@/shared/playerProfile";
-import { DAILY_MODE_LABEL, dailyGameFor, dailyModeFor, shanghaiDate } from "@/shared/daily";
+import { DAILY_MODE_LABEL, dailyGameFor, dailyModeFor } from "@/shared/daily";
 
-const GAME_NAME: Record<string, string> = { llgs: "历了个史", hlgx: "化了个学", ylgy: "英了个语", clgz: "错了个字", flgl: "分了个类", plgp: "配了个平", mlgx: "默了个写" };
+import { GAME_NAME, useToday } from "./useToday";
 const GAME_TO: Record<string, string> = { hlgx: "/hlgx/hua?daily=1", ylgy: "/ylgy?daily=1", clgz: "/clgz?daily=1", flgl: "/flgl?daily=1", plgp: "/plgp?daily=1", mlgx: "/mlgx?daily=1", llgs: "/llgs?daily=1" };
 
 interface DayEntry { rank: number; name: string; score: number; time: number; attempts: number }
@@ -20,7 +20,7 @@ interface DayData { date: string; game: string; mode: string; entries: DayEntry[
 
 export function DailyPage() {
     const navigate = useNavigate();
-    const today = shanghaiDate();
+    const today = useToday();
     const game = dailyGameFor(today);
     const mode = dailyModeFor(game, today);
     const prof = loadProfile();
@@ -28,25 +28,28 @@ export function DailyPage() {
     const [data, setData] = useState<DayData | null>(null);
     const [loading, setLoading] = useState(true);
 
+    const [failed, setFailed] = useState(false);
+    const [retry, setRetry] = useState(0);
     useEffect(() => {
         let alive = true;
         setLoading(true);
+        setFailed(false);
+        setData(null);
         const q = prof.code ? `&code=${encodeURIComponent(prof.code)}` : "";
         fetch(`/api/daily?date=${today}${q}`)
-            .then((r) => r.json())
-            .then((d) => { if (alive && d?.ok) setData(d); })
-            .catch(() => { /* 忽略 */ })
+            .then((r) => { if (!r.ok) throw Error(); return r.json(); })
+            .then((d) => { if (!d?.ok || !Array.isArray(d.entries)) throw Error(); if (alive) setData(d); })
+            .catch(() => { if (alive) setFailed(true); })
             .finally(() => { if (alive) setLoading(false); });
         return () => { alive = false; };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [today, prof.code, retry]);
 
     const needBind = !prof.code;
     const needName = !!prof.code && !prof.name;
     const played = !!data?.me;
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
+        <div className="platform-view mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             <header className="mb-4 flex items-center gap-3">
                 <LevelNav />
                 <h1 className="text-xl font-bold">每日一关</h1>
@@ -61,7 +64,7 @@ export function DailyPage() {
                     <span className="text-xs text-muted-foreground">· {DAILY_MODE_LABEL[mode]}难度</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    每天一关,<b>全站同一套题</b>(由日期决定),当日只记一次成绩。每天完成即打卡,断一天连续天数从 1 重新算。
+                    每天零点换题，<b>所有人做同一套题</b>，当天只记一次成绩。连续打卡中断后，从第 1 天重新算。
                 </p>
 
                 {needBind && (
@@ -88,7 +91,7 @@ export function DailyPage() {
                         ) : (
                             <div className="flex flex-wrap items-center gap-2">
                                 <Button onClick={() => navigate(GAME_TO[game] ?? "/")}>开始今日挑战</Button>
-                                <span className="text-xs text-muted-foreground">今日未打卡{data && data.streak > 0 ? ` · 当前连续 ${data.streak} 天` : ""}</span>
+                                <span className="text-xs text-muted-foreground">{failed ? "暂时无法确认打卡状态" : "今日未打卡"}{data && data.streak > 0 ? ` · 当前连续 ${data.streak} 天` : ""}</span>
                             </div>
                         )}
                     </div>
@@ -100,8 +103,10 @@ export function DailyPage() {
                 <h2 className="text-sm font-semibold">今日榜{data ? `（${data.total} 人）` : ""}</h2>
                 {loading ? (
                     <p className="mt-3 text-xs text-muted-foreground">加载中…</p>
+                ) : failed ? (
+                    <p role="alert" className="mt-3 text-sm">今日榜加载失败。<Button className="ml-2 min-h-11" variant="outline" onClick={() => setRetry(n => n + 1)}>重试</Button></p>
                 ) : !data || data.entries.length === 0 ? (
-                    <p className="mt-3 text-xs text-muted-foreground">今天还没有人上榜,第一个来试试?</p>
+                    <p className="mt-3 text-xs text-muted-foreground">今天还没有人上榜。</p>
                 ) : (
                     <ul className="mt-3 space-y-1.5">
                         {data.entries.map((e) => (

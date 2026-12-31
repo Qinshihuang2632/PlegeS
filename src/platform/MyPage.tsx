@@ -164,7 +164,7 @@ export function MyPage() {
     const totalPlays = Object.values(profile.games).reduce((a, g) => a + (g.plays || 0), 0);
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
+        <div className="profile-page mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             <header className="mb-5 flex items-center gap-3">
                 <LevelNav />
                 <h1 className="text-xl font-bold">我的档案</h1>
@@ -175,8 +175,8 @@ export function MyPage() {
             <section className="rounded-2xl border bg-card p-5 shadow-sm">
                 <h2 className="text-sm font-semibold">个人 ID</h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    个人 ID 相当于你的身份凭证: 换设备、清缓存后用它可以恢复游玩记录与设置。
-                    <b>只完整显示一次</b>, 请生成后立刻保存 —— 它不包含任何个人信息。
+                    换设备或清缓存后，可以用个人 ID 恢复记录和设置。
+                    ID <b>只完整显示一次</b>，生成后请妥善保管。
                 </p>
 
                 {profile.code ? (
@@ -206,7 +206,7 @@ export function MyPage() {
             <section className="mt-4 rounded-2xl border bg-card p-5 shadow-sm">
                 <h2 className="text-sm font-semibold">昵称绑定</h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    昵称全站唯一、与个人 ID 绑定: 绑定后排行榜成绩会记在你名下。改名 7 天只能一次；改名不会自动认领新昵称的旧成绩，其他昵称的旧记录请用下方「认领其他昵称的记录」(需管理员审核)。
+                    每个昵称只能绑定一个 ID，每 7 天可改一次。改名后，旧成绩需要单独认领。
                 </p>
                 {profile.code ? (
                     <>
@@ -229,7 +229,7 @@ export function MyPage() {
             <section className="mt-4 rounded-2xl border bg-card p-5 shadow-sm">
                 <h2 className="text-sm font-semibold">认领其他昵称的记录</h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    以前用过多个昵称? 可以把其他昵称的榜上记录也绑到当前账号下: 提交后由管理员审核, 通过后这些记录会归入你的「我的成绩」。榜上记录仍显示原昵称, 不会改动他人成绩。
+                    选中你以前用过的昵称。审核通过后，旧记录会加入「我的成绩」，榜单仍显示原昵称。
                 </p>
                 {profile.code && profile.name ? (
                     <>

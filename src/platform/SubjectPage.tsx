@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { PLATFORM_VERSION } from "@/version";
-import { findSubject } from "@/shared/subjects";
+import { SubjectKey } from "./SubjectKey";
+import { findSubject, playableCount } from "@/shared/subjects";
 import { LevelNav } from "./LevelNav";
 
 /** 学科子页: /subject/:key —— 列出该学科的小游戏 */
@@ -19,15 +20,15 @@ export function SubjectPage() {
     }
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-3xl px-4 pb-10 pt-6">
+        <div className="mx-auto min-h-dvh w-full max-w-4xl px-4 pb-10 pt-6 platform-view subject-view">
             <header className="mb-5 flex items-center gap-3">
                 <LevelNav />
-                {/* v2.9.12: 标题只留两字学科名 —— 「数 数学」读起来是重复, 单字只在主界面卡片做大字标识 */}
+                <SubjectKey id={subject.key} />
                 <h1 className="text-xl font-bold">{subject.name}</h1>
-                <span className="ml-auto text-xs text-muted-foreground">{subject.games.filter((g) => !g.comingSoon).length} 款可玩</span>
+                <span className="ml-auto text-xs text-muted-foreground">{playableCount(subject)} 款可玩</span>
             </header>
 
-            <main className="grid gap-4 sm:grid-cols-2">
+            <main className="grid gap-4 sm:grid-cols-2 sm:[&>:only-child]:col-span-2">
                 {subject.games.map((g) => g.comingSoon ? (
                     /* 敬请期待占位卡: 不可点击、主体灰色(错词斩 / 无限飞花令) */
                     <div
@@ -47,7 +48,7 @@ export function SubjectPage() {
                     >
                         <h2 className="text-lg font-bold">{g.title}</h2>
                         <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{g.desc}</p>
-                        <span className="mt-4 inline-block rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-success">● 可玩</span>
+                        <span className="mt-4 inline-block rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-foreground">进入游戏 →</span>
                     </Link>
                 ))}
             </main>

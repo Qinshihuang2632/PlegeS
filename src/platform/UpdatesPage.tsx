@@ -10,7 +10,7 @@ import { LevelNav } from "./LevelNav";
 
 export function UpdatesPage() {
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
+        <div className="updates-page mx-auto min-h-dvh w-full max-w-2xl px-4 pb-10 pt-6">
             <header className="mb-5 flex items-center gap-3">
                 <LevelNav />
                 <h1 className="text-xl font-bold">更新日志</h1>
@@ -18,7 +18,7 @@ export function UpdatesPage() {
             </header>
 
             <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
-                这里列出各游戏和平台的<b>历次更新</b>(最新的在最上面)。玩法改得多的时候,旧的打法可能已经不适用了,拿不准就来这儿看一眼。
+                平台与各款游戏的更新记录。
             </p>
 
             <ul className="space-y-3">

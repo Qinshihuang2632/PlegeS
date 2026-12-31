@@ -82,15 +82,21 @@ export function LegacyRankRedirect() {
 export function RankPage() {
     const { game: gameParam } = useParams<{ game?: string }>();
     const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
     // v2.11.2: 排行榜地址改为 /rank/<游戏缩写> (ps.lingben.top/rank/ylgy);
     // 旧 /hlgx/rank?game=xxx 走 LegacyRankRedirect 兼容跳转; /rank 无参数默认 hlgx
     const rawGame = gameParam ?? searchParams.get("game") ?? "hlgx";
     const g0 = rawGame === "ws" ? "ylgy" : rawGame;
     const game: GameKey = GAMES.some((x) => x.key === g0) ? (g0 as GameKey) : "hlgx";
-    const [curMode, setCurMode] = useState<string>(() => (game === "clgz" ? "all" : "normal"));
-    useEffect(() => { setCurMode(game === "clgz" ? "all" : "normal"); }, [game]);
     const [curPlatform, setCurPlatform] = useState<Platform>(() => detectPlatform());
+    return <Leaderboard key={game} game={game} curPlatform={curPlatform} setCurPlatform={setCurPlatform} />;
+}
+
+function Leaderboard({game, curPlatform, setCurPlatform}: {
+    game: GameKey; curPlatform: Platform; setCurPlatform: (platform: Platform) => void;
+}) {
+    const navigate = useNavigate();
+    const [curMode, setCurMode] = useState(game === "clgz" ? "all" : "normal");
+    const [retry, setRetry] = useState(0);
     const [entries, setEntries] = useState<RankEntry[] | null>(null);
     const [showRules, setShowRules] = useState(false);
     const [error, setError] = useState(false);
@@ -101,16 +107,17 @@ export function RankPage() {
         setError(false);
         const api = game === "ylgy" ? "/ylgy/api/rank" : game === "clgz" ? "/clgz/api/rank" : game === "flgl" ? "/flgl/api/rank" : game === "plgp" ? "/plgp/api/rank" : game === "llgs" ? "/llgs/api/rank" : game === "mlgx" ? "/mlgx/api/rank" : "/hlgx/api/rank";
         fetch(`${api}?mode=${curMode}&platform=${curPlatform}`)
-            .then((res) => res.json())
+            .then((res) => { if (!res.ok) throw Error(); return res.json(); })
             .then((data: { rank?: RankEntry[] }) => {
-                if (!cancelled) setEntries(data.rank ?? []);
+                if (!Array.isArray(data.rank)) throw Error();
+                if (!cancelled) setEntries(data.rank);
             })
             .catch(() => { if (!cancelled) setError(true); });
         return () => { cancelled = true; };
-    }, [game, curMode, curPlatform]);
+    }, [game, curMode, curPlatform, retry]);
 
     const switchGame = (g: GameKey) => {
-        if (g !== game) navigate(`/rank/${g}`);
+        if (g !== game) navigate(`/rank/${g}`, { replace: true });
     };
 
     const rule = game === "ylgy"
@@ -128,7 +135,7 @@ export function RankPage() {
                 : "剩余血量多 → 成功消除组数多 → 用时短 → 技能使用次数少(失败记录也会上榜,0 心玩家中消除组数多者排前);榜单按平台分开,成绩只与本平台比较;「版本」列对应当局游戏版本,不同版本难度有别,便于横向比较";
 
     return (
-        <div className="mx-auto min-h-dvh w-full max-w-2xl px-3 pb-10 pt-3">
+        <div className="platform-view mx-auto min-h-dvh w-full max-w-4xl px-3 pb-10 pt-3">
             <header className="mb-3 flex items-center gap-2">
                 <LevelNav />
                 <h1 className="flex-1 text-center text-lg font-extrabold">排行榜</h1>
@@ -136,13 +143,13 @@ export function RankPage() {
             </header>
 
             {/* 游戏切换(化了个学 / 英了个语) */}
-            <div className="mb-2 flex justify-center gap-1 rounded-full bg-secondary/60 p-1">
+            <div className="game-picker mb-3">
                 {GAMES.map(({ key, label }) => (
                     <button
-                        key={key}
+                        key={key} aria-pressed={game === key}
                         onClick={() => switchGame(key)}
                         className={cn(
-                            "flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition",
+                            "min-h-10 flex-1 rounded-full px-1 py-1.5 text-sm font-semibold transition",
                             game === key ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",
                         )}
                     >
@@ -155,10 +162,10 @@ export function RankPage() {
             <div className="mb-2 flex justify-center gap-1 rounded-full bg-muted p-1">
                 {(game === "ylgy" ? YLGY_MODES : game === "clgz" ? CLGZ_MODES : game === "flgl" ? FLGL_MODES : game === "plgp" ? PLGP_MODES : game === "llgs" || game === "mlgx" ? FLGL_MODES : MODES).map(({ mode, label }) => (
                     <button
-                        key={mode}
+                        key={mode} aria-pressed={curMode === mode}
                         onClick={() => setCurMode(mode)}
                         className={cn(
-                            "flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition",
+                            "min-h-10 flex-1 rounded-full px-1 py-1.5 text-sm font-semibold transition",
                             curMode === mode ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",
                         )}
                     >
@@ -171,10 +178,10 @@ export function RankPage() {
             <div className="mb-2 flex justify-center gap-1 rounded-full bg-secondary/60 p-1">
                 {(["desktop", "mobile"] as Platform[]).map((p) => (
                     <button
-                        key={p}
+                        key={p} aria-pressed={curPlatform === p}
                         onClick={() => setCurPlatform(p)}
                         className={cn(
-                            "flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition",
+                            "min-h-10 flex-1 rounded-full px-1 py-1.5 text-sm font-semibold transition",
                             curPlatform === p ? "bg-card text-foreground shadow" : "text-muted-foreground hover:text-foreground",
                         )}
                     >
@@ -189,7 +196,7 @@ export function RankPage() {
                 className="mb-3 w-full rounded-lg px-3 py-2 text-center text-xs text-muted-foreground transition hover:bg-muted"
                 aria-expanded={showRules}
             >
-                {showRules ? "▾ " : "▸ "}排名规则:点击查看
+                {showRules ? "▾ " : "▸ "}排名规则
             </button>
             {showRules && (
                 <p className="mb-3 rounded-xl bg-muted/60 p-3 text-center text-xs leading-relaxed text-muted-foreground">
@@ -201,7 +208,7 @@ export function RankPage() {
 
             {/* 榜单 */}
             {error ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">加载失败,请检查网络后重试</p>
+                <p className="py-10 text-center text-sm text-muted-foreground">榜单加载失败。<button className="min-h-11 px-3 font-bold underline" onClick={() => setRetry(n => n + 1)}>重试</button></p>
             ) : entries === null ? (
                 <div className="space-y-2">
                     {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-11 w-full rounded-xl" />)}
@@ -211,7 +218,7 @@ export function RankPage() {
             ) : (
                 <>
                     {/* 桌面表格 */}
-                    <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm sm:block">
+                    <div className="hidden overflow-hidden rounded-2xl border bg-card shadow-sm md:block">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
@@ -232,7 +239,7 @@ export function RankPage() {
                                 {entries.map((e, i) => (
                                     <tr key={i} className="border-b border-muted/60 last:border-0">
                                         <td className="px-4 py-2.5">{MEDALS[i] ?? i + 1}</td>
-                                        <td className="px-4 py-2.5 font-semibold">{e.name}</td>
+                                        <td className="max-w-40 break-all px-4 py-2.5 font-semibold">{e.name}</td>
                                         <td className="px-4 py-2.5">
                                             {(game === "clgz" || game === "flgl" || game === "plgp" || game === "llgs" || game === "mlgx")
                                                 ? (game === "clgz"
@@ -251,7 +258,7 @@ export function RankPage() {
                     </div>
 
                     {/* 移动端卡片列表 */}
-                    <div className="space-y-2 sm:hidden">
+                    <div className="space-y-2 md:hidden">
                         {entries.map((e, i) => (
                             <div key={i} className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm">
                                 <span className="w-8 text-center text-lg">{MEDALS[i] ?? i + 1}</span>

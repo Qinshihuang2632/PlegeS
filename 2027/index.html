@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#04060b">
+    <title>新年，开一局。 · p了个s 2027 跨年短片</title>
+    <link rel="stylesheet" href="./cinema.css">
+</head>
+<body>
+    <main id="theater" data-mode="intro" aria-label="p了个s 2027 跨年短片">
+        <video id="film" playsinline webkit-playsinline preload="none" aria-label="跨年短片，时长 54 秒"></video>
+        <div class="cover">
+            <picture>
+                <source media="(orientation:portrait)" srcset="/film/cover-vertical.webp">
+                <img src="/film/cover-wide.webp" alt="" fetchpriority="high">
+            </picture>
+            <div class="invitation">
+                <p>p了个s　 /　2027 跨年短片</p>
+                <h1>新年，开一局。</h1>
+                <button id="start"><svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>播放短片 <span>00:54</span></button>
+            </div>
+        </div>
+        <header>
+            <a href="/" aria-label="返回游戏大厅"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>游戏大厅</a>
+            <a id="save" download aria-label="下载当前画幅的短片" title="下载短片"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+        </header>
+        <section class="end" aria-label="片尾">
+            <h2>新年快乐！</h2>
+            <div><a href="/">去玩一局</a><button id="repeat"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4.2 11a8 8 0 1 1 1.6 6"/></svg>重播</button></div>
+        </section>
+        <div id="controls" role="group" aria-label="播放控制">
+            <button id="toggle" aria-label="暂停">
+                <svg class="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+                <svg class="play-icon" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>
+            </button>
+            <time id="position">00:00</time>
+            <input id="scrub" aria-label="播放进度" type="range" min="0" max="54" step="0.1" value="0">
+            <time>00:54</time>
+            <button id="sound" aria-label="静音"><svg viewBox="0 0 24 24">
+                <path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/>
+                <path class="sound-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+                <path class="mute-icon" d="m16 9 6 6m0-6-6 6"/>
+            </svg></button>
+            <button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+        </div>
+        <div id="error" role="alert" hidden>短片暂时无法播放。<button id="retry">重新加载</button></div>
+        <noscript>请开启 JavaScript 或 <a href="/film/2027-wide.mp4">直接播放短片</a>。</noscript>
+    </main>
+    <script type="module" src="/src/film.ts"></script>
+</body>
+</html>

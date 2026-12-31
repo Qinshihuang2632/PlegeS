@@ -1,30 +1,36 @@
-/*
- * 层级导航(v2.9.12)
- * ==================
- * 加了学科子页之后, 游戏页的「返回大厅」会直接跳回最外层, 丢掉「学科」这一层。
- * 这里统一提供两个入口: 上一级(学科子页) + 大厅。
- * 刻意做成紧凑文字链接(不是按钮): 游戏顶栏还要放标题/静音/重开, 手机宽度经不起两个胶囊。
- */
-import { Link } from "react-router";
+import { ChevronLeft, House } from "lucide-react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { findSubject } from "@/shared/subjects";
 import { cn } from "@/lib/utils";
 
-const LINK = "shrink-0 whitespace-nowrap text-xs text-muted-foreground transition hover:text-foreground";
+// Only traverse a previous entry created in this router. A deep link may have
+// an unrelated external page behind it, in which case use the logical parent.
+export function usePageBack(parent?: string) {
+    const navigate = useNavigate();
+    const { pathname } = useLocation();
+    const [params] = useSearchParams();
+    const subjects: Record<string, string> = {
+        "/hlgx/hua": "chemistry", "/plgp": "chemistry", "/flgl": "chemistry",
+        "/ylgy": "english", "/llgs": "history", "/mlgx": "chinese",
+    };
+    const key = params.get("subject") ?? "";
+    const aliases: Record<string, string> = { phys:"physics", chem:"chemistry", bio:"biology", hist:"history", geo:"geography" };
+    const subject = pathname === "/clgz" ? findSubject(aliases[key] ?? key)?.key : subjects[pathname];
+    const fallback = params.get("daily") === "1" ? "/daily" : parent ?? (subject ? "/subject/" + subject : "/");
+    return () => {
+        if (window.history.state?.idx > 0) navigate(-1);
+        else navigate(fallback, { replace: true });
+    };
+}
 
-export function LevelNav({ parent, className, parentLabel = "上一级" }: {
-    /** 上一级路径; 不传则只显示「大厅」 */
-    parent?: string;
-    className?: string;
-    parentLabel?: string;
+export function LevelNav({ parent, className, parentLabel = "返回" }: {
+    parent?: string; className?: string; parentLabel?: string;
 }) {
+    const back = usePageBack(parent);
     return (
-        <nav className={cn("flex shrink-0 items-center gap-1", className)} aria-label="页面导航">
-            {parent && (
-                <>
-                    <Link to={parent} className={LINK}>← {parentLabel}</Link>
-                    <span className="text-[10px] text-border" aria-hidden>|</span>
-                </>
-            )}
-            <Link to="/" className={LINK}>大厅</Link>
+        <nav className={cn("level-nav", className)} aria-label="页面导航">
+            <button type="button" onClick={back} aria-label="返回上一页" title={parentLabel}><ChevronLeft /></button>
+            <Link to="/" aria-label="返回大厅" title="游戏大厅"><House /></Link>
         </nav>
     );
 }

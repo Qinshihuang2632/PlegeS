@@ -1,0 +1,53 @@
+* {box-sizing:border-box}
+html,body{margin:0;height:100%;color:#fff;background:#04060b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{--edge:max(18px,3vw);position:fixed;inset:0;overflow:hidden;isolation:isolate;background:#03050a}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+button,a{border:0;padding:0;font:inherit;background:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:7px;cursor:pointer;text-decoration:none;touch-action:manipulation;transition:opacity .25s,background .25s}
+:focus-visible{outline:2px solid #ffd599;outline-offset:3px}
+video,.cover,.end{position:absolute;inset:0;width:100%;height:100%}
+video{object-fit:contain;cursor:pointer;background:#03050a}
+.cover,.end{display:none;overflow:hidden;align-items:center;background:#04060b}
+[data-mode="intro"] .cover,[data-mode="ended"] .end{display:flex}
+.cover picture{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cover img{position:absolute;top:50%;left:73%;transform:translate(-50%,-50%);height:min(127svh,81vw);max-width:none;mask-image:linear-gradient(to right,transparent 5%,black 38%,black 89%,transparent),linear-gradient(to bottom,transparent,black 14%,black 86%,transparent);mask-composite:intersect}
+.invitation{position:relative;margin-left:10vw;text-shadow:0 2px 22px #0007}
+.invitation p{font-size:clamp(13px,1.25vw,19px);color:#f8ce90;letter-spacing:.06em}
+h1,h2{font-weight:600;font-size:clamp(32px,5.4vw,100px);letter-spacing:-.055em;margin:.26em 0 .82em;line-height:1.17}
+#start,.end a{font-size:16px;color:#111217;font-weight:600;padding:0 25px;min-height:54px;border-radius:40px;background:white}
+#start span{font-size:13px;color:#616269;margin-left:4px;font-weight:400}
+#start svg{width:16px}
+.end{justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 108%,#543c1c77,transparent 65%),#05070d}
+.end>div{display:flex;align-items:center;gap:26px}
+header,#controls{display:flex;position:absolute;left:0;right:0;align-items:center;transition:opacity .3s;gap:12px;font-size:14px;padding-inline:max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right))}
+header{justify-content:space-between;top:0;padding-block:max(16px,env(safe-area-inset-top)) 25px;background:linear-gradient(#03050a99,transparent)}
+#controls{bottom:0;padding-block:36px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b);font-size:13px;font-variant-numeric:tabular-nums}
+main:not([data-mode="playing"]) #controls,.play-icon,.mute-icon,.paused .pause-icon,.muted .sound-icon,[hidden]{display:none}
+.paused .play-icon,.muted .mute-icon{display:block}
+#controls button,header a#save{border-radius:50%}
+.quiet:is([data-mode="playing"]) :is(#controls,header):not(:focus-within){opacity:0;pointer-events:none}
+.quiet video{cursor:none}
+input{appearance:none;height:38px;min-width:0;flex:1;margin:0;background:linear-gradient(to right,white var(--progress,0%),#fff5 var(--progress,0%)) no-repeat center/100% 4px;cursor:pointer;accent-color:white}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:white}
+#error,noscript{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#191920;border-radius:20px;padding:14px 24px;white-space:nowrap;font-size:14px}
+#error button{text-decoration:underline}
+@media(hover:hover){a:hover,button:hover{opacity:.84}#controls button:hover,header #save:hover{background:#ffffff20}}
+@media(orientation:portrait){
+    .cover{justify-content:center}
+    .cover img{left:50%;top:36%;height:auto;width:min(116vw,62svh);left:54%}
+    .invitation{margin:0;position:absolute;top:62%;text-align:center}
+    h1,h2{font-size:clamp(32px,9vw,74px)}
+    h1{margin:.4em 0 .83em;padding-left:.72em}
+    #start{font-size:15px;min-height:50px}
+}
+@media(max-width:570px){
+    #controls{gap:4px;padding-inline:6px;font-size:11px}
+    #scrub{margin-inline:4px}
+    #controls button{min-width:40px}
+}
+@media(max-height:510px) and (orientation:landscape){
+    header{padding-block:3px 6px}
+    #controls{padding-block:10px max(3px,env(safe-area-inset-bottom))}
+    #start,.end a{min-height:44px;font-size:14px}
+    .invitation{margin-left:7vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
