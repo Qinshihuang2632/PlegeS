@@ -7,23 +7,29 @@
  *   生成器自算标准答案, 挖空后经回溯求解器验证「唯一解」, 无逻辑漏洞。
  *   校验按横行纵列: 每个词(水平/垂直)填满时校验是否为词库单词, 非法扣血。
  *   生成保证: 每个词都与已放词交叉共享至少 1 格(全图连通), 且边界框受各难度
- *   maxDim 约束(简单 7 / 标准 9 / 困难 10), 图形紧凑不撑爆界面。
+ *   maxDim 约束(简单 8 / 标准 10 / 困难 13), 图形紧凑不撑爆界面。
+ *   v1.7.0: 词库扩充到 6–13 字母派生词/复合词, 难度按「词长 × 词频 × 提示量」分层,
+ *   生成用加权选词控制各难度词长构成(见 wordWeightFor), 仍完全由注入的 rng 驱动。
  *   生成只用「有释义的词」, 保证对局内每个词都能在结算页查看词性与释义。
  * 道具: 填空提示(每局 2 次, 向随机空位填正确字母)/ 含义提示(每局 1 次,
  *       提示随机一个未填完单词的随机一条释义)。
- * 难度: 每词挖空受「已知字母数」配额控制(known 数组, 不挖出只有 1 个字母已知的词):
- *       简单 4 词(4 字母, 首词全提示其余各留 2 字母, 至少 1 交叉格被挖且总空 ≥4)/
- *       标准 6 词(5 字母, 2 全提示 + 2 留 3 字母 + 2 留 2 字母)/
- *       困难 8 词(5 字母课标难词, 1 全提示 + 2 留 3 字母 + 5 留 2 字母); 均保证唯一解。
+ * 难度(v1.7.0 三轴重做: 词长 × 词频 × 提示量; 词数 4/6/6):
+ *       简单 4 词(4 字母高频为主 + 少量 5 字母/简单长词; 首词全提示 known=99, 其余留 2–3 字母;
+ *                至少 1 交叉格被挖且总空 ≥4)/ maxDim 8
+ *       标准 6 词(5 字母 + 约 1/3 的 6–9 字母派生/复合词; 2 全提示 + 2 留 3 字母 + 2 留 2 字母)/ maxDim 10
+ *       困难 6 词(7–13 字母长词派生/复合词 ≥60% + 抽象 5 字母难词; 只留 1–2 个已知字母)/ maxDim 13
+ *       (v1.7.0 词库含 international 13 字母, 困难 maxDim 随之提到 13; 原有唯一解保证不变)
  */
-import { YLGY_WORDS, YLGY_WORDS_HARD } from "./words";
+import { YLGY_WORDS, YLGY_WORDS_HARD, YLGY_LONG_WORDS } from "./words";
 import { YLGY_MEANINGS } from "./meanings";
 import { YLGY_MEANINGS_5 } from "./meanings5";
+import { YLGY_MEANINGS_LONG } from "./meaningsLong";
 
 export const YLGY_DIFFICULTIES = {
-    easy:   { label: "简单", words: 4, len: 4, dictKey: "basic", known: [4, 2, 2, 2], maxDim: 7 },
-    normal: { label: "标准", words: 6, len: 5, dictKey: "basic", known: [5, 5, 3, 3, 2, 2], maxDim: 9 },
-    hard:   { label: "困难", words: 8, len: 5, dictKey: "hard",  known: [5, 3, 3, 2, 2, 2, 2, 2], maxDim: 10 },
+    // known = 每词已知字母下限; 超过词长时由 min(known, word.length) 处理 → 99 表示该词全提示不挖
+    easy:   { label: "简单", words: 4, known: [99, 3, 2, 2], maxDim: 8 },
+    normal: { label: "标准", words: 6, known: [5, 5, 3, 3, 2, 2], maxDim: 10 },
+    hard:   { label: "困难", words: 6, known: [2, 2, 2, 1, 1, 1], maxDim: 13 },
 } as const;
 export type YlgyMode = keyof typeof YLGY_DIFFICULTIES;
 
@@ -38,15 +44,50 @@ export function shuffleArr<T>(a: T[], rng: () => number = Math.random): T[] {
     return a;
 }
 
-/* 单词释义(4/5 字母词库); 无释义返回 null */
+/* 单词释义(4/5 字母词库 + v1.7.0 长词/复合词); 无释义返回 null */
 export function meaningOf(word: string): { pos: string; zh: string }[] | null {
-    return YLGY_MEANINGS[word] ?? YLGY_MEANINGS_5[word] ?? null;
+    return YLGY_MEANINGS[word] ?? YLGY_MEANINGS_5[word] ?? YLGY_MEANINGS_LONG[word] ?? null;
 }
 
-/* 生成词库 = 课标词 ∩ 有释义词(保证本局所有词可解释) */
+/* 生成词库 = 课标词 ∩ 有释义词(保证本局所有词可解释); 各难度按词长/词频混合 */
 export function dictFor(mode: YlgyMode): string[] {
-    const base = YLGY_DIFFICULTIES[mode].dictKey === "hard" ? YLGY_WORDS_HARD : YLGY_WORDS[YLGY_DIFFICULTIES[mode].len];
-    return base.filter(w => meaningOf(w) !== null);
+    let base: string[];
+    if (mode === "easy") base = [...YLGY_WORDS[4], ...YLGY_WORDS[5], ...YLGY_LONG_WORDS.easy];
+    else if (mode === "normal") base = [...YLGY_WORDS[5], ...YLGY_LONG_WORDS.normal];
+    else base = [...YLGY_WORDS_HARD, ...YLGY_LONG_WORDS.hard];
+    return [...new Set(base)].filter(w => meaningOf(w) !== null);
+}
+
+/** 该难度一局「总字母格数」上限(词数 × 该难度最长词长度): 与 functions/ylgy/api/rank.js 的 FILLS_MAX 保持一致 */
+export function maxLettersFor(mode: YlgyMode): number {
+    const dict = dictFor(mode);
+    const maxLen = dict.reduce((m, w) => Math.max(m, w.length), 0);
+    return YLGY_DIFFICULTIES[mode].words * maxLen;
+}
+
+/* 加权选词(2026-12-31 难度重做): 控制三档词长构成 ——
+ *   简单: 4 字母为主 + 少量 5 字母 + 少量简单长词(首词全提示)
+ *   标准: 5 字母为主 + 约 1/3 的 6–9 字母派生/复合词
+ *   困难: 7–13 字母长词派生/复合词 ≥60% + 抽象 5 字母难词
+ * 只影响生成时的抽样概率, 不改变唯一解判定(求解器仍用 dictFor 全量词典)。 */
+const LONG_POOL_SETS: Record<YlgyMode, Set<string>> = {
+    easy: new Set(YLGY_LONG_WORDS.easy),
+    normal: new Set(YLGY_LONG_WORDS.normal),
+    hard: new Set(YLGY_LONG_WORDS.hard),
+};
+export function wordWeightFor(mode: YlgyMode, word: string): number {
+    if (mode === "easy") {
+        if (LONG_POOL_SETS.easy.has(word)) return 4;
+        if (word.length === 4) return 1;
+        if (word.length === 5) return 0.12;
+        return 0.01;
+    }
+    if (mode === "normal") {
+        if (LONG_POOL_SETS.normal.has(word)) return 12;  // 46 长词 ×12 抵消长词交叉位少 → 实测约 1/3
+        return 1;
+    }
+    if (LONG_POOL_SETS.hard.has(word)) return 75;        // 47 长词 ×75 抵消长词交叉位少 → 实测 ≥60%
+    return 1;
 }
 
 export interface PlacedWord {
@@ -66,13 +107,31 @@ export function buildCross(
     dict: string[],
     maxDim = Infinity,
     rng: () => number = Math.random,
+    weightOf?: (w: string) => number,
 ): { words: PlacedWord[]; H: number; W: number; map: Map<string, string> } | null {
     const pool = [...new Set(dict)];
+    /* 按权重无放回随机取一个(不传 weightOf 时退化为均匀随机) */
+    const pickOne = (cands: string[]): string => {
+        if (!weightOf) return cands[Math.floor(rng() * cands.length)];
+        let total = 0;
+        const ws = cands.map((w) => { const v = Math.max(0.0001, weightOf(w)); total += v; return v; });
+        let x = rng() * total;
+        for (let i = 0; i < cands.length; i++) { x -= ws[i]; if (x <= 0) return cands[i]; }
+        return cands[cands.length - 1];
+    };
+    /* 按权重随机排序(加权洗牌): 权重越大概率越靠前; 不传 weightOf 时退化为 shuffleArr */
+    const weightedShuffle = (cands: string[]): string[] => {
+        if (!weightOf) return shuffleArr(cands, rng);
+        return cands
+            .map((w) => ({ w, k: Math.pow(rng() || 1e-12, 1 / Math.max(0.0001, weightOf(w))) }))
+            .sort((a, b) => b.k - a.k)
+            .map((x) => x.w);
+    };
     for (let t = 0; t < 400; t++) {
         const used = new Set<string>();
         const words: PlacedWord[] = [];
         const map = new Map<string, string>();   // "r,c" → letter
-        const first = pool[Math.floor(rng() * pool.length)];
+        const first = pickOne(pool);
         words.push({ word: first, r: 0, c: 0, dir: "h" });
         used.add(first);
         for (let k = 0; k < first.length; k++) map.set(`0,${k}`, first[k]);
@@ -88,7 +147,7 @@ export function buildCross(
                 const idxs = shuffleArr(Array.from({ length: pw.word.length }, (_, i) => i), rng);
                 for (const k of idxs) {
                     const anchor = pw.word[k];
-                    const cands = shuffleArr(pool.filter(w => !used.has(w) && w.includes(anchor) && w !== pw.word), rng);
+                    const cands = weightedShuffle(pool.filter(w => !used.has(w) && w.includes(anchor) && w !== pw.word));
                     for (const w of cands) {
                         // 新词与 pw 垂直交叉: 新词的第 j 个字母 = anchor
                         for (const j of shuffleArr(Array.from({ length: w.length }, (_, i) => i), rng)) {
@@ -312,7 +371,7 @@ export class YlgyGame {
     private buildUniquePuzzle(d: typeof YLGY_DIFFICULTIES[YlgyMode], dict: string[]):
         { words: PlacedWord[]; H: number; W: number; occupied: boolean[][]; puzzle: (string | null)[][]; grid: (string | null)[][] } {
         for (let attempt = 0; attempt < 60; attempt++) {
-            const built = buildCross(d.words, dict, d.maxDim, this.rng);
+            const built = buildCross(d.words, dict, d.maxDim, this.rng, (w) => wordWeightFor(this.mode, w));
             if (!built) continue;
             const { words, H, W, map } = built;
             const occupied: boolean[][] = Array.from({ length: H }, () => Array(W).fill(false));
@@ -325,7 +384,7 @@ export class YlgyGame {
                 cells.push([r, c]);
             }
             // 每词最大挖空数 = 词长 - 该词已知字母数(known=词长 的词全提示不挖)
-            const maxDugPerWord = words.map((_, wi) => d.len - d.known[wi]);
+            const maxDugPerWord = words.map((w, wi) => Math.max(0, w.word.length - Math.min(d.known[wi], w.word.length)));
             const dugPerWord = words.map(() => 0);
             // 该格所属词(至多一横一竖)
             const ownersOf = (r: number, c: number): number[] => {
@@ -391,7 +450,7 @@ export class YlgyGame {
             }
         }
         // 兜底(理论几乎不发生): 全部提示
-        const built = buildCross(d.words, dict, d.maxDim, this.rng) ?? { words: [], H: 1, W: 1, map: new Map<string, string>() };
+        const built = buildCross(d.words, dict, d.maxDim, this.rng, (w) => wordWeightFor(this.mode, w)) ?? { words: [], H: 1, W: 1, map: new Map<string, string>() };
         const occupied: boolean[][] = Array.from({ length: built.H }, () => Array(built.W).fill(false));
         const grid: (string | null)[][] = Array.from({ length: built.H }, () => Array(built.W).fill(null));
         for (const [k, v] of built.map) {

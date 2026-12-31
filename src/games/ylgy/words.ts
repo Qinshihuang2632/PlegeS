@@ -334,3 +334,34 @@ export const YLGY_WORDS_HARD: string[] = [
     "whole", "whose", "width", "witch", "woman", "worse", "worst", "worth",
     "wound", "write", "wrong", "yield", "young", "youth",
 ];
+
+/*
+ * 长词 / 复合词词池(v1.7.0, 2026-12-31 按 docs/ylgy/ylgy_bank_review.docx 用户批注新增)
+ * 来源: 用户批注通过的新增长单词候选(派生词 76 个) + 重新挑选的复合词:
+ *   - 旧 10 个简单复合词仅保留 weekend / keyboard / birthday 于简单池;
+ *   - 其余替换为 outcome/earthquake/headquarters/nevertheless 等更有难度的复合词。
+ * 注意: 已删除 supermarket / unhappy(用户批注【删】)。
+ */
+export const YLGY_LONG_WORDS: { easy: string[]; normal: string[]; hard: string[] } = {
+    easy: [
+    "illness", "unusual", "unknown", "unable", "finally", "usually", "exactly", "weekend", "keyboard",
+    "birthday",
+    ],
+    normal: [
+    "education", "decision", "pollution", "solution", "invention", "equipment", "argument", "treatment",
+    "statement", "beautiful", "wonderful", "available", "possible", "careless", "helpless", "wireless",
+    "happiness", "business", "kindness", "darkness", "disappear", "disagree", "discover", "encourage",
+    "important", "interview", "interrupt", "probably", "suddenly", "certainly", "recently", "carefully",
+    "outcome", "overcome", "aircraft", "feedback", "homeland", "wildlife", "workshop", "waterfall",
+    "worldwide", "meanwhile", "widespread", "earthquake", "greenhouse", "spacecraft",
+    ],
+    hard: [
+    "information", "conversation", "examination", "preparation", "application", "invitation", "competition",
+    "celebration", "translation", "organization", "imagination", "introduction", "description", "discussion",
+    "expression", "permission", "conclusion", "television", "protection", "development", "government",
+    "environment", "achievement", "improvement", "arrangement", "management", "successful", "meaningful",
+    "comfortable", "reasonable", "responsible", "disadvantage", "impossible", "understand", "international",
+    "immediately", "especially", "wheelchair", "motherland", "throughout", "countryside", "sightseeing",
+    "underground", "breakthrough", "headquarters", "thunderstorm", "nevertheless",
+    ],
+};

@@ -60,7 +60,7 @@ const KB_ROWS = ["qwertyuiop".split(""), "asdfghjkl".split(""), "zxcvbnm".split(
 
 export function YlgyPage() {
     const seedPicker = useRef(makeSeedPicker()).current;   // v2.10.0 种子化
-    const [game, setGame] = useState(() => new YlgyGame("easy", rngFromSeed("ylgy:" + seedPicker.next())));
+    const [game, setGame] = useState(() => new YlgyGame("easy", rngFromSeed("ylgy:easy:" + seedPicker.next())));
     /* v2.10.0 D3: ?daily=1 → 每日一关(难度锁定当日难度, 题目由日期种子决定) */
     const _q = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
     const isDaily = _q.get("daily") === "1";
@@ -123,7 +123,7 @@ export function YlgyPage() {
     const newGame = (m: YlgyMode) => {
         setCurMode(m);
         setResult(null);
-        const g = new YlgyGame(m, isDaily ? dailyRng(dailyDate, "ylgy") : rngFromSeed("ylgy:" + seedPicker.next()));
+        const g = new YlgyGame(m, isDaily ? dailyRng(dailyDate, "ylgy") : rngFromSeed("ylgy:" + m + ":" + seedPicker.next()));
         setGame(g);
         setElapsed(0);
         startTimer();
@@ -782,7 +782,7 @@ export function YlgyPage() {
                     title="英了个语"
                     lines={[
                         "每局给出若干英文单词, 在格子里把它们填完。",
-                        "简单 4 个词 / 标准 6 个词 / 困难 8 个词, 词越长、格子越大。",
+                        "简单 4 个词 / 标准 6 个词 / 困难 6 个词, 词越来越长、格子越来越大。",
                         "填错扣血(共 3 点), 全部填对即通关。",
                     ]}
                     buttonLabel="开始填字"

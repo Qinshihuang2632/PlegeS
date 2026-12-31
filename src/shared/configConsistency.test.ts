@@ -11,7 +11,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DAILY_GAMES, DAILY_MODES } from "./daily";
 import { UPDATE_ITEMS, LATEST_UPDATES } from "./updateNotice";
-import { YLGY_DIFFICULTIES, HINT_LIMIT as YLGY_HINT, MEANING_HINT_LIMIT } from "@/games/ylgy/core";
+import { maxLettersFor, HINT_LIMIT as YLGY_HINT, MEANING_HINT_LIMIT } from "@/games/ylgy/core";
 import { ROUND_CARDS_OF, HINT_LIMIT as LLGS_HINT } from "@/games/llgs/core";
 import { ROUND_TOTAL as FLGL_ROUND } from "@/games/flgl/core";
 import { ROUND_TOTAL as PLGP_ROUND, HINT_LIMIT as PLGP_HINT } from "@/games/plgp/core";
@@ -101,12 +101,11 @@ describe("各游戏后端校验上限 = 前端 core 权威常量", () => {
         expect(num(read("functions/flgl/api/rank.js"), "SCORE_MAX")).toBe(FLGL_ROUND);
     });
 
-    it("英了个语: 填写上限 = 词数×词长, 提示上限 = 填空提示 + 含义提示", () => {
+    it("英了个语: 填写上限 = 词数×该难度最长词, 提示上限 = 填空提示 + 含义提示", () => {
         const src = read("functions/ylgy/api/rank.js");
         const fills = numMap(src, "FILLS_MAX");
         for (const mode of ["easy", "normal", "hard"] as const) {
-            const d = YLGY_DIFFICULTIES[mode];
-            expect(fills[mode], mode).toBe(d.words * d.len);
+            expect(fills[mode], mode).toBe(maxLettersFor(mode));
         }
         expect(num(src, "TOOLS_MAX")).toBe(YLGY_HINT + MEANING_HINT_LIMIT);
     });

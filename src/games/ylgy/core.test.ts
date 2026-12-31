@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { HINT_LIMIT, MEANING_HINT_LIMIT, YlgyGame, YLGY_DIFFICULTIES, buildCross, dictFor, meaningOf, solveCross, type PlacedWord } from "./core";
-import { YLGY_WORDS, YLGY_WORDS_HARD } from "./words";
+import { YLGY_WORDS, YLGY_WORDS_HARD, YLGY_LONG_WORDS } from "./words";
 
 /* 词所占格子 */
 function cellsOf(w: PlacedWord): [number, number][] {
@@ -51,6 +51,26 @@ describe("词库(课标及衍生)", () => {
         expect(YLGY_WORDS_HARD.length).toBeGreaterThanOrEqual(100);
         expect(YLGY_WORDS_HARD.every(w => w.length === 5)).toBe(true);
         expect(YLGY_WORDS_HARD.every(w => base.has(w))).toBe(true);
+    });
+
+    it("v1.7.0 长词/复合词池: 分层齐全、无重复、全部有释义; 删除词不在池内", () => {
+        const all: string[] = [];
+        for (const mode of ["easy", "normal", "hard"] as const) {
+            const list = YLGY_LONG_WORDS[mode];
+            expect(list.length, mode).toBeGreaterThan(0);
+            expect(new Set(list).size).toBe(list.length);
+            expect(list.every(w => /^[a-z]+$/.test(w))).toBe(true);
+            for (const w of list) expect(meaningOf(w), `${mode} 长词 ${w} 缺释义`).not.toBeNull();
+            all.push(...list);
+        }
+        expect(new Set(all).size).toBe(all.length);            // 三个池互不重复
+        expect(all).not.toContain("supermarket");              // 批注【删】
+        expect(all).not.toContain("unhappy");                  // 批注【删】
+        expect(YLGY_LONG_WORDS.easy).toContain("unable");
+        expect(YLGY_LONG_WORDS.normal).toContain("education");
+        expect(YLGY_LONG_WORDS.hard).toContain("information");
+        expect(YLGY_LONG_WORDS.hard).toContain("international");
+        expect(YLGY_LONG_WORDS.hard).toContain("headquarters"); // 新复合词
     });
 });
 
@@ -170,18 +190,18 @@ describe("唯一解保证(无逻辑漏洞)", () => {
 });
 
 describe("游戏流程", () => {
-    it("难度参数: 4词/6词/8词, 每词已知字母数配额", () => {
+    it("v1.7.0 难度参数: 4/6/6 词, 三轴重做的提示配额与网格上限", () => {
         expect(YLGY_DIFFICULTIES.easy.words).toBe(4);
         expect(YLGY_DIFFICULTIES.normal.words).toBe(6);
-        expect(YLGY_DIFFICULTIES.hard.words).toBe(8);
-        expect(YLGY_DIFFICULTIES.hard.dictKey).toBe("hard");
-        // v1.4.5: 已知字母数配额 —— 简单 [4,2,2,2] / 标准 [5,5,3,3,2,2] / 困难 [5,3,3,2,2,2,2,2]
-        expect(YLGY_DIFFICULTIES.easy.known).toEqual([4, 2, 2, 2]);
+        expect(YLGY_DIFFICULTIES.hard.words).toBe(6);       // 长词交叉占空间大, 由 8 降到 6
+        expect(YLGY_DIFFICULTIES.easy.known).toEqual([99, 3, 2, 2]);      // 99 = 首词全提示
         expect(YLGY_DIFFICULTIES.normal.known).toEqual([5, 5, 3, 3, 2, 2]);
-        expect(YLGY_DIFFICULTIES.hard.known).toEqual([5, 3, 3, 2, 2, 2, 2, 2]);
-        // 所有词已知字母数 ≥2(不出现只有 1 个字母已知的词)
+        expect(YLGY_DIFFICULTIES.hard.known).toEqual([2, 2, 2, 1, 1, 1]);
+        expect(YLGY_DIFFICULTIES.easy.maxDim).toBe(8);
+        expect(YLGY_DIFFICULTIES.normal.maxDim).toBe(10);
+        expect(YLGY_DIFFICULTIES.hard.maxDim).toBe(13);     // 含 13 字母 international
         for (const mode of ["easy", "normal", "hard"] as const)
-            expect(YLGY_DIFFICULTIES[mode].known.every(k => k >= 2)).toBe(true);
+            expect(YLGY_DIFFICULTIES[mode].known.every(k => k >= 1)).toBe(true);
     });
 
     it("开局: 未占用格不可填/不可点, 预填格不可改, 每词已知字母数 = 配额", () => {
@@ -198,10 +218,12 @@ describe("游戏流程", () => {
                     expect(g.fill(r, c, "z")).toBe(false);
                     expect(g.grid[r][c]).toBe(g.puzzle[r][c]);
                 }
-        // 每词已知字母数 ≥ 配额 known[wi](全知词 known=len 全提示)
+        // 每词已知字母数 ≥ 配额 min(known[wi], 词长)(简单首词 known=99 → 该词全提示)
         for (let wi = 0; wi < g.words.length; wi++) {
             const known = g.wordCells(wi).filter(([r, c]) => g.puzzle[r][c] !== null).length;
-            expect(known, `词${wi} 已知字母数=${known}`).toBeGreaterThanOrEqual(YLGY_DIFFICULTIES.easy.known[wi]);
+            const len = g.wordCells(wi).length;
+            expect(known, `词${wi} 已知字母数=${known}`).toBeGreaterThanOrEqual(Math.min(YLGY_DIFFICULTIES.easy.known[wi], len));
+            if (wi === 0) expect(known).toBe(len);
         }
         expect(g.totalBlanks).toBeGreaterThanOrEqual(4);   // v1.4.0: 简单总空格 ≥4
         // v1.4.0: 至少一个交叉格(两个词的共用字母)被挖空
