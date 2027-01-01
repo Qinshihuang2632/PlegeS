@@ -1,0 +1,317 @@
+.campus {
+    width: min(92%, 700px);
+    padding-bottom: max(36px, env(safe-area-inset-bottom));
+    font-size: 15px;
+}
+.campus header small {
+    margin-left: auto;
+    color: #686873;
+}
+.campus .entry-help {
+    margin-top: 18px;
+    background: #ebebf0;
+    font-size: 14px;
+}
+.campus .restart {
+    display: block;
+    color: #65666d;
+    font-size: 13px;
+    padding: 14px;
+    margin: auto;
+}
+.playmat {
+    --wash: #e2efff;
+    --ink: #205394;
+    background: linear-gradient(157deg, var(--wash), white 52%);
+    border-radius: 26px;
+    border: 1px solid #161a2b0b;
+    box-shadow: 0 5px 16px #18293906;
+    padding: clamp(18px, 4vw, 36px);
+    animation: panel-in 0.28s ease;
+}
+.playmat.history {
+    --wash: #ffebbf;
+    --ink: #874408;
+}
+.playmat.chinese {
+    --wash: #ffe3db;
+    --ink: #ab3223;
+}
+.playmat.english {
+    --wash: #eee5ff;
+    --ink: #6031ad;
+}
+.playmat.chemistry {
+    --wash: #d7f5eb;
+    --ink: #006c51;
+}
+.playmat h2 {
+    font-size: clamp(21px, 4vw, 30px);
+    font-weight: 720;
+    letter-spacing: -0.035em;
+    line-height: 1.35;
+    margin: 12px 0;
+}
+.playmat p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #505461;
+    overflow-wrap: anywhere;
+}
+.playmat .tag {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+}
+.playmat .row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+}
+.playmat .stack {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+    animation: panel-in 0.23s ease;
+}
+.playmat button,
+.playmat a.action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 15px;
+    background: #f0f1f4;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 46px;
+    line-height: 1.5;
+}
+.playmat .primary {
+    background: #1b1c21;
+    color: white;
+    flex: 1;
+}
+.playmat .cta {
+    margin-top: 22px;
+    width: 100%;
+}
+.playmat :is(button, a):active {
+    transform: scale(0.976);
+}
+.playmat button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.playmat button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+}
+.playmat .paper {
+    background: #ffffffed;
+    border: 1px solid #171a2612;
+    box-shadow: 0 4px 14px #11182706;
+    border-radius: 18px;
+    padding: clamp(14px, 3vw, 22px);
+    margin: 16px 0;
+    animation: panel-in 0.25s ease;
+}
+.playmat .paper button.line {
+    justify-content: flex-start;
+    text-align: left;
+    position: relative;
+    width: 100%;
+    background: transparent;
+    border-radius: 5px;
+    border-bottom: 1px solid #d8e1ea;
+    padding: 12px 6px;
+    font-size: 16px;
+    font-weight: 500;
+}
+.playmat button.line.circled {
+    outline: 2px solid #dd4737;
+    border-radius: 55%;
+    transform: rotate(-1deg);
+    color: #c03222;
+}
+.playmat .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.playmat .choice {
+    background: #fff;
+    box-shadow: 0 1px 4px #19234012;
+    border: 1px solid #25283010;
+    text-align: left;
+    justify-content: flex-start;
+}
+.playmat input {
+    width: 100%;
+    border: 1px solid #c5c8d1;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 15px;
+    font-size: 16px;
+    margin: 13px 0;
+}
+.playmat .bar {
+    height: 7px;
+    background: #0001;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+.playmat .bar i {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.18s linear;
+    border-radius: inherit;
+}
+.playmat .bad {
+    color: #ba3528;
+}
+.playmat .good {
+    color: #027252;
+}
+.playmat .big {
+    font-size: clamp(36px, 8vw, 64px);
+    line-height: 1.3;
+    font-weight: 760;
+    letter-spacing: -0.04em;
+}
+.playmat details {
+    margin-top: 16px;
+}
+.playmat summary {
+    cursor: pointer;
+    padding: 10px 0;
+    font-weight: 600;
+}
+.playmat canvas,
+.playmat svg.sketch {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+}
+.playmat .sketch {
+    background: #fff;
+    border: 1px solid #dbdfe8;
+    aspect-ratio: 5/3;
+    touch-action: none;
+    user-select: none;
+}
+.playmat .scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 1.85;
+    background: #bbd4c6;
+    margin: 12px 0;
+}
+.playmat .scene canvas {
+    height: 100%;
+}
+.playmat button.hold {
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    min-height: 64px;
+    font-size: 17px;
+}
+.playmat .desk-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 22px;
+    background: #161d27db;
+    white-space: nowrap;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+@media (hover: hover) {
+    .playmat button:enabled:hover {
+        box-shadow: 0 4px 14px #0f172a18;
+        transform: translateY(-2px);
+    }
+}
+@media (max-width: 520px) {
+    .playmat {
+        border-radius: 21px;
+    }
+    .playmat .scene {
+        aspect-ratio: 1.3;
+    }
+    .playmat button {
+        padding: 11px;
+    }
+    .playmat .row {
+        gap: 7px;
+    }
+    .campus header small {
+        font-size: 11px;
+    }
+}
+.campus .playmat > h2 {
+    font-size: clamp(21px, 4vw, 30px);
+}
+.share-box {
+    font-size: 14px;
+    color: #52535c;
+    padding: 12px 0 20px;
+}
+.share-box summary,
+.share-box button,
+.share-box a {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+}
+.share-box .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.share-box input,
+.share-box button,
+.share-box a {
+    width: 100%;
+    padding: 11px;
+    background: white;
+    border-radius: 14px;
+    margin: 5px 0;
+}
+.share-box button {
+    flex: 1;
+}
+.share-box img {
+    width: min(100%, 360px);
+    margin: 18px auto;
+    border-radius: 16px;
+}
+.share-box p {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 10px;
+}
+.playmat .friends {
+    width: 100%;
+    margin: 14px 0;
+}
+.playmat .friends button {
+    min-height: 38px;
+    padding: 9px 12px;
+    font-size: 13px;
+}

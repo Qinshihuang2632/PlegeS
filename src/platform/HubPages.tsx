@@ -1,3 +1,5 @@
+import { games } from "@/games/campus/catalog";
+import { Link } from "react-router";
 import { LevelNav } from "./LevelNav";
 /*
  * p了个s · 主界面四个导航功能的子页面(v2.9.11)
@@ -77,6 +79,11 @@ export function RulesPage() {
                                     : tab === "mlgx" ? <MlgxRules />
                                         : <ClgzRules />}
             </div>
+            <h2 className="mt-6 text-lg font-bold">课间十分钟</h2>
+            {games.map(g=><details className="entry-help" key={g.id}>
+                <summary>{g.name}</summary><p>{g.rules}</p>
+                <Link to={"/campus/"+g.id} reloadDocument={/MicroMessenger/i.test(navigator.userAgent)} className="underline">去玩</Link>
+            </details>)}
         </Shell>
     );
 }

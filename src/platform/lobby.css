@@ -169,3 +169,20 @@ body:has(.lobby, .platform-view) {background:#f6f6f8}
     .lobby *,.platform-view *{transition:none!important;transform:none}
     .lobby .premiere img{transform:translate(-50%,-50%)}
 }
+.campus-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.campus-list .course{position:relative;flex-direction:column;align-items:flex-start;padding:19px;gap:17px}
+.campus-list small{position:absolute;right:16px;top:21px;color:#686972;font-size:12px}
+.campus-list .course h3{font-size:18px}
+@media(max-width:990px){
+    .campus-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .campus-list .course{grid-column:span 2}
+    .campus-list .course:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:640px){
+    .campus-list{grid-template-columns:1fr 1fr;gap:10px}
+    .campus-list .course,.campus-list .course:nth-child(n+4){grid-column:span 1;padding:14px;gap:12px}
+    .campus-list .course:first-child{grid-column:span 2;flex-direction:row;align-items:center!important;min-height:90px}
+    .campus-list .course h3{font-size:16px}
+    .campus-list small{right:12px;top:15px;font-size:11px}
+    .campus-list p{text-wrap:initial}
+}
