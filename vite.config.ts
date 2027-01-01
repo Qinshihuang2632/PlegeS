@@ -1,8 +1,9 @@
+import { campusPreview } from "./plugins/campus-preview.ts";
 import path from "node:path";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { codePathPlugin } from "./plugins/vite-code-path";
+import { codePathPlugin } from "./plugins/vite-code-path.ts";
 
 /*
  * 化了个学 · Vite 构建配置
@@ -17,7 +18,7 @@ import { codePathPlugin } from "./plugins/vite-code-path";
 export default defineConfig(({ command }) => ({
   base: "/",
   plugins: [
-    react(),
+    react(), campusPreview(),
     tailwindcss(),
     // 仅开发模式: 元素级源码定位属性, 生产构建零注入
     ...(command === "serve" ? [codePathPlugin()] : []),

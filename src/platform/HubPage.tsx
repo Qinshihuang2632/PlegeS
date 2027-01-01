@@ -1,3 +1,4 @@
+import { games } from "@/games/campus/catalog";
 import { useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Bell, BookOpen, CircleUserRound, Play, Trophy } from "lucide-react";
@@ -53,6 +54,16 @@ export function HubPage() {
                         <p>{done ? `今日已打卡 · 连续 ${daily?.streak ?? 1} 天` : "全站同一套题，每天只记一次成绩。"}</p>
                         <strong>{done ? "查看今日榜" : "开始挑战"}<ArrowRight size={17}/></strong>
                     </Link>
+                </div>
+                <div className="course-title"><h2>课间十分钟</h2><span>5 款校园游戏</span></div>
+                <div className="campus-list">
+                    {games.map(({ id, name, tone, icon: Icon, line, label }) => (
+                        <Link key={id} className="course" reloadDocument={/MicroMessenger/i.test(navigator.userAgent)} to={"/campus/" + id}>
+                            <span className={"course-key " + tone}><Icon /></span>
+                            <small>{label}</small>
+                            <div><h3>{name}</h3><p>{line}</p></div>
+                        </Link>
+                    ))}
                 </div>
                 <div className="course-title"><h2>选个学科</h2><span>8 门学科 · 7 款游戏</span></div>
                 <div className="course-list">

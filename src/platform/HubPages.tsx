@@ -1,3 +1,5 @@
+import { games } from "@/games/campus/catalog";
+import { Link } from "react-router";
 import { LevelNav } from "./LevelNav";
 /*
  * p了个s · 主界面四个导航功能的子页面(v2.9.11)
@@ -77,6 +79,11 @@ export function RulesPage() {
                                     : tab === "mlgx" ? <MlgxRules />
                                         : <ClgzRules />}
             </div>
+            <h2 className="mt-6 text-lg font-bold">课间十分钟</h2>
+            {games.map(g=><details className="entry-help" key={g.id}>
+                <summary>{g.name}</summary><p>{g.rules}</p>
+                <Link to={"/campus/"+g.id} reloadDocument={/MicroMessenger/i.test(navigator.userAgent)} className="underline">去玩</Link>
+            </details>)}
         </Shell>
     );
 }
@@ -185,7 +192,7 @@ export function FeedbackPage() {
 
 const THANKS: { name: string; detail: string; since: string }[] = [
     /* v2.9.26: 按「首次上榜时间」从早到晚排序(since 字段); 新贡献者追加到末尾, 不要按贡献大小穿插 */
-    { name: "在下雨", since: "2026-08-09", detail: "化了个学 v2.0.0-cloudflare~v2.1.2(云端迁移 / 工程化重构 / 安全处置);英了个语 v1.1.0~v1.4.0(算法重构优化);错了个字 v1.0.1、v1.0.2(识别算法与判定修复);分了个类 v1.1.1、配了个平 v1.0.1(排行榜会话令牌);英了个语 v1.6.0(AI 单词检测);平台 v2.12.0(大厅与七款游戏 UI 焕新、2027 跨年短片制作)" },
+    { name: "在下雨", since: "2026-08-09", detail: "化了个学 v2.0.0-cloudflare~v2.1.2(云端迁移 / 工程化重构 / 安全处置);英了个语 v1.1.0~v1.4.0(算法重构优化);错了个字 v1.0.1、v1.0.2(识别算法与判定修复);分了个类 v1.1.1、配了个平 v1.0.1(排行榜会话令牌);英了个语 v1.6.0(AI 单词检测);平台 v2.12.0(大厅与七款游戏 UI 焕新、2027 跨年短片制作);平台 v2.13.0(课间十分钟五款小游戏、好友接力与微信分享)" },
     { name: "Skjusty", since: "2026-08-10", detail: "化了个学 v2.1.5(多类别消除)、v2.1.8(移动端棋盘放大)" },
     { name: "安比", since: "2026-08-10", detail: "化了个学 v2.1.6(玩法介绍完善)、v2.1.7(数据安全修复);英了个语 v1.6.0(AI 单词检测)" },
     { name: "壹棵小玖菜", since: "2026-08-10", detail: "化了个学 v2.1.8(题库修正);默了个写 v1.2.0(理解性默写提法纠正 + 题库扩充建议)" },

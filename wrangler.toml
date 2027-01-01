@@ -10,3 +10,10 @@ pages_build_output_dir = "dist"
 [[kv_namespaces]]
 binding = "RANKINGS"
 id = "b73f021c55e545eaa04874bb18d3cf95"
+
+# 课间十分钟 · 联机数据 D1 (2027-01-01, PR #4: 好友成绩 / 接力房间 / 微信票据)
+[[d1_databases]]
+binding = "CAMPUS_DB"
+database_name = "pleges-campus"
+database_id = "0093d255-2e50-4c46-aa8a-066ba6ee297f"
+migrations_dir = "migrations"

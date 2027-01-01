@@ -34,6 +34,8 @@
     "/api/scores",
     "/api/claims",
     "/api/daily",
+    "/campus/*",
+    "/api/campus",
     "/daily"
   ],
   "exclude": []

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { PublicFrame } from "@/platform/PublicFrame";
 import { Navigate, Route, Routes } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
@@ -20,12 +21,15 @@ import { MlgxPage } from "@/games/mlgx/MlgxPage";
 import { ClgzPage } from "@/games/clgz/ClgzPage";
 import { NotFoundPage } from "@/platform/NotFoundPage";
 
+const Campus = lazy(() => import("@/games/campus/Campus"));
+
 export default function App() {
     return (
         <TooltipProvider delayDuration={200}>
-            <PublicFrame>
-            <Routes>
+            <PublicFrame>{location => (
+            <Routes location={location}>
                 <Route path="/" element={<HubPage />} />
+                <Route path="/campus/:id" element={<Suspense fallback={<p className="p-8">正在准备…</p>}><Campus /></Suspense>} />
                 <Route path="/subject/:key" element={<SubjectPage />} />
                 <Route path="/hlgx/atlas" element={<AtlasPage />} />
                 <Route path="/support" element={<SupportPage />} />
@@ -54,7 +58,7 @@ export default function App() {
                 <Route path="/admin" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
-            </PublicFrame>
+            )}</PublicFrame>
             <Toaster position="top-center" richColors />
         </TooltipProvider>
     );

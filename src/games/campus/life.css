@@ -1,0 +1,319 @@
+.playmat:has(.story) {
+    background: #fffdf9;
+    overflow: hidden;
+    padding: 0;
+}
+.story article {
+    padding: clamp(20px, 4vw, 38px) clamp(20px, 6vw, 52px) 10px;
+    animation: story-in 0.44s ease both;
+}
+@keyframes story-in {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+}
+.story article .prose {
+    font-size: 16px;
+    line-height: 1.92;
+    color: #302e29;
+    margin-top: 10px;
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+.story article .tag {
+    font-size: 12px;
+    color: #807361;
+    font-weight: 400;
+}
+.story .stack {
+    margin: 23px 0 10px;
+}
+.story .stack button {
+    justify-content: flex-start;
+    text-align: left;
+    gap: 13px;
+    min-height: 52px;
+    background: #f6f2eb;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 500;
+}
+.story .stack button span {
+    font: 600 13px Georgia;
+    color: #896338;
+}
+.story .stack button:hover {
+    background: #f3e3cb;
+}
+.story .diary {
+    margin: 0 clamp(20px, 6vw, 52px);
+    padding-bottom: 11px;
+    font-size: 13px;
+}
+.story summary {
+    font-weight: 500;
+    color: #756852;
+}
+.story .diary .row {
+    margin: 8px 0;
+}
+.story .big {
+    margin: 16px 0;
+}
+.window-view {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: clamp(110px, 19svh, 162px);
+    background: linear-gradient(165deg, #78b8dc, #cfe8e9 54%, #ffe9b1);
+}
+.window-view > div {
+    position: absolute;
+}
+.clouds {
+    inset: 0;
+    background:
+        radial-gradient(circle at 79% 27%, #fffce7 0 4%, #fff7cc77 5%, transparent 19%),
+        radial-gradient(ellipse at 33% 31%, #fff9 0 7%, transparent 8%),
+        radial-gradient(ellipse at 20% 35%, #fffc 0 13%, transparent 14%);
+}
+.school {
+    left: -2%;
+    width: 65%;
+    height: 48%;
+    bottom: 15%;
+    transform: skewY(-3deg);
+    background:
+        repeating-linear-gradient(#f4dbaf 0 6px, transparent 6px 22px, #f3cb90 22px 32px),
+        repeating-linear-gradient(90deg, #d0b688 0 3px, #608998 3px 17px, #e5ca99 17px 21px);
+    border-top: 6px solid #9c694e;
+}
+.trees {
+    inset: 0;
+    background:
+        radial-gradient(circle at 96% 64%, #64956b 0 14%, transparent 14.3%),
+        radial-gradient(circle at 78% 92%, #659975 0 18%, transparent 18.2%),
+        radial-gradient(circle at 9% 89%, #658f6c 0 11%, transparent 11.4%),
+        radial-gradient(circle at 66% 87%, #8fb16d 0 16%, transparent 16.3%),
+        radial-gradient(circle at 24% 92%, #96b778 0 12%, transparent 12.4%),
+        linear-gradient(transparent 65%, #66886c 66%);
+}
+.frame {
+    inset: 0;
+    background:
+        linear-gradient(90deg, #3a514b88, transparent 12% 88%, #31465633),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 24%,
+            #4f6263 24% 24.7%,
+            #ffedc5 24.8% 26%,
+            transparent 26.2% 49%
+        );
+}
+.frame:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 33%,
+        #ffffef47 33% 44%,
+        transparent 44% 46%,
+        #ffffef33 46% 49%,
+        transparent 49%
+    );
+}
+.sill {
+    inset: 71% 0 0;
+    background: linear-gradient(125deg, #b37648 15%, #e5a66c 15% 69%, #f6bc78 69%);
+    border-top: 7px solid #835132;
+}
+.books {
+    width: 23%;
+    height: 6%;
+    bottom: 23%;
+    left: 7%;
+    box-shadow:
+        0 8px #d68457,
+        0 14px #eed293,
+        0 20px #784534,
+        0 26px #f5d797,
+        4px 35px 9px #59372444;
+    background: #464e58;
+    transform: rotate(-4deg);
+}
+.page {
+    bottom: -15%;
+    height: 38%;
+    width: 45%;
+    left: 35%;
+    background:
+        linear-gradient(90deg, transparent 45%, #b9a98d 50%, transparent 53%),
+        repeating-linear-gradient(#fff3cb 0 7px, #dacdb6 7px 8px);
+    transform: perspective(140px) rotateX(47deg) rotateZ(5deg);
+    box-shadow: -3px 4px #8b6747;
+}
+.pen {
+    width: 17%;
+    bottom: 8%;
+    left: 63%;
+    height: 5px;
+    background: linear-gradient(90deg, #574331 0 4%, #dfad5e 4% 10%, #295272 10% 92%, #eee4c6 92%);
+    transform: rotate(-12deg);
+    box-shadow: 1px 3px #29140842;
+}
+.window-view:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background-color 0.8s;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+.window-view.night:after {
+    background: #474991;
+}
+.window-view.sunset:after {
+    background: #ffbf94;
+}
+.night .clouds {
+    background:
+        radial-gradient(circle at 76% 28%, white 0 4%, transparent 4.3%), linear-gradient(#476394, #e98165);
+}
+.night .school {
+    filter: brightness(0.8);
+}
+@media (max-width: 480px) {
+    .story article .prose {
+        font-size: 15px;
+    }
+    .story .stack button {
+        font-size: 14px;
+    }
+    .story .stack {
+        margin-top: 17px;
+    }
+    .window-view {
+        height: 19svh;
+    }
+}
+@media (max-width: 420px) {
+    .campus:has(.story) {
+        width: calc(100% - 24px);
+    }
+    .story article {
+        padding: 16px 16px 5px;
+    }
+    .story article .prose {
+        line-height: 1.72;
+        text-wrap: pretty;
+    }
+    .story .stack button {
+        line-height: 1.5;
+        padding: 10px 12px;
+        gap: 10px;
+        min-height: 48px;
+    }
+    .story .stack {
+        gap: 8px;
+        margin: 16px 0 7px;
+    }
+    .story .diary {
+        margin: 0 16px;
+        padding-bottom: 5px;
+    }
+    .window-view {
+        height: clamp(92px, 18svh, 160px);
+    }
+}
+@media (max-height: 660px) {
+    .window-view {
+        height: 90px;
+    }
+    .story article {
+        padding-top: 12px;
+    }
+    .story article .prose {
+        font-size: 14px;
+    }
+    .story .stack {
+        gap: 7px;
+        margin-top: 12px;
+    }
+}
+.semester {
+    margin: 0 clamp(16px, 5vw, 52px);
+    padding: 16px 0;
+    border-bottom: 1px solid #eae4d9;
+    font-variant-numeric: tabular-nums;
+}
+.semester > div {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+}
+.semester > div + div {
+    margin-top: 11px;
+}
+.semester span {
+    font-size: 12px;
+    color: #796c59;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+.semester b {
+    font-size: 15px;
+    color: #29241f;
+    font-weight: 600;
+}
+.semester > div + div b {
+    color: #86521a;
+}
+.story article {
+    padding-top: 18px;
+}
+.story .diary details {
+    margin: 2px 0;
+    border-top: 1px solid #eee8dc;
+}
+.story .diary details p {
+    padding: 0 0 15px;
+    line-height: 1.9;
+}
+@media (max-width: 590px) {
+    .semester {
+        margin-inline: 12px;
+        padding: 12px 0;
+    }
+    .semester span {
+        flex-direction: column;
+        gap: 1px;
+        font-size: 11px;
+    }
+    .semester b {
+        font-size: 14px;
+    }
+    .semester > div + div {
+        margin-top: 6px;
+    }
+    .story article {
+        padding-top: 12px;
+    }
+    .window-view {
+        height: clamp(68px, 12svh, 108px);
+    }
+}
+@media (max-height: 650px) and (max-width: 590px) {
+    .window-view {
+        display: none;
+    }
+    .semester {
+        padding-top: 9px;
+    }
+    .story article .prose {
+        margin-top: 6px;
+    }
+}
