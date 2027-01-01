@@ -264,47 +264,76 @@
 .campus .playmat > h2 {
     font-size: clamp(21px, 4vw, 30px);
 }
-.share-box {
-    font-size: 14px;
-    color: #52535c;
-    padding: 12px 0 20px;
-}
-.share-box summary,
-.share-box button,
-.share-box a {
-    cursor: pointer;
+
+.campus-share,
+.share-options :is(button, a) {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 7px;
-    min-height: 44px;
-}
-.share-box .row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-.share-box input,
-.share-box button,
-.share-box a {
-    width: 100%;
-    padding: 11px;
-    background: white;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 15px;
+    background: #ebecef;
+    color: #25262a;
     border-radius: 14px;
-    margin: 5px 0;
+    min-height: 44px;
+    font-weight: 600;
 }
-.share-box button {
-    flex: 1;
+.campus-share {
+    margin-left: auto;
+    font-size: 14px;
+    flex: none;
+    border-radius: 30px;
+}
+.campus-share,
+.share-options .native-share {
+    color: white;
+    background: #1b1c21;
+}
+.share-box[data-slot="dialog-content"] {
+    gap: 10px;
+    max-width: min(92vw, 424px);
+    overscroll-behavior: contain;
 }
 .share-box img {
-    width: min(100%, 360px);
-    margin: 18px auto;
+    width: min(100%, 39svh);
+    margin: 3px auto 6px;
     border-radius: 16px;
+}
+.share-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.share-options :is(button, a) {
+    flex: 1;
+    padding: 0 8px;
+}
+.share-options .native-share,
+.share-options input {
+    flex-basis: 100%;
 }
 .share-box p {
     text-align: center;
+    color: #62636c;
     font-size: 13px;
-    margin-top: 10px;
+}
+.share-box [data-slot="dialog-title"] {
+    text-align: center;
+    padding: 0 22px;
+}
+.playmat .relay-invite {
+    background: #5c2fb0;
+    min-height: 54px;
+    font-size: 16px;
+}
+@media (max-width: 380px) {
+    .campus-share {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+    .campus:has(.campus-share) header {
+        gap: 6px;
+    }
 }
 .playmat .friends {
     width: 100%;
@@ -314,4 +343,19 @@
     min-height: 38px;
     padding: 9px 12px;
     font-size: 13px;
+}
+.library .campus header h1.story-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+@media (max-width: 365px) {
+    .library .campus header h1 {
+        font-size: 16px;
+        white-space: nowrap;
+    }
+    .campus-share {
+        font-size: 12px;
+        gap: 4px;
+        padding-inline: 9px;
+    }
 }

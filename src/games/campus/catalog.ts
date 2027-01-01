@@ -39,10 +39,10 @@ export const games = [
     },
     {
         id: "life",
-        name: "高考模拟器",
+        name: "高中模拟器",
         icon: GraduationCap,
         tone: "history",
-        label: "养成",
+        label: "互动小说",
         line: "再读一次高中，你会怎么选？",
         rules: "从高一开学到高考前夜，跟着故事做 18 次选择。手账里能查成绩和状态，进度自动保存。",
     },

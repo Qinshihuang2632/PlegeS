@@ -1,9 +1,9 @@
-import { lazy, Suspense, useLayoutEffect, type ComponentType } from "react";
+import { useState, lazy, Suspense, useLayoutEffect, type ComponentType } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { LevelNav } from "@/platform/LevelNav";
 import { NotFoundPage } from "@/platform/NotFoundPage";
 import { games } from "./catalog";
-import { RoomShare, inWechat } from "./RoomShare";
+import { RoomShare, inWechat, ShareFallback } from "./RoomShare";
 import { newChallenge } from "./challenge";
 import "./campus.css";
 
@@ -11,6 +11,7 @@ const modules = import.meta.glob<{ default: ComponentType }>("./*.game.tsx");
 const views = Object.fromEntries(Object.entries(modules).map(([file, load]) => [file, lazy(load)]));
 
 export default function Campus() {
+    const [shareOpen, openShare] = useState(false);
     const { id } = useParams();
     const game = games.find((g) => g.id === id);
     const [params, change] = useSearchParams();
@@ -30,24 +31,27 @@ export default function Campus() {
         <main className="campus platform-view mx-auto" key={id}>
             <header>
                 <LevelNav />
-                <h1>{game.name}</h1>
-                <small>{game.label}</small>
+                <h1 className={id === "life" ? "story-name" : undefined}>{game.name}</h1>
+                {ready && (id !== "relay" || room) && (
+                    <RoomShare
+                        key={location.search}
+                        game={game}
+                        open={shareOpen}
+                        setOpen={openShare}
+                        link={location.origin + location.pathname + location.search}
+                    />
+                )}
             </header>
             <section className={"playmat " + game.tone}>
-                <Suspense fallback={<p>正在准备…</p>}>{ready && <View key={challenge} />}</Suspense>
+                <ShareFallback.Provider value={openShare}>
+                    <Suspense fallback={<p>正在准备…</p>}>{ready && <View key={challenge} />}</Suspense>
+                </ShareFallback.Provider>
             </section>
             {id !== "life" && (
                 <details className="entry-help">
                     <summary>怎么玩</summary>
                     <p>{game.rules}</p>
                 </details>
-            )}
-            {ready && (id !== "relay" || room) && (
-                <RoomShare
-                    key={location.search}
-                    game={game}
-                    link={location.origin + location.pathname + location.search}
-                />
             )}
         </main>
     );

@@ -1,5 +1,6 @@
 import type { games } from "./catalog";
-import { useEffect, useState } from "react";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { createContext, useContext, useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 import { Copy } from "./shared";
 import { post } from "./net";
@@ -26,7 +27,27 @@ function sdk() {
         document.head.appendChild(script);
     }));
 }
-export function RoomShare({ game, link }: { game: (typeof games)[number]; link: string }) {
+export const ShareFallback = createContext<(value: boolean) => void>(() => {});
+export function RelayInvite({ replay = false }: { replay?: boolean }) {
+    const openShare = useContext(ShareFallback);
+    return (
+        <button type="button" className="primary cta relay-invite" onClick={() => openShare(true)}>
+            <Share2 size={19} />
+            {replay ? "分享回放" : "发给朋友接棒"}
+        </button>
+    );
+}
+export function RoomShare({
+    game,
+    link,
+    open,
+    setOpen,
+}: {
+    game: (typeof games)[number];
+    link: string;
+    open: boolean;
+    setOpen: (v: boolean) => void;
+}) {
     const title = game.name + " · 课间十分钟";
     const desc = game.line;
     const [poster, setPoster] = useState("");
@@ -37,7 +58,7 @@ export function RoomShare({ game, link }: { game: (typeof games)[number]; link: 
         document.title = title;
         let active = true;
         const fallback = () => {
-            if (active) setHint("复制下面的链接，粘贴到微信聊天里。");
+            if (active) setHint("微信里可以点右上角「···」转发，也可以复制链接。");
         };
         async function configure() {
             const { enabled, ...options } = await post<{ enabled: boolean }>({
@@ -73,7 +94,7 @@ export function RoomShare({ game, link }: { game: (typeof games)[number]; link: 
         };
     }, [link, title, desc, game]);
     async function share() {
-        if (inWechat) {
+        if (!navigator.share) {
             setHint("点微信右上角「···」转发，或复制链接发给朋友。");
             return;
         }
@@ -100,49 +121,44 @@ export function RoomShare({ game, link }: { game: (typeof games)[number]; link: 
             setHint("海报生成失败，请重新打开。");
         }
     }
+    useEffect(() => {
+        if (open && !poster) void makePoster();
+    }, [open]);
     return (
-        <details
-            className="share-box"
-            onToggle={(e) => {
-                if (e.currentTarget.open && !poster) void makePoster();
-            }}
-        >
-            <summary>
-                <Share2 size={15} />
-                分享链接与海报
-            </summary>
-
-            <input
-                value={link}
-                aria-label="分享链接"
-                readOnly
-                onFocus={(e) => e.target.select()}
-                onClick={(e) => e.currentTarget.select()}
-            />
-            <div className="row">
-                <Copy text={link} label="复制链接" />
-                {(inWechat || typeof navigator.share === "function") && (
-                    <button className="primary" onClick={share}>
-                        <Share2 size={16} />
-                        {inWechat ? "微信分享" : "系统分享"}
-                    </button>
-                )}
-            </div>
-            {hint && <p>{hint}</p>}
-            {["127.0.0.1", "localhost"].includes(location.hostname) && (
-                <p>本地预览链接只在本机可用，可用无痕窗口接下一棒。</p>
-            )}
-            {poster && (
-                <>
-                    <img src={poster} alt={game.name + " · 长按识别二维码"} />
-                    <a href={poster} download={game.name + ".png"}>
-                        保存海报
-                    </a>
-                    {game.id === "relay" && location.origin !== "https://ps.lingben.top" && (
-                        <p>本地房间不能跨站接力，预览海报的二维码打开主站游戏入口。</p>
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger className="campus-share">
+                <Share2 size={16} />
+                分享
+            </DialogTrigger>
+            <DialogContent className="share-box">
+                <DialogTitle>分享{game.name}</DialogTitle>
+                <DialogDescription>
+                    {inWechat
+                        ? "长按海报也可以保存图片。"
+                        : game.id === "relay"
+                          ? "朋友打开链接，就能接下一棒或看回放。"
+                          : "把这局游戏发给朋友。"}
+                </DialogDescription>
+                {poster && <img src={poster} alt={game.name + " · 长按识别二维码"} />}
+                <div className="share-options">
+                    {typeof navigator.share === "function" && (
+                        <button className="native-share" onClick={share}>
+                            <Share2 size={17} />
+                            系统分享
+                        </button>
                     )}
-                </>
-            )}
-        </details>
+                    <Copy text={link} label="复制链接" />
+                    {poster && (
+                        <a href={poster} download={game.name + ".png"}>
+                            保存图片
+                        </a>
+                    )}
+                </div>
+                {hint && <p role="status">{hint}</p>}
+                {["localhost", "127.0.0.1"].includes(location.hostname) && (
+                    <p>预览链接限本机使用。海报二维码指向主站。</p>
+                )}
+            </DialogContent>
+        </Dialog>
     );
 }

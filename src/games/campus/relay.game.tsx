@@ -1,4 +1,4 @@
-import { inWechat } from "./RoomShare";
+import { inWechat, RelayInvite } from "./RoomShare";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { useSearchParams } from "react-router";
 import { Bar, useCountdown } from "./shared";
@@ -184,15 +184,15 @@ export default function Relay() {
                         <span>已完成 {room.turn} 棒</span>
                     </div>
                     {room.history ? (
-                        <Replay items={room.history} />
+                        <>
+                            <Replay items={room.history} />
+                            <RelayInvite replay />
+                        </>
                     ) : room.waiting || room.busy ? (
                         <>
                             <h2>{room.waiting ? "轮到朋友了" : "有人正在画"}</h2>
-                            <p>
-                                {room.waiting
-                                    ? "把链接发出去。下一棒交卷后，回来刷新就能继续。"
-                                    : "等对方交卷，再刷新房间。"}
-                            </p>
+                            <p>{room.waiting ? "朋友交卷后，刷新房间就能继续。" : "等对方交卷，再刷新房间。"}</p>
+                            {room.waiting && <RelayInvite />}
                         </>
                     ) : Array.isArray(room.clue) ? (
                         <form
@@ -211,7 +211,7 @@ export default function Relay() {
                                 aria-label="猜测"
                             />
                             <button disabled={!value.trim() || busy} className="primary cta">
-                                交给下一棒
+                                {room.turn === 3 ? "揭晓原句" : "交给下一棒"}
                             </button>
                         </form>
                     ) : typeof room.clue === "string" ? (
